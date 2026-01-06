@@ -1,0 +1,246 @@
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { CheckCircle, Loader2 } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { useCart } from "@/lib/cart-context";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+
+const checkoutSchema = z.object({
+  customerName: z.string().min(2, "Name must be at least 2 characters"),
+  phone: z.string().min(10, "Please enter a valid phone number"),
+  deliveryNote: z.string().optional(),
+  preferredDateTime: z.string().optional(),
+  orderNotes: z.string().optional(),
+});
+
+type CheckoutFormData = z.infer<typeof checkoutSchema>;
+
+interface CheckoutModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
+  const { items, subtotal, clearCart } = useCart();
+  const [submitted, setSubmitted] = useState(false);
+
+  const form = useForm<CheckoutFormData>({
+    resolver: zodResolver(checkoutSchema),
+    defaultValues: {
+      customerName: "",
+      phone: "",
+      deliveryNote: "",
+      preferredDateTime: "",
+      orderNotes: "",
+    },
+  });
+
+  const submitOrder = useMutation({
+    mutationFn: async (data: CheckoutFormData) => {
+      return apiRequest("POST", "/api/orders", {
+        ...data,
+        items,
+        subtotal,
+      });
+    },
+    onSuccess: () => {
+      setSubmitted(true);
+      clearCart();
+    },
+  });
+
+  const onSubmit = (data: CheckoutFormData) => {
+    submitOrder.mutate(data);
+  };
+
+  const handleClose = () => {
+    if (submitted) {
+      setSubmitted(false);
+      form.reset();
+    }
+    onOpenChange(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={handleClose}>
+      <DialogContent className="sm:max-w-md bg-background border-primary/20">
+        {submitted ? (
+          <div className="py-8 text-center space-y-6">
+            <div className="flex justify-center">
+              <div className="h-20 w-20 rounded-full bg-primary/10 flex items-center justify-center">
+                <CheckCircle className="h-10 w-10 text-primary" />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <h3 className="text-2xl font-serif font-bold text-foreground">
+                Order Received!
+              </h3>
+              <p className="text-muted-foreground">
+                We'll contact you shortly to confirm your order and send payment
+                instructions.
+              </p>
+            </div>
+            <Button onClick={handleClose} data-testid="button-close-success">
+              Close
+            </Button>
+          </div>
+        ) : (
+          <>
+            <DialogHeader>
+              <DialogTitle className="font-serif text-xl">
+                Complete Your Order
+              </DialogTitle>
+            </DialogHeader>
+
+            <Form {...form}>
+              <form
+                onSubmit={form.handleSubmit(onSubmit)}
+                className="space-y-4"
+              >
+                <FormField
+                  control={form.control}
+                  name="customerName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Your Name *</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="John Doe"
+                          className="bg-card border-input"
+                          {...field}
+                          data-testid="input-customer-name"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Phone Number *</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="(555) 123-4567"
+                          className="bg-card border-input"
+                          {...field}
+                          data-testid="input-phone"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="deliveryNote"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Pickup/Delivery Note</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="e.g., Pickup at store or delivery address"
+                          className="bg-card border-input"
+                          {...field}
+                          data-testid="input-delivery-note"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="preferredDateTime"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Preferred Date/Time</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="datetime-local"
+                          className="bg-card border-input"
+                          {...field}
+                          data-testid="input-datetime"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="orderNotes"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Order Notes</FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder="Any special requests or dietary requirements..."
+                          className="bg-card border-input resize-none"
+                          rows={3}
+                          {...field}
+                          data-testid="input-order-notes"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <div className="flex items-center justify-between pt-4 border-t border-primary/20">
+                  <div>
+                    <span className="text-muted-foreground text-sm">Total</span>
+                    <p className="text-2xl font-bold text-primary">
+                      ${subtotal}
+                    </p>
+                  </div>
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="gold-glow"
+                    disabled={submitOrder.isPending}
+                    data-testid="button-submit-order"
+                  >
+                    {submitOrder.isPending ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Submitting...
+                      </>
+                    ) : (
+                      "Submit Order"
+                    )}
+                  </Button>
+                </div>
+              </form>
+            </Form>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
