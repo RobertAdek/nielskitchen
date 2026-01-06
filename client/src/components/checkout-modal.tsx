@@ -26,6 +26,7 @@ import { apiRequest } from "@/lib/queryClient";
 
 const checkoutSchema = z.object({
   customerName: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Please enter a valid email address"),
   phone: z.string().min(10, "Please enter a valid phone number"),
   deliveryNote: z.string().optional(),
   preferredDateTime: z.string().optional(),
@@ -47,6 +48,7 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
     resolver: zodResolver(checkoutSchema),
     defaultValues: {
       customerName: "",
+      email: "",
       phone: "",
       deliveryNote: "",
       preferredDateTime: "",
@@ -132,6 +134,26 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
                           className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]"
                           {...field}
                           data-testid="input-customer-name"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-[hsl(38_15%_70%)]">Email Address *</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="email"
+                          placeholder="john@example.com"
+                          className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]"
+                          {...field}
+                          data-testid="input-email"
                         />
                       </FormControl>
                       <FormMessage />
