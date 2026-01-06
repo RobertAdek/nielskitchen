@@ -20,8 +20,11 @@ export function Navigation() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[hsl(35_20%_18%)] bg-[hsl(30_10%_7%/0.95)] backdrop-blur-md supports-[backdrop-filter]:bg-[hsl(30_10%_7%/0.85)]">
       <nav className="container mx-auto flex h-16 items-center justify-between gap-4 px-4 md:px-6">
-        <Link href="/" className="flex items-center gap-2" data-testid="link-home-logo">
-          <span className="font-serif text-2xl font-bold text-gradient-gold">Nielskitchen</span>
+        <Link href="/" className="flex items-center gap-3" data-testid="link-home-logo">
+          <div className="w-10 h-10 rounded-md bg-[hsl(35_20%_15%)] border border-[hsl(42_40%_30%/0.3)] flex items-center justify-center" data-testid="logo-placeholder">
+            <span className="text-[hsl(42_70%_55%)] font-serif font-bold text-lg">N</span>
+          </div>
+          <span className="font-serif text-xl font-bold text-gradient-gold">Nielskitchen</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-10">
@@ -68,7 +71,12 @@ export function Navigation() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[280px] bg-[hsl(28_10%_8%)] border-l border-[hsl(35_15%_18%)]">
               <div className="flex flex-col gap-8 mt-8">
-                <span className="font-serif text-xl font-bold text-gradient-gold">Nielskitchen</span>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-md bg-[hsl(35_20%_15%)] border border-[hsl(42_40%_30%/0.3)] flex items-center justify-center">
+                    <span className="text-[hsl(42_70%_55%)] font-serif font-bold text-lg">N</span>
+                  </div>
+                  <span className="font-serif text-xl font-bold text-gradient-gold">Nielskitchen</span>
+                </div>
                 <nav className="flex flex-col gap-5">
                   {navLinks.map((link) => (
                     <Link

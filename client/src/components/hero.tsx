@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Utensils, Star } from "lucide-react";
+import { ArrowRight, Sparkles, Star } from "lucide-react";
 
 export function Hero() {
   const scrollToMenu = () => {
@@ -19,8 +19,8 @@ export function Hero() {
       <div className="container relative z-10 px-4 md:px-6 text-center">
         <div className="max-w-4xl mx-auto space-y-10 fade-in">
           <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[hsl(42_50%_40%/0.3)] bg-[hsl(35_30%_15%/0.5)] backdrop-blur-sm">
-            <Utensils className="h-4 w-4 text-[hsl(42_85%_60%)]" />
-            <span className="text-[hsl(40_30%_80%)] text-sm font-medium tracking-wide">Premium Nigerian Cuisine</span>
+            <Sparkles className="h-4 w-4 text-[hsl(42_85%_60%)]" />
+            <span className="text-[hsl(40_30%_80%)] text-sm font-medium tracking-wide">Exceptional Catering Experiences</span>
           </div>
 
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold tracking-tight">
@@ -29,7 +29,7 @@ export function Hero() {
           </h1>
 
           <p className="text-xl md:text-2xl text-[hsl(35_15%_60%)] max-w-2xl mx-auto leading-relaxed font-light">
-            Fresh Nigerian catering & trays made with love. Experience authentic flavors crafted for your special moments.
+            Artfully curated menus for unforgettable gatherings. Where culinary excellence meets impeccable service.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6">

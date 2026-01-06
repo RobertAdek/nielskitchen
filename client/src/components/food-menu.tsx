@@ -46,7 +46,7 @@ export function FoodMenu() {
             Our <span className="text-gradient-gold">Menu</span>
           </h2>
           <p className="text-[hsl(35_12%_55%)] max-w-2xl mx-auto text-lg">
-            Explore our selection of authentic Nigerian dishes, freshly prepared
+            Explore our curated selection of signature dishes, freshly prepared
             with the finest ingredients.
           </p>
         </div>

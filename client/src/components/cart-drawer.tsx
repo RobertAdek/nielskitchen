@@ -34,7 +34,7 @@ export function CartDrawer() {
                 Your cart is empty
               </h3>
               <p className="text-[hsl(35_10%_50%)] text-sm">
-                Add some delicious Nigerian dishes to get started.
+                Add some delicious dishes to get started.
               </p>
             </div>
           ) : (

@@ -180,7 +180,7 @@ export default function Catering() {
               </h1>
               <p className="text-[hsl(35_12%_55%)] max-w-2xl mx-auto text-lg mb-10">
                 From intimate gatherings to grand celebrations, we bring
-                authentic Nigerian flavors to your special occasions with
+                exceptional culinary artistry to your special occasions with
                 impeccable service.
               </p>
             </div>

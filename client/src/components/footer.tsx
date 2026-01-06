@@ -7,14 +7,17 @@ export function Footer() {
       <div className="container px-4 md:px-6 py-14 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16">
           <div className="space-y-5">
-            <Link href="/" className="inline-block">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <div className="w-10 h-10 rounded-md bg-[hsl(35_20%_15%)] border border-[hsl(42_40%_30%/0.3)] flex items-center justify-center">
+                <span className="text-[hsl(42_70%_55%)] font-serif font-bold text-lg">N</span>
+              </div>
               <span className="font-serif text-2xl font-bold text-gradient-gold">
                 Nielskitchen
               </span>
             </Link>
             <p className="text-[hsl(35_10%_50%)] text-sm leading-relaxed">
-              Premium Nigerian catering and food trays made with love. Experience
-              authentic flavors crafted for your special moments.
+              Bespoke private dining & event catering crafted to delight. 
+              Where every dish tells a story and every event becomes unforgettable.
             </p>
           </div>
 
@@ -70,7 +73,7 @@ export function Footer() {
               </a>
               <div className="flex items-start gap-3 text-[hsl(35_10%_50%)] text-sm">
                 <MapPin className="h-4 w-4 mt-0.5 text-[hsl(42_55%_50%)]" />
-                <span>123 Kitchen Street, Lagos, Nigeria</span>
+                <span>Serving events worldwide</span>
               </div>
             </div>
 
