@@ -1,0 +1,161 @@
+Here’s a **copy-paste prompt** you can drop into Replit AI to generate a **beautiful black + gold** Nielskitchen website with the exact sections and the catering form built-in.
+
+```text
+Build a modern, premium-looking responsive website for “Nielskitchen” with a BLACK + GOLD luxury theme (black background, gold accents, subtle gradients, soft shadows, elegant typography). The logo colors are black and gold, so keep the whole brand consistent. Design should feel high-end, clean, and easy to order from.
+
+TECH:
+- Use React + Vite (or Next.js if you prefer) with modern component structure.
+- Use Tailwind CSS for styling.
+- Mobile-first, fully responsive.
+- Smooth animations (subtle hover, fade-in sections).
+- Clean UI with cards, sections, and a sticky top nav.
+- Add a footer with contact and social placeholders.
+
+SITE STRUCTURE / NAV:
+Top navigation with links:
+1) Home (Food Ordering)
+2) Catering
+3) Mocktails
+
+HOME = FOOD ORDERING PAGE (default landing page):
+- Hero section: “Nielskitchen” headline, subheadline like “Fresh Nigerian catering & trays made with love”, and CTA buttons: “Order Food” and “Request Catering”.
+- Food menu should be organized into categories with a clean card layout. Each item card has name, optional description, and price if available.
+- Include a search bar and category filter tabs.
+- Include an “Add to Cart” button for priced items; unpriced items should show a badge “Price on Request”.
+- Cart drawer/side panel: list items, quantity controls, subtotal, and a “Place Order” button.
+- Checkout modal/form: customer name, phone, pickup/delivery note, preferred date/time, and order notes. (No online payment integration for now. After submit, show confirmation message: “We’ll contact you to confirm and send payment instructions.”)
+
+FOOD DATA (use this data exactly; don’t invent prices):
+SECTION A (Priced items)
+Rice & Main Staples:
+- Jollof Rice: Big Tray $80, Half Tray $50, Cooler $200
+- Fried Rice: Full Tray $100, Half Tray $50, Cooler $220
+- Coconut Rice: Full Tray $150, Half Tray $70
+- Native Rice: Tray $150
+
+Proteins:
+- Chicken: Full Tray $200, Half Tray $100
+- Turkey: Full Tray $200, Half Tray $100
+- Goat Meat: Full Tray $400, Half Tray $200
+- Fish: Full Tray $250, Half Tray $120
+- Beef: Full Tray $380, Half Tray $190
+
+Soups:
+- Efo Riro: Full Tray $250, Half Tray $120
+- Egusi Soup: Full Tray $270, Half Tray $130
+
+Small Chops / Snacks:
+- Spring Roll (Dozen) $30
+- Samosa (Dozen) $30
+- Mini Meat Pie (Dozen) $30
+- Meat Pie (Dozen) $30
+- Puff-Puff: Full Tray $100, Half Tray $50
+- Peppered Meat (Tray) $380
+
+SECTION B (Unpriced items – show as “Price on Request”, not orderable by cart unless user requests quote):
+Entrees / Main Dishes:
+- Yam Pottage (Asaro)
+- Yam with: Ogbono, Okra, Ewedu Soup
+- Amala with: Egusi, Ewedu, Assorted Meat
+- Steamed Rice (White or Jollof)
+- Ofada Rice
+- Fried Yam (with sauce)
+
+Proteins / Add-ons:
+- Baked Chicken Wings
+- Gizzard
+
+Salads:
+- House Salad
+- Chef Salad
+- Coleslaw
+
+Sides:
+- Plantain
+- Moin-Moin
+- Beans Porridge
+
+CATERING PAGE:
+- Premium hero banner + brief explanation of catering service.
+- When user clicks “Start Catering Request”, show the Catering Form on the same page (or route /catering/form).
+- All fields required and validated. Use clear section headings and a progress feel.
+
+CATERING FORM FIELDS (ALL REQUIRED):
+Customer:
+- First Name, Last Name, Email, Phone Number
+
+Event:
+- Appointment Date/Time
+- Name of event
+- Event Location
+- What time will guests start eating?
+- What time does event end?
+
+Guests:
+- Guest range: Less than 50; 50–100; 101–200; 201–500
+- Exact number of guests (show note: less than 50 may cost more per person)
+
+Budget:
+- $1500–$2500; $2501–$3500; $3501–$4500; $4501 and more
+
+Meal type:
+- Appetizer; Breakfast/Brunch; Lunch; Dinner
+
+Menu selections (checkboxes + “Other” text input where applicable):
+Main dish: Jollof Rice; Fried Rice; Ofada/White Rice; Pounded Yam; Spaghetti; Abula; Ewa Agoyin with bread; Other (text)
+Protein: Beef; Goat meat; Chicken; Turkey; Fish
+Sides: Plantain/Dodo; Moin-moin; Gizdodo; Other (text)
+Sauce: Efo Riro; Egusi; Ofada; Ayamase; Other (text)
+First course appetizer: Salad; Small chops; Other (text)
+
+Service add-ons:
+Servers needed? Yes ($15/hr) or No (drop-off/setup only)
+Drinks needed? Yes (additional cost) or No (client provides)
+Dining ware:
+- I will supply my own
+- Basic ($2.50/guest)
+- Deluxe ($4.50/guest)
+- Real China ($7.50/guest)
+
+Dietary/notes:
+- Any allergies/dietary restrictions?
+- Anything else we should know?
+
+Kids Meal (show only if user indicates it’s a kids party – add a toggle “Kids party?” Yes/No; if Yes show checkboxes):
+- Popcorn
+- Chicken & fries
+- Waffles and chicken
+- Spaghetti
+- Spaghetti & chicken
+- Ice cream
+- Kids drink
+
+FORM SUBMISSION:
+- On submit, validate required fields, then store the submission in a simple local JSON (or mock API endpoint). Also show a success screen: “Thanks! Nielskitchen will contact you shortly to confirm your catering request.”
+
+MOCKTAILS PAGE (Non-alcoholic only):
+- Title: “Mocktails & Specialty Drinks (Non-Alcoholic)”
+- Display as beautiful drink cards with ingredients list.
+- No alcohol, no add-ons.
+- Drinks list:
+  - Barbados: Coconut Milk, Grenadine, Orange Juice, Pineapple Juice, Blue Curaçao (non-alcoholic)
+  - Strawberry Mojito: Fresh Strawberries (3–4), Fresh Lime, Strawberry Syrup
+  - Colombian Coconut Limeade: ½ cup Lime Juice, 1 can Coconut Milk, ¼ cup Sweetened Condensed Milk, 2 cups Ice, ½ cup Cold Water
+  - Peach Honey Lemon: Lemon Juice, Honey, Soda Water, Butterfly Pea Tea
+  - Piña Colada Spritz: Pineapple Juice, Lime Juice, Coconut Syrup, Soda Water
+  - Coconut Sunrise: Pineapple Juice, Orange Juice, Coconut Milk
+  - Tropical Raspberry Sunset: ½ cup Raspberry Purée, 1 cup Pineapple Juice, ½ cup Orange Juice, ¼ cup Grenadine Syrup, ½ cup Sparkling Water or Lemon-Lime Soda, Build on Ice
+  - Watermelon Mojito: Watermelon, Fresh Lemon/Lime, Mint Leaves, Simple Syrup
+
+DESIGN REQUIREMENTS:
+- Black background, gold accents, premium feel.
+- Use nice spacing, large headings, elegant fonts, and clean icons.
+- Add subtle gold borders on cards, hover glow, and smooth transitions.
+- Ensure accessibility (contrast, readable text).
+- Create a cohesive look across pages.
+
+DELIVERABLE:
+Return the complete React project code with clear folder structure, sample data in JSON, and instructions to run locally. 
+```
+
+If you tell me whether you’re using **React** already in Replit (or plain HTML), I can also tailor this prompt to the exact template you picked so Replit generates it even cleaner.
