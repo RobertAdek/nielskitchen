@@ -4,25 +4,25 @@
 @tailwind components;
 @tailwind utilities;
 
-/* REFINED LUXURY THEME - Sophisticated Black, Gold & Cream */
+/* REFINED LUXURY THEME - Rich Warm Tones with Gold Accents */
 :root {
   --button-outline: rgba(255,255,255, .08);
   --badge-outline: rgba(255,255,255, .05);
   --opaque-button-border-intensity: 9;
-  --elevate-1: rgba(255,255,255, .03);
-  --elevate-2: rgba(255,255,255, .07);
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .08);
   
-  /* Refined dark backgrounds with warmth */
-  --background: 30 8% 6%;
-  --foreground: 40 15% 95%;
+  /* Warm rich background tones */
+  --background: 25 14% 10%;
+  --foreground: 38 20% 94%;
   
-  /* Softer borders with warm undertones */
-  --border: 35 12% 20%;
+  /* Warm borders */
+  --border: 30 15% 22%;
   
-  /* Cards with rich charcoal warmth */
-  --card: 25 8% 10%;
-  --card-foreground: 40 15% 95%;
-  --card-border: 35 15% 18%;
+  /* Cards with warm brown undertones */
+  --card: 28 12% 13%;
+  --card-foreground: 38 20% 94%;
+  --card-border: 32 14% 20%;
   
   /* Sidebar with depth */
   --sidebar: 28 10% 7%;
@@ -174,7 +174,11 @@
 
   body {
     @apply font-sans antialiased;
-    background: linear-gradient(180deg, hsl(30 8% 6%) 0%, hsl(25 10% 8%) 50%, hsl(30 8% 6%) 100%);
+    background: 
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(120, 90, 50, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 90% 80%, rgba(100, 70, 40, 0.06) 0%, transparent 40%),
+      radial-gradient(ellipse 50% 30% at 10% 60%, rgba(80, 60, 35, 0.05) 0%, transparent 40%),
+      linear-gradient(175deg, hsl(20 12% 12%) 0%, hsl(25 15% 10%) 25%, hsl(30 12% 8%) 50%, hsl(28 10% 11%) 75%, hsl(22 14% 9%) 100%);
     background-attachment: fixed;
     color: hsl(var(--foreground));
     min-height: 100vh;
