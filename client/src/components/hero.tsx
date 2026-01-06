@@ -2,6 +2,22 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
+import cateringImg from "@assets/stock_images/elegant_catering_foo_9d04d48f.jpg";
+import privateDiningImg from "@assets/stock_images/private_dining_elega_68333dac.jpg";
+import foodTraysImg from "@assets/stock_images/food_platter_appetiz_841579e2.jpg";
+import eventPlanningImg from "@assets/stock_images/elegant_event_setup__291e4f92.jpg";
+import mocktailsImg from "@assets/stock_images/colorful_mocktails_c_afeade27.jpg";
+import customMenusImg from "@assets/stock_images/chef_preparing_gourm_ba652b31.jpg";
+
+const services = [
+  { title: "Catering", description: "Full-service catering for events of all sizes", image: cateringImg },
+  { title: "Private Dining", description: "Intimate culinary experiences at your venue", image: privateDiningImg },
+  { title: "Food Trays", description: "Delicious prepared trays for any gathering", image: foodTraysImg },
+  { title: "Event Planning", description: "Complete event coordination and setup", image: eventPlanningImg },
+  { title: "Mocktails & Drinks", description: "Signature non-alcoholic beverages", image: mocktailsImg },
+  { title: "Custom Menus", description: "Personalized menus tailored to your taste", image: customMenusImg },
+];
+
 export function Hero() {
   const scrollToMenu = () => {
     document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" });
@@ -112,26 +128,23 @@ export function Hero() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { title: "Catering", description: "Full-service catering for events of all sizes" },
-              { title: "Private Dining", description: "Intimate culinary experiences at your venue" },
-              { title: "Food Trays", description: "Delicious prepared trays for any gathering" },
-              { title: "Event Planning", description: "Complete event coordination and setup" },
-              { title: "Mocktails & Drinks", description: "Signature non-alcoholic beverages" },
-              { title: "Custom Menus", description: "Personalized menus tailored to your taste" },
-            ].map((service, index) => (
+            {services.map((service, index) => (
               <div 
                 key={index}
-                className="group relative overflow-hidden rounded-md bg-gradient-to-br from-[hsl(30_18%_14%)] to-[hsl(28_15%_11%)] border border-[hsl(35_20%_20%)] hover:border-[hsl(42_40%_35%/0.5)] transition-all duration-400 fade-in"
+                className="group relative overflow-hidden rounded-md bg-[hsl(28_15%_11%)] border border-[hsl(35_20%_20%)] hover:border-[hsl(42_40%_35%/0.5)] transition-all duration-400 fade-in"
                 style={{ animationDelay: `${index * 0.1}s` }}
+                data-testid={`card-service-${index}`}
               >
                 <div className="aspect-[4/5] flex flex-col">
-                  <div className="flex-1 bg-gradient-to-b from-[hsl(32_20%_16%)] to-[hsl(28_15%_12%)] flex items-center justify-center">
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[hsl(42_50%_40%/0.15)] to-transparent flex items-center justify-center">
-                      <span className="text-[hsl(42_60%_50%)] font-serif font-bold text-2xl">{service.title[0]}</span>
-                    </div>
+                  <div className="flex-1 relative overflow-hidden">
+                    <img 
+                      src={service.image} 
+                      alt={service.title}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[hsl(28_15%_8%)] via-[hsl(28_15%_8%/0.3)] to-transparent" />
                   </div>
-                  <div className="p-6 text-center">
+                  <div className="p-6 text-center bg-[hsl(28_15%_11%)]">
                     <h3 className="font-serif text-xl font-semibold text-[hsl(40_20%_88%)] mb-2 group-hover:text-[hsl(42_70%_65%)] transition-colors">
                       {service.title}
                     </h3>
