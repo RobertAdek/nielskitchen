@@ -82,31 +82,35 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md bg-background border-primary/20">
+      <DialogContent className="sm:max-w-md bg-[hsl(28_10%_9%)] border-[hsl(35_15%_18%)]">
         {submitted ? (
           <div className="py-8 text-center space-y-6">
             <div className="flex justify-center">
-              <div className="h-20 w-20 rounded-full bg-primary/10 flex items-center justify-center">
-                <CheckCircle className="h-10 w-10 text-primary" />
+              <div className="h-20 w-20 rounded-full bg-gradient-to-br from-[hsl(145_50%_35%/0.2)] to-[hsl(145_50%_25%/0.1)] flex items-center justify-center">
+                <CheckCircle className="h-10 w-10 text-[hsl(145_55%_50%)]" />
               </div>
             </div>
-            <div className="space-y-2">
-              <h3 className="text-2xl font-serif font-bold text-foreground">
+            <div className="space-y-3">
+              <h3 className="text-2xl font-serif font-bold text-[hsl(40_20%_90%)]">
                 Order Received!
               </h3>
-              <p className="text-muted-foreground">
+              <p className="text-[hsl(35_10%_55%)]">
                 We'll contact you shortly to confirm your order and send payment
                 instructions.
               </p>
             </div>
-            <Button onClick={handleClose} data-testid="button-close-success">
+            <Button 
+              onClick={handleClose} 
+              className="bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)]"
+              data-testid="button-close-success"
+            >
               Close
             </Button>
           </div>
         ) : (
           <>
             <DialogHeader>
-              <DialogTitle className="font-serif text-xl">
+              <DialogTitle className="font-serif text-xl text-[hsl(40_20%_88%)]">
                 Complete Your Order
               </DialogTitle>
             </DialogHeader>
@@ -121,11 +125,11 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
                   name="customerName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Your Name *</FormLabel>
+                      <FormLabel className="text-[hsl(38_15%_70%)]">Your Name *</FormLabel>
                       <FormControl>
                         <Input
                           placeholder="John Doe"
-                          className="bg-card border-input"
+                          className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]"
                           {...field}
                           data-testid="input-customer-name"
                         />
@@ -140,11 +144,11 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Phone Number *</FormLabel>
+                      <FormLabel className="text-[hsl(38_15%_70%)]">Phone Number *</FormLabel>
                       <FormControl>
                         <Input
                           placeholder="(555) 123-4567"
-                          className="bg-card border-input"
+                          className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]"
                           {...field}
                           data-testid="input-phone"
                         />
@@ -159,11 +163,11 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
                   name="deliveryNote"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Pickup/Delivery Note</FormLabel>
+                      <FormLabel className="text-[hsl(38_15%_70%)]">Pickup/Delivery Note</FormLabel>
                       <FormControl>
                         <Input
                           placeholder="e.g., Pickup at store or delivery address"
-                          className="bg-card border-input"
+                          className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]"
                           {...field}
                           data-testid="input-delivery-note"
                         />
@@ -178,11 +182,11 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
                   name="preferredDateTime"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Preferred Date/Time</FormLabel>
+                      <FormLabel className="text-[hsl(38_15%_70%)]">Preferred Date/Time</FormLabel>
                       <FormControl>
                         <Input
                           type="datetime-local"
-                          className="bg-card border-input"
+                          className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)]"
                           {...field}
                           data-testid="input-datetime"
                         />
@@ -197,11 +201,11 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
                   name="orderNotes"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Order Notes</FormLabel>
+                      <FormLabel className="text-[hsl(38_15%_70%)]">Order Notes</FormLabel>
                       <FormControl>
                         <Textarea
                           placeholder="Any special requests or dietary requirements..."
-                          className="bg-card border-input resize-none"
+                          className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)] resize-none"
                           rows={3}
                           {...field}
                           data-testid="input-order-notes"
@@ -212,17 +216,17 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
                   )}
                 />
 
-                <div className="flex items-center justify-between pt-4 border-t border-primary/20">
+                <div className="flex items-center justify-between pt-5 border-t border-[hsl(35_15%_18%)]">
                   <div>
-                    <span className="text-muted-foreground text-sm">Total</span>
-                    <p className="text-2xl font-bold text-primary">
+                    <span className="text-[hsl(35_10%_50%)] text-sm">Total</span>
+                    <p className="text-2xl font-bold text-[hsl(42_75%_58%)]">
                       ${subtotal}
                     </p>
                   </div>
                   <Button
                     type="submit"
                     size="lg"
-                    className="gold-glow"
+                    className="bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)] font-semibold shadow-lg"
                     disabled={submitOrder.isPending}
                     data-testid="button-submit-order"
                   >

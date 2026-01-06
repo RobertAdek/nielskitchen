@@ -3,43 +3,43 @@ import { Phone, Mail, MapPin, Facebook, Instagram, Twitter } from "lucide-react"
 
 export function Footer() {
   return (
-    <footer className="border-t border-primary/20 bg-card/50">
-      <div className="container px-4 md:px-6 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-          <div className="space-y-4">
+    <footer className="border-t border-[hsl(35_15%_16%)] bg-[hsl(28_10%_7%)]">
+      <div className="container px-4 md:px-6 py-14 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16">
+          <div className="space-y-5">
             <Link href="/" className="inline-block">
-              <span className="font-serif text-2xl font-bold text-primary">
+              <span className="font-serif text-2xl font-bold text-gradient-gold">
                 Nielskitchen
               </span>
             </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed">
+            <p className="text-[hsl(35_10%_50%)] text-sm leading-relaxed">
               Premium Nigerian catering and food trays made with love. Experience
               authentic flavors crafted for your special moments.
             </p>
           </div>
 
-          <div className="space-y-4">
-            <h4 className="font-serif text-lg font-semibold text-foreground">
+          <div className="space-y-5">
+            <h4 className="font-serif text-lg font-semibold text-[hsl(40_20%_85%)]">
               Quick Links
             </h4>
-            <nav className="flex flex-col gap-2">
+            <nav className="flex flex-col gap-3">
               <Link
                 href="/"
-                className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                className="text-[hsl(35_10%_50%)] hover:text-[hsl(42_60%_60%)] transition-colors text-sm"
                 data-testid="link-footer-home"
               >
                 Home
               </Link>
               <Link
                 href="/catering"
-                className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                className="text-[hsl(35_10%_50%)] hover:text-[hsl(42_60%_60%)] transition-colors text-sm"
                 data-testid="link-footer-catering"
               >
                 Catering
               </Link>
               <Link
                 href="/mocktails"
-                className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                className="text-[hsl(35_10%_50%)] hover:text-[hsl(42_60%_60%)] transition-colors text-sm"
                 data-testid="link-footer-mocktails"
               >
                 Mocktails
@@ -47,54 +47,51 @@ export function Footer() {
             </nav>
           </div>
 
-          <div className="space-y-4">
-            <h4 className="font-serif text-lg font-semibold text-foreground">
+          <div className="space-y-5">
+            <h4 className="font-serif text-lg font-semibold text-[hsl(40_20%_85%)]">
               Contact Us
             </h4>
-            <div className="space-y-3">
+            <div className="space-y-4">
               <a
-                href="tel:+15551234567"
-                className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors text-sm"
+                href="tel:+1234567890"
+                className="flex items-center gap-3 text-[hsl(35_10%_50%)] hover:text-[hsl(42_60%_60%)] transition-colors text-sm"
                 data-testid="link-phone"
               >
-                <Phone className="h-4 w-4 text-primary" />
-                (555) 123-4567
+                <Phone className="h-4 w-4 text-[hsl(42_55%_50%)]" />
+                <span>(123) 456-7890</span>
               </a>
               <a
-                href="mailto:info@nielskitchen.com"
-                className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors text-sm"
+                href="mailto:hello@nielskitchen.com"
+                className="flex items-center gap-3 text-[hsl(35_10%_50%)] hover:text-[hsl(42_60%_60%)] transition-colors text-sm"
                 data-testid="link-email"
               >
-                <Mail className="h-4 w-4 text-primary" />
-                info@nielskitchen.com
+                <Mail className="h-4 w-4 text-[hsl(42_55%_50%)]" />
+                <span>hello@nielskitchen.com</span>
               </a>
-              <div className="flex items-center gap-3 text-muted-foreground text-sm">
-                <MapPin className="h-4 w-4 text-primary" />
-                Houston, TX
+              <div className="flex items-start gap-3 text-[hsl(35_10%_50%)] text-sm">
+                <MapPin className="h-4 w-4 mt-0.5 text-[hsl(42_55%_50%)]" />
+                <span>123 Kitchen Street, Lagos, Nigeria</span>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 pt-2">
+            <div className="flex items-center gap-4 pt-3">
               <a
                 href="#"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Facebook"
+                className="text-[hsl(35_12%_40%)] hover:text-[hsl(42_60%_60%)] transition-colors"
                 data-testid="link-facebook"
               >
                 <Facebook className="h-5 w-5" />
               </a>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Instagram"
+                className="text-[hsl(35_12%_40%)] hover:text-[hsl(42_60%_60%)] transition-colors"
                 data-testid="link-instagram"
               >
                 <Instagram className="h-5 w-5" />
               </a>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Twitter"
+                className="text-[hsl(35_12%_40%)] hover:text-[hsl(42_60%_60%)] transition-colors"
                 data-testid="link-twitter"
               >
                 <Twitter className="h-5 w-5" />
@@ -103,9 +100,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-primary/10 text-center">
-          <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} Nielskitchen. All rights reserved.
+        <div className="border-t border-[hsl(35_12%_14%)] mt-12 pt-8 text-center">
+          <p className="text-[hsl(35_8%_40%)] text-sm">
+            &copy; {new Date().getFullYear()} Nielskitchen. All rights reserved.
           </p>
         </div>
       </div>

@@ -4,65 +4,103 @@
 @tailwind components;
 @tailwind utilities;
 
-/* DARK MODE - BLACK + GOLD LUXURY THEME (Default for Nielskitchen) */
+/* REFINED LUXURY THEME - Sophisticated Black, Gold & Cream */
 :root {
-  --button-outline: rgba(255,255,255, .10);
+  --button-outline: rgba(255,255,255, .08);
   --badge-outline: rgba(255,255,255, .05);
   --opaque-button-border-intensity: 9;
-  --elevate-1: rgba(255,255,255, .04);
-  --elevate-2: rgba(255,255,255, .09);
-  --background: 0 0% 4%;
-  --foreground: 45 10% 96%;
-  --border: 45 20% 18%;
-  --card: 0 0% 7%;
-  --card-foreground: 45 10% 96%;
-  --card-border: 45 15% 14%;
-  --sidebar: 0 0% 5%;
-  --sidebar-foreground: 45 10% 96%;
-  --sidebar-border: 45 15% 12%;
-  --sidebar-primary: 45 93% 47%;
-  --sidebar-primary-foreground: 0 0% 5%;
-  --sidebar-accent: 45 10% 12%;
-  --sidebar-accent-foreground: 45 10% 96%;
-  --sidebar-ring: 45 93% 47%;
-  --popover: 0 0% 8%;
-  --popover-foreground: 45 10% 96%;
-  --popover-border: 45 15% 16%;
-  --primary: 45 93% 47%;
-  --primary-foreground: 0 0% 5%;
-  --secondary: 0 0% 12%;
-  --secondary-foreground: 45 10% 96%;
-  --muted: 0 0% 14%;
-  --muted-foreground: 45 5% 55%;
-  --accent: 45 15% 12%;
-  --accent-foreground: 45 10% 96%;
-  --destructive: 0 84% 45%;
-  --destructive-foreground: 0 5% 96%;
-  --input: 45 10% 25%;
-  --ring: 45 93% 47%;
-  --chart-1: 45 93% 50%;
-  --chart-2: 35 95% 55%;
-  --chart-3: 25 90% 50%;
-  --chart-4: 50 85% 45%;
-  --chart-5: 40 80% 55%;
+  --elevate-1: rgba(255,255,255, .03);
+  --elevate-2: rgba(255,255,255, .07);
+  
+  /* Refined dark backgrounds with warmth */
+  --background: 30 8% 6%;
+  --foreground: 40 15% 95%;
+  
+  /* Softer borders with warm undertones */
+  --border: 35 12% 20%;
+  
+  /* Cards with rich charcoal warmth */
+  --card: 25 8% 10%;
+  --card-foreground: 40 15% 95%;
+  --card-border: 35 15% 18%;
+  
+  /* Sidebar with depth */
+  --sidebar: 28 10% 7%;
+  --sidebar-foreground: 40 15% 95%;
+  --sidebar-border: 35 12% 16%;
+  --sidebar-primary: 42 85% 55%;
+  --sidebar-primary-foreground: 30 15% 8%;
+  --sidebar-accent: 35 12% 14%;
+  --sidebar-accent-foreground: 40 15% 95%;
+  --sidebar-ring: 42 85% 55%;
+  
+  /* Popover */
+  --popover: 28 10% 9%;
+  --popover-foreground: 40 15% 95%;
+  --popover-border: 35 12% 18%;
+  
+  /* Primary - Refined warm gold */
+  --primary: 42 85% 55%;
+  --primary-foreground: 30 15% 8%;
+  
+  /* Secondary - Warm cream */
+  --secondary: 38 25% 18%;
+  --secondary-foreground: 40 20% 92%;
+  
+  /* Muted - Sophisticated gray with warmth */
+  --muted: 30 8% 16%;
+  --muted-foreground: 35 10% 55%;
+  
+  /* Accent - Soft bronze/champagne */
+  --accent: 38 20% 16%;
+  --accent-foreground: 40 20% 95%;
+  
+  /* Destructive */
+  --destructive: 0 72% 50%;
+  --destructive-foreground: 0 5% 98%;
+  
+  /* Input styling */
+  --input: 35 15% 22%;
+  --ring: 42 85% 55%;
+  
+  /* Chart colors - warm palette */
+  --chart-1: 42 85% 55%;
+  --chart-2: 28 70% 50%;
+  --chart-3: 15 65% 45%;
+  --chart-4: 48 75% 50%;
+  --chart-5: 35 60% 55%;
+  
+  /* Typography */
   --font-sans: 'Inter', sans-serif;
   --font-serif: 'Playfair Display', serif;
   --font-mono: 'JetBrains Mono', monospace;
+  
   --radius: .5rem;
-  --shadow-2xs: 0px 2px 4px 0px hsl(0 0% 0% / 0.30);
-  --shadow-xs: 0px 2px 6px 0px hsl(0 0% 0% / 0.35);
-  --shadow-sm: 0px 2px 8px 0px hsl(0 0% 0% / 0.40), 0px 1px 4px -1px hsl(0 0% 0% / 0.25);
-  --shadow: 0px 4px 12px 0px hsl(0 0% 0% / 0.45), 0px 2px 6px -1px hsl(0 0% 0% / 0.30);
-  --shadow-md: 0px 6px 16px 0px hsl(0 0% 0% / 0.50), 0px 3px 8px -1px hsl(0 0% 0% / 0.35);
-  --shadow-lg: 0px 8px 24px 0px hsl(0 0% 0% / 0.55), 0px 4px 12px -1px hsl(0 0% 0% / 0.40);
-  --shadow-xl: 0px 12px 32px 0px hsl(0 0% 0% / 0.60), 0px 6px 16px -1px hsl(0 0% 0% / 0.45);
-  --shadow-2xl: 0px 16px 48px 0px hsl(0 0% 0% / 0.65);
+  
+  /* Refined shadows */
+  --shadow-2xs: 0px 2px 4px 0px hsl(25 30% 5% / 0.35);
+  --shadow-xs: 0px 2px 6px 0px hsl(25 30% 5% / 0.40);
+  --shadow-sm: 0px 2px 8px 0px hsl(25 30% 5% / 0.45), 0px 1px 4px -1px hsl(25 30% 5% / 0.30);
+  --shadow: 0px 4px 12px 0px hsl(25 30% 5% / 0.50), 0px 2px 6px -1px hsl(25 30% 5% / 0.35);
+  --shadow-md: 0px 6px 16px 0px hsl(25 30% 5% / 0.55), 0px 3px 8px -1px hsl(25 30% 5% / 0.40);
+  --shadow-lg: 0px 8px 24px 0px hsl(25 30% 5% / 0.60), 0px 4px 12px -1px hsl(25 30% 5% / 0.45);
+  --shadow-xl: 0px 12px 32px 0px hsl(25 30% 5% / 0.65), 0px 6px 16px -1px hsl(25 30% 5% / 0.50);
+  --shadow-2xl: 0px 16px 48px 0px hsl(25 30% 5% / 0.70);
+  
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
-  /* Gold glow for CTAs */
-  --gold-glow: 0 0 20px rgba(212, 175, 55, 0.4);
-  --gold-glow-strong: 0 0 30px rgba(212, 175, 55, 0.6);
+  /* Refined glow effects - softer and more elegant */
+  --gold-glow: 0 0 25px rgba(218, 180, 90, 0.25);
+  --gold-glow-strong: 0 0 40px rgba(218, 180, 90, 0.35);
+  
+  /* Elegant cream accent */
+  --cream: 40 40% 92%;
+  --cream-foreground: 30 15% 15%;
+  
+  /* Warm copper accent for variety */
+  --copper: 25 70% 45%;
+  --copper-foreground: 40 20% 95%;
 
   /* Fallback for older browsers */
   --sidebar-primary-border: hsl(var(--sidebar-primary));
@@ -87,42 +125,42 @@
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
 
-/* Light mode override (optional - not used by default) */
+/* Light mode override (optional) */
 .light {
-  --button-outline: rgba(0,0,0, .10);
-  --badge-outline: rgba(0,0,0, .05);
+  --button-outline: rgba(0,0,0, .08);
+  --badge-outline: rgba(0,0,0, .04);
   --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .08);
-  --background: 45 5% 98%;
-  --foreground: 0 0% 9%;
-  --border: 45 10% 85%;
-  --card: 45 5% 96%;
-  --card-foreground: 0 0% 9%;
-  --card-border: 45 10% 88%;
-  --sidebar: 45 5% 94%;
-  --sidebar-foreground: 0 0% 9%;
-  --sidebar-border: 45 10% 86%;
-  --sidebar-primary: 45 93% 42%;
-  --sidebar-primary-foreground: 45 5% 98%;
-  --sidebar-accent: 45 8% 88%;
-  --sidebar-accent-foreground: 0 0% 9%;
-  --sidebar-ring: 45 93% 42%;
-  --popover: 45 5% 94%;
-  --popover-foreground: 0 0% 9%;
-  --popover-border: 45 10% 82%;
-  --primary: 45 93% 42%;
-  --primary-foreground: 45 5% 98%;
-  --secondary: 45 5% 88%;
-  --secondary-foreground: 0 0% 9%;
-  --muted: 45 5% 90%;
-  --muted-foreground: 0 0% 40%;
-  --accent: 45 12% 88%;
-  --accent-foreground: 0 0% 9%;
-  --destructive: 0 84% 50%;
+  --elevate-1: rgba(0,0,0, .02);
+  --elevate-2: rgba(0,0,0, .06);
+  --background: 40 30% 97%;
+  --foreground: 25 15% 12%;
+  --border: 35 15% 85%;
+  --card: 40 25% 95%;
+  --card-foreground: 25 15% 12%;
+  --card-border: 35 12% 88%;
+  --sidebar: 38 20% 94%;
+  --sidebar-foreground: 25 15% 12%;
+  --sidebar-border: 35 12% 86%;
+  --sidebar-primary: 42 80% 48%;
+  --sidebar-primary-foreground: 40 30% 97%;
+  --sidebar-accent: 38 15% 88%;
+  --sidebar-accent-foreground: 25 15% 12%;
+  --sidebar-ring: 42 80% 48%;
+  --popover: 38 20% 94%;
+  --popover-foreground: 25 15% 12%;
+  --popover-border: 35 12% 82%;
+  --primary: 42 80% 48%;
+  --primary-foreground: 40 30% 97%;
+  --secondary: 38 15% 88%;
+  --secondary-foreground: 25 15% 12%;
+  --muted: 35 12% 90%;
+  --muted-foreground: 25 10% 40%;
+  --accent: 38 18% 88%;
+  --accent-foreground: 25 15% 12%;
+  --destructive: 0 72% 50%;
   --destructive-foreground: 0 5% 98%;
-  --input: 45 8% 70%;
-  --ring: 45 93% 42%;
+  --input: 35 12% 70%;
+  --ring: 42 80% 48%;
 }
 
 @layer base {
@@ -135,7 +173,11 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased;
+    background: linear-gradient(180deg, hsl(30 8% 6%) 0%, hsl(25 10% 8%) 50%, hsl(30 8% 6%) 100%);
+    background-attachment: fixed;
+    color: hsl(var(--foreground));
+    min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -156,7 +198,7 @@
     pointer-events: none;
   }
 
-  /* Gold glow utility */
+  /* Refined gold glow utility */
   .gold-glow {
     box-shadow: var(--gold-glow);
   }
@@ -165,24 +207,64 @@
     box-shadow: var(--gold-glow-strong);
   }
 
-  /* Gold border glow on hover */
-  .gold-border-glow {
-    transition: box-shadow 0.3s ease;
+  /* Elegant hover glow */
+  .hover-glow {
+    transition: box-shadow 0.4s ease, transform 0.3s ease;
   }
 
-  .gold-border-glow:hover {
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+  .hover-glow:hover {
+    box-shadow: 0 4px 20px rgba(218, 180, 90, 0.15), 0 0 40px rgba(218, 180, 90, 0.08);
+  }
+
+  /* Cream text utility */
+  .text-cream {
+    color: hsl(40 40% 92%);
+  }
+
+  /* Gradient backgrounds */
+  .bg-gradient-luxury {
+    background: linear-gradient(135deg, hsl(30 10% 8%) 0%, hsl(28 12% 12%) 50%, hsl(30 10% 8%) 100%);
+  }
+
+  .bg-gradient-warm {
+    background: linear-gradient(180deg, hsl(35 15% 10%) 0%, hsl(30 10% 8%) 100%);
+  }
+
+  .bg-gradient-card {
+    background: linear-gradient(145deg, hsl(28 10% 12%) 0%, hsl(25 8% 10%) 100%);
+  }
+
+  /* Gold gradient text */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(42 85% 60%) 0%, hsl(38 80% 50%) 50%, hsl(42 85% 60%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Subtle pattern overlay */
+  .pattern-overlay {
+    position: relative;
+  }
+
+  .pattern-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 2px 2px, rgba(218, 180, 90, 0.03) 1px, transparent 0);
+    background-size: 40px 40px;
+    pointer-events: none;
   }
 
   /* Smooth fade-in animation */
   .fade-in {
-    animation: fadeIn 0.5s ease-out forwards;
+    animation: fadeIn 0.6s ease-out forwards;
   }
 
   @keyframes fadeIn {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(12px);
     }
     to {
       opacity: 1;
@@ -192,13 +274,13 @@
 
   /* Slide up animation */
   .slide-up {
-    animation: slideUp 0.4s ease-out forwards;
+    animation: slideUp 0.5s ease-out forwards;
   }
 
   @keyframes slideUp {
     from {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(24px);
     }
     to {
       opacity: 1;
@@ -274,21 +356,27 @@
   }
 }
 
-/* Custom scrollbar for the luxury feel */
+/* Elegant scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(var(--background));
+  background: hsl(30 8% 8%);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted));
-  border-radius: 4px;
+  background: hsl(35 15% 25%);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary) / 0.6);
+  background: hsl(42 60% 45%);
+}
+
+/* Focus states - refined */
+:focus-visible {
+  outline: 2px solid hsl(42 85% 55% / 0.5);
+  outline-offset: 2px;
 }

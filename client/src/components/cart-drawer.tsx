@@ -7,7 +7,6 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useCart } from "@/lib/cart-context";
 import { CheckoutModal } from "@/components/checkout-modal";
@@ -20,21 +19,21 @@ export function CartDrawer() {
   return (
     <>
       <Sheet open={isCartOpen} onOpenChange={setCartOpen}>
-        <SheetContent className="w-full sm:max-w-md bg-background border-l border-primary/20 flex flex-col">
-          <SheetHeader className="border-b border-primary/20 pb-4">
-            <SheetTitle className="flex items-center gap-2 font-serif text-xl">
-              <ShoppingBag className="h-5 w-5 text-primary" />
+        <SheetContent className="w-full sm:max-w-md bg-[hsl(28_10%_8%)] border-l border-[hsl(35_15%_18%)] flex flex-col">
+          <SheetHeader className="border-b border-[hsl(35_15%_18%)] pb-4">
+            <SheetTitle className="flex items-center gap-3 font-serif text-xl text-[hsl(40_20%_90%)]">
+              <ShoppingBag className="h-5 w-5 text-[hsl(42_70%_55%)]" />
               Your Cart
             </SheetTitle>
           </SheetHeader>
 
           {items.length === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center text-center p-6">
-              <ShoppingBag className="h-16 w-16 text-muted-foreground/30 mb-4" />
-              <h3 className="text-lg font-medium text-foreground mb-2">
+              <ShoppingBag className="h-16 w-16 text-[hsl(35_12%_25%)] mb-4" />
+              <h3 className="text-lg font-medium text-[hsl(40_15%_80%)] mb-2">
                 Your cart is empty
               </h3>
-              <p className="text-muted-foreground text-sm">
+              <p className="text-[hsl(35_10%_50%)] text-sm">
                 Add some delicious Nigerian dishes to get started.
               </p>
             </div>
@@ -45,17 +44,17 @@ export function CartDrawer() {
                   {items.map((item) => (
                     <div
                       key={`${item.foodId}-${item.size}`}
-                      className="flex gap-4 p-4 rounded-md bg-card border border-card-border"
+                      className="flex gap-4 p-4 rounded-md bg-[hsl(28_12%_11%)] border border-[hsl(35_15%_18%)]"
                       data-testid={`cart-item-${item.foodId}-${item.size}`}
                     >
                       <div className="flex-1 space-y-1">
-                        <h4 className="font-medium text-foreground">
+                        <h4 className="font-medium text-[hsl(40_20%_88%)]">
                           {item.foodName}
                         </h4>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-[hsl(35_10%_50%)]">
                           {item.size}
                         </p>
-                        <p className="text-primary font-semibold">
+                        <p className="text-[hsl(42_70%_58%)] font-semibold">
                           ${item.price}
                         </p>
                       </div>
@@ -64,7 +63,7 @@ export function CartDrawer() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                          className="h-8 w-8 text-[hsl(35_10%_45%)] hover:text-[hsl(0_65%_55%)] hover:bg-[hsl(0_50%_20%/0.2)]"
                           onClick={() => removeItem(item.foodId, item.size)}
                           data-testid={`button-remove-${item.foodId}-${item.size}`}
                         >
@@ -75,7 +74,7 @@ export function CartDrawer() {
                           <Button
                             variant="outline"
                             size="icon"
-                            className="h-8 w-8 border-primary/30"
+                            className="h-8 w-8 border-[hsl(35_20%_22%)] bg-[hsl(30_12%_14%)] text-[hsl(42_60%_55%)]"
                             onClick={() =>
                               updateQuantity(
                                 item.foodId,
@@ -85,10 +84,10 @@ export function CartDrawer() {
                             }
                             data-testid={`button-decrease-${item.foodId}-${item.size}`}
                           >
-                            <Minus className="h-3 w-3 text-primary" />
+                            <Minus className="h-3 w-3" />
                           </Button>
                           <span
-                            className="w-8 text-center font-medium"
+                            className="w-8 text-center font-medium text-[hsl(40_15%_85%)]"
                             data-testid={`text-quantity-${item.foodId}-${item.size}`}
                           >
                             {item.quantity}
@@ -96,7 +95,7 @@ export function CartDrawer() {
                           <Button
                             variant="outline"
                             size="icon"
-                            className="h-8 w-8 border-primary/30"
+                            className="h-8 w-8 border-[hsl(35_20%_22%)] bg-[hsl(30_12%_14%)] text-[hsl(42_60%_55%)]"
                             onClick={() =>
                               updateQuantity(
                                 item.foodId,
@@ -106,7 +105,7 @@ export function CartDrawer() {
                             }
                             data-testid={`button-increase-${item.foodId}-${item.size}`}
                           >
-                            <Plus className="h-3 w-3 text-primary" />
+                            <Plus className="h-3 w-3" />
                           </Button>
                         </div>
                       </div>
@@ -115,11 +114,11 @@ export function CartDrawer() {
                 </div>
               </ScrollArea>
 
-              <div className="border-t border-primary/20 pt-4 space-y-4">
+              <div className="border-t border-[hsl(35_15%_18%)] pt-5 space-y-5">
                 <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Subtotal</span>
+                  <span className="text-[hsl(35_12%_55%)]">Subtotal</span>
                   <span
-                    className="text-2xl font-bold text-primary"
+                    className="text-2xl font-bold text-[hsl(42_75%_58%)]"
                     data-testid="text-subtotal"
                   >
                     ${subtotal}
@@ -127,7 +126,7 @@ export function CartDrawer() {
                 </div>
 
                 <Button
-                  className="w-full text-lg gold-glow"
+                  className="w-full text-lg bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)] font-semibold shadow-lg"
                   size="lg"
                   onClick={() => {
                     setCartOpen(false);

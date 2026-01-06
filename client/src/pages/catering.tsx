@@ -132,18 +132,18 @@ export default function Catering() {
   if (submitted) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
-        <Card className="max-w-md w-full border-primary/20 bg-card">
+        <Card className="max-w-md w-full border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)]">
           <CardContent className="py-12 text-center space-y-6">
             <div className="flex justify-center">
-              <div className="h-20 w-20 rounded-full bg-primary/10 flex items-center justify-center">
-                <CheckCircle className="h-10 w-10 text-primary" />
+              <div className="h-20 w-20 rounded-full bg-gradient-to-br from-[hsl(145_50%_35%/0.2)] to-[hsl(145_50%_25%/0.1)] flex items-center justify-center">
+                <CheckCircle className="h-10 w-10 text-[hsl(145_55%_50%)]" />
               </div>
             </div>
-            <div className="space-y-2">
-              <h2 className="text-2xl font-serif font-bold text-foreground">
+            <div className="space-y-3">
+              <h2 className="text-2xl font-serif font-bold text-[hsl(40_20%_90%)]">
                 Request Received!
               </h2>
-              <p className="text-muted-foreground">
+              <p className="text-[hsl(35_10%_55%)]">
                 Thanks! Nielskitchen will contact you shortly to confirm your
                 catering request.
               </p>
@@ -154,6 +154,7 @@ export default function Catering() {
                 setShowForm(false);
                 form.reset();
               }}
+              className="bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)]"
               data-testid="button-new-request"
             >
               Submit Another Request
@@ -165,26 +166,26 @@ export default function Catering() {
   }
 
   return (
-    <div className="min-h-screen py-12 md:py-20">
+    <div className="min-h-screen py-16 md:py-24">
       <div className="container px-4 md:px-6">
         {!showForm ? (
           <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12 fade-in">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 text-primary text-sm mb-6">
-                <ChefHat className="h-4 w-4" />
-                <span>Premium Catering</span>
+            <div className="text-center mb-14 fade-in">
+              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[hsl(42_50%_40%/0.3)] bg-[hsl(35_30%_15%/0.5)] backdrop-blur-sm mb-8">
+                <ChefHat className="h-4 w-4 text-[hsl(42_85%_60%)]" />
+                <span className="text-[hsl(40_30%_80%)] text-sm font-medium tracking-wide">Premium Catering</span>
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-4">
-                Elevate Your <span className="text-primary">Event</span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6">
+                Elevate Your <span className="text-gradient-gold">Event</span>
               </h1>
-              <p className="text-muted-foreground max-w-2xl mx-auto text-lg mb-8">
+              <p className="text-[hsl(35_12%_55%)] max-w-2xl mx-auto text-lg mb-10">
                 From intimate gatherings to grand celebrations, we bring
                 authentic Nigerian flavors to your special occasions with
                 impeccable service.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
               {[
                 {
                   icon: Users,
@@ -204,17 +205,17 @@ export default function Catering() {
               ].map((feature, index) => (
                 <Card
                   key={index}
-                  className="border-card-border bg-card/50 fade-in"
+                  className="border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)] hover-glow fade-in"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
-                  <CardContent className="p-6 text-center">
-                    <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                      <feature.icon className="h-6 w-6 text-primary" />
+                  <CardContent className="p-8 text-center">
+                    <div className="h-14 w-14 rounded-full bg-gradient-to-br from-[hsl(42_60%_40%/0.15)] to-[hsl(38_50%_30%/0.1)] flex items-center justify-center mx-auto mb-5">
+                      <feature.icon className="h-7 w-7 text-[hsl(42_70%_58%)]" />
                     </div>
-                    <h3 className="font-serif font-semibold text-foreground mb-1">
+                    <h3 className="font-serif font-semibold text-[hsl(40_20%_88%)] mb-2">
                       {feature.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-[hsl(35_10%_50%)]">
                       {feature.description}
                     </p>
                   </CardContent>
@@ -225,7 +226,7 @@ export default function Catering() {
             <div className="text-center">
               <Button
                 size="lg"
-                className="text-lg px-8 gold-glow"
+                className="text-lg px-10 bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)] font-semibold shadow-lg"
                 onClick={() => setShowForm(true)}
                 data-testid="button-start-catering-request"
               >
@@ -236,11 +237,11 @@ export default function Catering() {
           </div>
         ) : (
           <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl md:text-4xl font-serif font-bold mb-2">
-                Catering <span className="text-primary">Request Form</span>
+            <div className="text-center mb-10">
+              <h2 className="text-3xl md:text-4xl font-serif font-bold mb-3">
+                Catering <span className="text-gradient-gold">Request Form</span>
               </h2>
-              <p className="text-muted-foreground">
+              <p className="text-[hsl(35_12%_55%)]">
                 Fill out the form below and we'll get back to you shortly.
               </p>
             </div>
@@ -250,9 +251,9 @@ export default function Catering() {
                 onSubmit={form.handleSubmit(onSubmit)}
                 className="space-y-8"
               >
-                <Card className="border-primary/20 bg-card">
+                <Card className="border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)]">
                   <CardHeader>
-                    <CardTitle className="font-serif text-primary flex items-center gap-2">
+                    <CardTitle className="font-serif text-[hsl(42_65%_60%)] flex items-center gap-2">
                       <Users className="h-5 w-5" />
                       Customer Information
                     </CardTitle>
@@ -263,11 +264,11 @@ export default function Catering() {
                       name="firstName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>First Name *</FormLabel>
+                          <FormLabel className="text-[hsl(38_15%_70%)]">First Name *</FormLabel>
                           <FormControl>
                             <Input
                               placeholder="John"
-                              className="bg-secondary border-input"
+                              className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]"
                               {...field}
                               data-testid="input-first-name"
                             />
@@ -281,11 +282,11 @@ export default function Catering() {
                       name="lastName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Last Name *</FormLabel>
+                          <FormLabel className="text-[hsl(38_15%_70%)]">Last Name *</FormLabel>
                           <FormControl>
                             <Input
                               placeholder="Doe"
-                              className="bg-secondary border-input"
+                              className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]"
                               {...field}
                               data-testid="input-last-name"
                             />
@@ -299,12 +300,12 @@ export default function Catering() {
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Email *</FormLabel>
+                          <FormLabel className="text-[hsl(38_15%_70%)]">Email *</FormLabel>
                           <FormControl>
                             <Input
                               type="email"
                               placeholder="john@example.com"
-                              className="bg-secondary border-input"
+                              className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]"
                               {...field}
                               data-testid="input-email"
                             />
@@ -318,11 +319,11 @@ export default function Catering() {
                       name="phone"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Phone Number *</FormLabel>
+                          <FormLabel className="text-[hsl(38_15%_70%)]">Phone Number *</FormLabel>
                           <FormControl>
                             <Input
                               placeholder="(555) 123-4567"
-                              className="bg-secondary border-input"
+                              className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]"
                               {...field}
                               data-testid="input-catering-phone"
                             />
@@ -334,9 +335,9 @@ export default function Catering() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-primary/20 bg-card">
+                <Card className="border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)]">
                   <CardHeader>
-                    <CardTitle className="font-serif text-primary flex items-center gap-2">
+                    <CardTitle className="font-serif text-[hsl(42_65%_60%)] flex items-center gap-2">
                       <Calendar className="h-5 w-5" />
                       Event Details
                     </CardTitle>

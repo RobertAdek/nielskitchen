@@ -40,17 +40,17 @@ export function FoodCard({ food }: FoodCardProps) {
 
   return (
     <Card
-      className="group border-card-border bg-card gold-border-glow transition-all duration-300"
+      className="group border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)] hover:border-[hsl(42_50%_35%/0.4)] hover-glow transition-all duration-400"
       data-testid={`card-food-${food.id}`}
     >
       <CardContent className="p-5">
         <div className="space-y-4">
           <div>
-            <h3 className="font-serif text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
+            <h3 className="font-serif text-lg font-semibold text-[hsl(40_20%_90%)] group-hover:text-[hsl(42_70%_65%)] transition-colors duration-300">
               {food.name}
             </h3>
             {food.description && (
-              <p className="text-sm text-muted-foreground mt-1">
+              <p className="text-sm text-[hsl(35_10%_50%)] mt-1.5 leading-relaxed">
                 {food.description}
               </p>
             )}
@@ -60,7 +60,7 @@ export function FoodCard({ food }: FoodCardProps) {
             <div className="flex items-center justify-between gap-3">
               <Badge
                 variant="outline"
-                className="border-primary/50 text-primary bg-primary/5"
+                className="border-[hsl(42_40%_40%/0.4)] text-[hsl(42_60%_60%)] bg-[hsl(42_30%_20%/0.3)]"
                 data-testid={`badge-price-request-${food.id}`}
               >
                 Price on Request
@@ -68,7 +68,7 @@ export function FoodCard({ food }: FoodCardProps) {
               <Button
                 variant="outline"
                 size="sm"
-                className="border-primary/50 text-primary hover:bg-primary/10"
+                className="border-[hsl(42_40%_40%/0.4)] text-[hsl(42_60%_60%)] bg-transparent"
                 data-testid={`button-request-quote-${food.id}`}
               >
                 Request Quote
@@ -81,7 +81,7 @@ export function FoodCard({ food }: FoodCardProps) {
                   <Badge
                     key={option.size}
                     variant="secondary"
-                    className="bg-primary/10 text-primary border-0"
+                    className="bg-[hsl(35_20%_16%)] text-[hsl(40_25%_75%)] border-0 font-medium"
                   >
                     {option.size}: ${option.price}
                   </Badge>
@@ -92,7 +92,7 @@ export function FoodCard({ food }: FoodCardProps) {
                 {food.priceOptions.length > 1 ? (
                   <Select value={selectedSize} onValueChange={setSelectedSize}>
                     <SelectTrigger
-                      className="flex-1 bg-secondary border-input"
+                      className="flex-1 bg-[hsl(30_12%_14%)] border-[hsl(35_15%_22%)] text-[hsl(40_15%_85%)]"
                       data-testid={`select-size-${food.id}`}
                     >
                       <SelectValue placeholder="Select size" />
@@ -106,7 +106,7 @@ export function FoodCard({ food }: FoodCardProps) {
                     </SelectContent>
                   </Select>
                 ) : (
-                  <div className="flex-1 text-lg font-bold text-primary">
+                  <div className="flex-1 text-xl font-bold text-[hsl(42_75%_60%)]">
                     ${food.priceOptions[0]?.price}
                   </div>
                 )}
@@ -115,9 +115,9 @@ export function FoodCard({ food }: FoodCardProps) {
                   onClick={handleAddToCart}
                   className={`${
                     justAdded
-                      ? "bg-green-600 hover:bg-green-600"
-                      : "bg-primary hover:bg-primary/90"
-                  } transition-colors`}
+                      ? "bg-[hsl(145_60%_40%)] text-white"
+                      : "bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)]"
+                  } font-semibold transition-all duration-300`}
                   data-testid={`button-add-cart-${food.id}`}
                 >
                   {justAdded ? (
