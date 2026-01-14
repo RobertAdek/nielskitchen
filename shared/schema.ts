@@ -171,18 +171,28 @@ export const MOCKTAILS: Mocktail[] = [
 export const GUEST_RANGES = ["Less than 50", "50-100", "101-200", "201-500"] as const;
 export const BUDGET_RANGES = ["$1500-$2500", "$2501-$3500", "$3501-$4500", "$4501 and more"] as const;
 export const MEAL_TYPES = ["Appetizer", "Breakfast/Brunch", "Lunch", "Dinner"] as const;
-export const MAIN_DISH_OPTIONS = ["Jollof Rice", "Fried Rice", "Ofada/White Rice", "Pounded Yam", "Spaghetti", "Abula", "Ewa Agoyin with bread"] as const;
+export const MAIN_DISH_OPTIONS = ["Jollof Rice", "Fried Rice", "Ofada/White Rice", "Pundo Yam", "Spaghetti", "Abula", "Ewa Agoyin with Bread"] as const;
 export const PROTEIN_OPTIONS = ["Beef", "Goat meat", "Chicken", "Turkey", "Fish"] as const;
-export const SIDE_OPTIONS = ["Plantain/Dodo", "Moin-moin", "Gizdodo"] as const;
+export const SIDE_OPTIONS = ["Plantain/Dodo", "Moi-Moi", "Gizdodo"] as const;
 export const SAUCE_OPTIONS = ["Efo Riro", "Egusi", "Ofada", "Ayamase"] as const;
 export const APPETIZER_OPTIONS = ["Salad", "Small chops"] as const;
 export const DINING_WARE_OPTIONS = [
-  { value: "own", label: "I will supply my own" },
-  { value: "basic", label: "Basic ($2.50/guest)" },
-  { value: "deluxe", label: "Deluxe ($4.50/guest)" },
-  { value: "china", label: "Real China ($7.50/guest)" },
+  { value: "own", label: "I will supply my own dining ware" },
+  { value: "basic", label: "Basic dining ware - $2.50 per guest" },
+  { value: "deluxe", label: "Deluxe dining ware - $4.50 per guest" },
+  { value: "china", label: "Real China - $7.50 per guest" },
 ] as const;
-export const KIDS_MEAL_OPTIONS = ["Popcorn", "Chicken & fries", "Waffles and chicken", "Spaghetti", "Spaghetti & chicken", "Ice cream", "Kids drink"] as const;
+
+export const SERVER_OPTIONS = [
+  { value: "yes", label: "Yes I do - $15/hr" },
+  { value: "no", label: "No, I just need the food setup/dropped off/pickup" },
+] as const;
+
+export const DRINK_OPTIONS = [
+  { value: "yes", label: "Yes - I want Nielskitchen to provide drinks at additional cost" },
+  { value: "no", label: "No - I will provide my own drinks" },
+] as const;
+export const KIDS_MEAL_OPTIONS = ["Popcorn", "Chicken & Fries", "Waffles and Chicken", "Spaghetti", "Spaghetti & Chicken", "Ice Cream", "Kids Drink"] as const;
 
 // Legacy user types for compatibility
 export const users = pgTable("users", {

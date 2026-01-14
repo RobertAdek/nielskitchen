@@ -38,6 +38,8 @@ import {
   SAUCE_OPTIONS,
   APPETIZER_OPTIONS,
   DINING_WARE_OPTIONS,
+  SERVER_OPTIONS,
+  DRINK_OPTIONS,
   KIDS_MEAL_OPTIONS,
 } from "@shared/schema";
 
@@ -64,8 +66,8 @@ const cateringFormSchema = z.object({
   saucesOther: z.string().optional(),
   appetizers: z.array(z.string()).min(1, "Select at least one appetizer"),
   appetizersOther: z.string().optional(),
-  needsServers: z.boolean(),
-  needsDrinks: z.boolean(),
+  needsServers: z.string().min(1, "Please select an option"),
+  needsDrinks: z.string().min(1, "Please select an option"),
   diningWare: z.string().min(1, "Dining ware selection is required"),
   dietaryRestrictions: z.string().optional(),
   additionalNotes: z.string().optional(),
@@ -104,8 +106,8 @@ export default function Catering() {
       saucesOther: "",
       appetizers: [],
       appetizersOther: "",
-      needsServers: false,
-      needsDrinks: false,
+      needsServers: "",
+      needsDrinks: "",
       diningWare: "",
       dietaryRestrictions: "",
       additionalNotes: "",
@@ -440,9 +442,9 @@ export default function Catering() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-primary/20 bg-card">
+                <Card className="border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)]">
                   <CardHeader>
-                    <CardTitle className="font-serif text-primary flex items-center gap-2">
+                    <CardTitle className="font-serif text-[hsl(42_65%_60%)] flex items-center gap-2">
                       <Users className="h-5 w-5" />
                       Guest Information & Budget
                     </CardTitle>
@@ -570,9 +572,9 @@ export default function Catering() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-primary/20 bg-card">
+                <Card className="border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)]">
                   <CardHeader>
-                    <CardTitle className="font-serif text-primary flex items-center gap-2">
+                    <CardTitle className="font-serif text-[hsl(42_65%_60%)] flex items-center gap-2">
                       <UtensilsCrossed className="h-5 w-5" />
                       Menu Selections
                     </CardTitle>
@@ -843,9 +845,9 @@ export default function Catering() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-primary/20 bg-card">
+                <Card className="border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)]">
                   <CardHeader>
-                    <CardTitle className="font-serif text-primary flex items-center gap-2">
+                    <CardTitle className="font-serif text-[hsl(42_65%_60%)] flex items-center gap-2">
                       <Sparkles className="h-5 w-5" />
                       Service Add-ons
                     </CardTitle>
@@ -855,20 +857,33 @@ export default function Catering() {
                       control={form.control}
                       name="needsServers"
                       render={({ field }) => (
-                        <FormItem className="flex items-center justify-between rounded-lg border border-input p-4">
-                          <div className="space-y-0.5">
-                            <FormLabel>Servers Needed?</FormLabel>
-                            <FormDescription>
-                              Yes ($15/hr) or No (drop-off/setup only)
-                            </FormDescription>
-                          </div>
+                        <FormItem>
+                          <FormLabel>Do you need servers for your event? *</FormLabel>
                           <FormControl>
-                            <Switch
-                              checked={field.value}
-                              onCheckedChange={field.onChange}
-                              data-testid="switch-servers"
-                            />
+                            <RadioGroup
+                              onValueChange={field.onChange}
+                              defaultValue={field.value}
+                              className="space-y-2"
+                            >
+                              {SERVER_OPTIONS.map((option) => (
+                                <FormItem
+                                  key={option.value}
+                                  className="flex items-center space-x-3 space-y-0"
+                                >
+                                  <FormControl>
+                                    <RadioGroupItem
+                                      value={option.value}
+                                      data-testid={`radio-servers-${option.value}`}
+                                    />
+                                  </FormControl>
+                                  <FormLabel className="font-normal cursor-pointer">
+                                    {option.label}
+                                  </FormLabel>
+                                </FormItem>
+                              ))}
+                            </RadioGroup>
                           </FormControl>
+                          <FormMessage />
                         </FormItem>
                       )}
                     />
@@ -877,20 +892,33 @@ export default function Catering() {
                       control={form.control}
                       name="needsDrinks"
                       render={({ field }) => (
-                        <FormItem className="flex items-center justify-between rounded-lg border border-input p-4">
-                          <div className="space-y-0.5">
-                            <FormLabel>Drinks Needed?</FormLabel>
-                            <FormDescription>
-                              Yes (additional cost) or No (client provides)
-                            </FormDescription>
-                          </div>
+                        <FormItem>
+                          <FormLabel>Do you need drinks for your event? *</FormLabel>
                           <FormControl>
-                            <Switch
-                              checked={field.value}
-                              onCheckedChange={field.onChange}
-                              data-testid="switch-drinks"
-                            />
+                            <RadioGroup
+                              onValueChange={field.onChange}
+                              defaultValue={field.value}
+                              className="space-y-2"
+                            >
+                              {DRINK_OPTIONS.map((option) => (
+                                <FormItem
+                                  key={option.value}
+                                  className="flex items-center space-x-3 space-y-0"
+                                >
+                                  <FormControl>
+                                    <RadioGroupItem
+                                      value={option.value}
+                                      data-testid={`radio-drinks-${option.value}`}
+                                    />
+                                  </FormControl>
+                                  <FormLabel className="font-normal cursor-pointer">
+                                    {option.label}
+                                  </FormLabel>
+                                </FormItem>
+                              ))}
+                            </RadioGroup>
                           </FormControl>
+                          <FormMessage />
                         </FormItem>
                       )}
                     />
@@ -932,9 +960,9 @@ export default function Catering() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-primary/20 bg-card">
+                <Card className="border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)]">
                   <CardHeader>
-                    <CardTitle className="font-serif text-primary">
+                    <CardTitle className="font-serif text-[hsl(42_65%_60%)]">
                       Additional Information
                     </CardTitle>
                   </CardHeader>
