@@ -51,6 +51,13 @@ export function Footer() {
               >
                 Mocktails
               </Link>
+              <Link
+                href="/terms"
+                className="text-[hsl(40_10%_45%)] hover:text-gold transition-colors text-sm"
+                data-testid="link-footer-terms"
+              >
+                Terms of Service
+              </Link>
             </nav>
           </div>
 

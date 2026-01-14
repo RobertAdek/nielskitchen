@@ -10,6 +10,7 @@ import { Footer } from "@/components/footer";
 import Home from "@/pages/home";
 import Catering from "@/pages/catering";
 import Mocktails from "@/pages/mocktails";
+import Terms from "@/pages/terms";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/catering" component={Catering} />
       <Route path="/mocktails" component={Mocktails} />
+      <Route path="/terms" component={Terms} />
       <Route component={NotFound} />
     </Switch>
   );
