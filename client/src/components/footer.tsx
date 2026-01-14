@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Phone, Mail, MapPin, Facebook, Instagram, Twitter } from "lucide-react";
+import logoImage from "@assets/ChatGPT_Image_Jan_14,_2026,_12_21_06_PM_1768411304066.png";
 
 export function Footer() {
   return (
@@ -8,9 +9,11 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16">
           <div className="space-y-5">
             <Link href="/" className="inline-flex items-center gap-3">
-              <div className="w-10 h-10 rounded-md bg-[hsl(0_0%_8%)] border border-[hsl(45_90%_55%/0.3)] flex items-center justify-center">
-                <span className="text-gold font-serif font-bold text-lg">N</span>
-              </div>
+              <img 
+                src={logoImage} 
+                alt="Niels Kitchen Logo" 
+                className="w-14 h-14 object-contain"
+              />
               <span className="font-serif text-2xl font-bold text-gradient-gold">
                 Nielskitchen
               </span>

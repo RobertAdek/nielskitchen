@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/lib/cart-context";
+import logoImage from "@assets/ChatGPT_Image_Jan_14,_2026,_12_21_06_PM_1768411304066.png";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -21,10 +22,13 @@ export function Navigation() {
     <header className="sticky top-0 z-50 w-full border-b border-[hsl(45_30%_15%/0.3)] bg-black/95 backdrop-blur-md supports-[backdrop-filter]:bg-black/85">
       <nav className="container mx-auto flex h-16 items-center justify-between gap-4 px-4 md:px-6">
         <Link href="/" className="flex items-center gap-3" data-testid="link-home-logo">
-          <div className="w-10 h-10 rounded-md bg-[hsl(0_0%_8%)] border border-[hsl(45_90%_55%/0.3)] flex items-center justify-center" data-testid="logo-placeholder">
-            <span className="text-gold font-serif font-bold text-lg">N</span>
-          </div>
-          <span className="font-serif text-xl font-bold text-gradient-gold">Nielskitchen</span>
+          <img 
+            src={logoImage} 
+            alt="Niels Kitchen Logo" 
+            className="w-12 h-12 object-contain"
+            data-testid="logo-image"
+          />
+          <span className="font-serif text-xl font-bold text-gradient-gold hidden sm:inline">Nielskitchen</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-10">
@@ -72,9 +76,11 @@ export function Navigation() {
             <SheetContent side="right" className="w-[280px] bg-black border-l border-[hsl(45_30%_15%/0.3)]">
               <div className="flex flex-col gap-8 mt-8">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-md bg-[hsl(0_0%_8%)] border border-[hsl(45_90%_55%/0.3)] flex items-center justify-center">
-                    <span className="text-gold font-serif font-bold text-lg">N</span>
-                  </div>
+                  <img 
+                    src={logoImage} 
+                    alt="Niels Kitchen Logo" 
+                    className="w-12 h-12 object-contain"
+                  />
                   <span className="font-serif text-xl font-bold text-gradient-gold">Nielskitchen</span>
                 </div>
                 <nav className="flex flex-col gap-5">
