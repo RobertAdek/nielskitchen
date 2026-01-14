@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Phone, Mail, MapPin, Facebook, Instagram, Twitter } from "lucide-react";
-import logoImage from "@assets/ChatGPT_Image_Jan_14,_2026,_12_21_06_PM_1768411304066.png";
+import logoImage from "@assets/ChatGPT_Image_Jan_14,_2026,_12_17_50_PM_1768411696856.png";
 
 export function Footer() {
   return (

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/lib/cart-context";
-import logoImage from "@assets/ChatGPT_Image_Jan_14,_2026,_12_21_06_PM_1768411304066.png";
+import logoImage from "@assets/ChatGPT_Image_Jan_14,_2026,_12_17_50_PM_1768411696856.png";
 
 const navLinks = [
   { href: "/", label: "Home" },
