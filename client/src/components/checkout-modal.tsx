@@ -134,7 +134,7 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className={`bg-[hsl(28_10%_9%)] border-[hsl(35_15%_18%)] ${submitted ? 'sm:max-w-2xl max-h-[90vh] overflow-y-auto' : 'sm:max-w-md'}`}>
+      <DialogContent className={`bg-[hsl(28_10%_9%)] border-[hsl(35_15%_18%)] max-h-[90vh] overflow-y-auto ${submitted ? 'sm:max-w-2xl' : 'sm:max-w-md'}`}>
         {submitted && orderData ? (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
