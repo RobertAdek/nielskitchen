@@ -25,7 +25,7 @@ export function Navigation() {
           <img 
             src={logoImage} 
             alt="Niels Kitchen Logo" 
-            className="w-[4.5rem] h-[4.5rem] object-contain"
+            className="w-[77px] h-[77px] object-contain"
             data-testid="logo-image"
           />
         </Link>
