@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Plus, Check } from "lucide-react";
+import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -65,14 +66,16 @@ export function FoodCard({ food }: FoodCardProps) {
               >
                 Price on Request
               </Badge>
-              <Button
-                variant="outline"
-                size="sm"
-                className="border-[hsl(42_40%_40%/0.4)] text-[hsl(42_60%_60%)] bg-transparent"
-                data-testid={`button-request-quote-${food.id}`}
-              >
-                Request Quote
-              </Button>
+              <Link href="/catering">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="border-[hsl(42_40%_40%/0.4)] text-[hsl(42_60%_60%)] bg-transparent"
+                  data-testid={`button-request-quote-${food.id}`}
+                >
+                  Request Quote
+                </Button>
+              </Link>
             </div>
           ) : (
             <>

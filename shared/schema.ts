@@ -127,10 +127,10 @@ export const PRICED_FOOD_ITEMS: FoodItem[] = [
 
 export const UNPRICED_FOOD_ITEMS: FoodItem[] = [
   // Entrees / Main Dishes - Priced items
-  { id: "yam-pottage", name: "Yam Pottage (Asaro)", category: "Entrees / Main Dishes", priceOptions: [{ size: "Full Tray", price: 200 }], isPriceOnRequest: false },
-  { id: "yam-ogbono", name: "Yam with Ogbono", category: "Entrees / Main Dishes", priceOptions: [{ size: "Full Tray", price: 250 }], isPriceOnRequest: false },
-  { id: "amala-assorted", name: "Amala with Assorted Meat", category: "Entrees / Main Dishes", priceOptions: [{ size: "Full Tray", price: 380 }], isPriceOnRequest: false },
-  { id: "ofada-rice", name: "Ofada Rice", category: "Entrees / Main Dishes", priceOptions: [{ size: "Full Tray", price: 100 }], isPriceOnRequest: false },
+  { id: "yam-pottage", name: "Yam Pottage (Asaro)", category: "Entrees / Main Dishes", priceOptions: [{ size: "Full Tray", price: 200 }, { size: "Half Tray", price: 100 }], isPriceOnRequest: false },
+  { id: "yam-ogbono", name: "Yam with Ogbono", category: "Entrees / Main Dishes", priceOptions: [{ size: "Full Tray", price: 250 }, { size: "Half Tray", price: 125 }], isPriceOnRequest: false },
+  { id: "amala-assorted", name: "Amala with Assorted Meat", category: "Entrees / Main Dishes", priceOptions: [{ size: "Full Tray", price: 380 }, { size: "Half Tray", price: 190 }], isPriceOnRequest: false },
+  { id: "ofada-rice", name: "Ofada Rice", category: "Entrees / Main Dishes", priceOptions: [{ size: "Full Tray", price: 100 }, { size: "Half Tray", price: 50 }], isPriceOnRequest: false },
   // Entrees / Main Dishes - Price on request
   { id: "yam-okra", name: "Yam with Okra", category: "Entrees / Main Dishes", priceOptions: [], isPriceOnRequest: true },
   { id: "yam-ewedu", name: "Yam with Ewedu Soup", category: "Entrees / Main Dishes", priceOptions: [], isPriceOnRequest: true },
@@ -140,14 +140,14 @@ export const UNPRICED_FOOD_ITEMS: FoodItem[] = [
   { id: "steamed-jollof", name: "Steamed Rice (Jollof)", category: "Entrees / Main Dishes", priceOptions: [], isPriceOnRequest: true },
   { id: "fried-yam", name: "Fried Yam (with sauce)", category: "Entrees / Main Dishes", priceOptions: [], isPriceOnRequest: true },
   // Proteins Add-ons - Priced items
-  { id: "baked-chicken-wings", name: "Baked Chicken Wings", category: "Proteins", priceOptions: [{ size: "Full Tray", price: 200 }], isPriceOnRequest: false },
-  { id: "gizzard", name: "Gizzard", category: "Proteins", priceOptions: [{ size: "Full Tray", price: 200 }], isPriceOnRequest: false },
+  { id: "baked-chicken-wings", name: "Baked Chicken Wings", category: "Proteins", priceOptions: [{ size: "Full Tray", price: 200 }, { size: "Half Tray", price: 100 }], isPriceOnRequest: false },
+  { id: "gizzard", name: "Gizzard", category: "Proteins", priceOptions: [{ size: "Full Tray", price: 200 }, { size: "Half Tray", price: 100 }], isPriceOnRequest: false },
   // Salads - Price on request
   { id: "house-salad", name: "House Salad", category: "Salads", priceOptions: [], isPriceOnRequest: true },
   { id: "chef-salad", name: "Chef Salad", category: "Salads", priceOptions: [], isPriceOnRequest: true },
   { id: "coleslaw", name: "Coleslaw", category: "Salads", priceOptions: [], isPriceOnRequest: true },
   // Sides - Priced items
-  { id: "plantain", name: "Plantain", category: "Sides", priceOptions: [{ size: "Full Tray", price: 160 }], isPriceOnRequest: false },
+  { id: "plantain", name: "Plantain", category: "Sides", priceOptions: [{ size: "Full Tray", price: 160 }, { size: "Half Tray", price: 80 }], isPriceOnRequest: false },
   { id: "moin-moin", name: "Moin-Moin", category: "Sides", priceOptions: [{ size: "Per Dozen", price: 50 }], isPriceOnRequest: false },
   // Sides - Price on request
   { id: "beans-porridge", name: "Beans Porridge", category: "Sides", priceOptions: [], isPriceOnRequest: true },

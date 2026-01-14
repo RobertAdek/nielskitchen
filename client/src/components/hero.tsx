@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 import cateringImg from "@assets/stock_images/elegant_catering_foo_9d04d48f.jpg";
 import privateDiningImg from "@assets/stock_images/private_dining_elega_68333dac.jpg";
@@ -19,8 +21,26 @@ const services = [
 ];
 
 export function Hero() {
+  const { toast } = useToast();
+  const [email, setEmail] = useState("");
+
   const scrollToMenu = () => {
     document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handleNewsletterSignup = () => {
+    if (!email) {
+      toast({
+        title: "Please enter your email",
+        variant: "destructive",
+      });
+      return;
+    }
+    toast({
+      title: "Thanks for signing up!",
+      description: "You'll receive updates and special promotions.",
+    });
+    setEmail("");
   };
 
   return (
@@ -91,13 +111,15 @@ export function Hero() {
                   Nielskitchen is far more than a catering company; we are an unforgettable experience.
                 </p>
               </div>
-              <Button
-                variant="outline"
-                className="border-[hsl(45_90%_55%/0.4)] text-gold hover:bg-[hsl(45_90%_55%/0.1)] mt-4"
-                data-testid="button-contact-story"
-              >
-                Contact Us
-              </Button>
+              <Link href="/catering">
+                <Button
+                  variant="outline"
+                  className="border-[hsl(45_90%_55%/0.4)] text-gold hover:bg-[hsl(45_90%_55%/0.1)] mt-4"
+                  data-testid="button-contact-story"
+                >
+                  Contact Us
+                </Button>
+              </Link>
             </div>
             
             <div className="relative fade-in">
@@ -149,13 +171,15 @@ export function Hero() {
                       {service.title}
                     </h3>
                     <p className="text-[hsl(40_10%_45%)] text-sm mb-4">{service.description}</p>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="border-[hsl(45_90%_55%/0.3)] text-gold hover:bg-[hsl(45_90%_55%/0.1)]"
-                    >
-                      Learn More
-                    </Button>
+                    <Link href="/catering">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="border-[hsl(45_90%_55%/0.3)] text-gold hover:bg-[hsl(45_90%_55%/0.1)]"
+                      >
+                        Learn More
+                      </Button>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -197,10 +221,13 @@ export function Hero() {
               <input
                 type="email"
                 placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="px-4 py-3 rounded-md bg-[hsl(0_0%_8%)] border border-[hsl(45_30%_20%/0.3)] text-cream placeholder:text-[hsl(40_10%_35%)] focus:outline-none focus:border-[hsl(45_90%_55%/0.5)] flex-1 max-w-sm"
                 data-testid="input-newsletter-email"
               />
               <Button
+                onClick={handleNewsletterSignup}
                 className="bg-gradient-to-r from-[hsl(45_90%_55%)] to-[hsl(42_85%_50%)] text-black font-semibold px-8"
                 data-testid="button-newsletter-signup"
               >
