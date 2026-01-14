@@ -29,7 +29,6 @@ export interface CartItem {
 export interface Mocktail {
   id: string;
   name: string;
-  ingredients: string[];
 }
 
 // Order schemas
@@ -184,14 +183,14 @@ export const ALL_FOOD_ITEMS: FoodItem[] = [...PRICED_FOOD_ITEMS, ...UNPRICED_FOO
 
 // Mocktails data
 export const MOCKTAILS: Mocktail[] = [
-  { id: "barbados", name: "Barbados", ingredients: ["Coconut Milk", "Grenadine", "Orange Juice", "Pineapple Juice", "Blue Curaçao (non-alcoholic)"] },
-  { id: "strawberry-mojito", name: "Strawberry Mojito", ingredients: ["Fresh Strawberries (3-4)", "Fresh Lime", "Strawberry Syrup"] },
-  { id: "colombian-coconut-limeade", name: "Colombian Coconut Limeade", ingredients: ["½ cup Lime Juice", "1 can Coconut Milk", "¼ cup Sweetened Condensed Milk", "2 cups Ice", "½ cup Cold Water"] },
-  { id: "peach-honey-lemon", name: "Peach Honey Lemon", ingredients: ["Lemon Juice", "Honey", "Soda Water", "Butterfly Pea Tea"] },
-  { id: "pina-colada-spritz", name: "Piña Colada Spritz", ingredients: ["Pineapple Juice", "Lime Juice", "Coconut Syrup", "Soda Water"] },
-  { id: "coconut-sunrise", name: "Coconut Sunrise", ingredients: ["Pineapple Juice", "Orange Juice", "Coconut Milk"] },
-  { id: "tropical-raspberry-sunset", name: "Tropical Raspberry Sunset", ingredients: ["½ cup Raspberry Purée", "1 cup Pineapple Juice", "½ cup Orange Juice", "¼ cup Grenadine Syrup", "½ cup Sparkling Water or Lemon-Lime Soda", "Build on Ice"] },
-  { id: "watermelon-mojito", name: "Watermelon Mojito", ingredients: ["Watermelon", "Fresh Lemon/Lime", "Mint Leaves", "Simple Syrup"] },
+  { id: "barbados", name: "Barbados" },
+  { id: "strawberry-mojito", name: "Strawberry Mojito" },
+  { id: "colombian-coconut-limeade", name: "Colombian Coconut Limeade" },
+  { id: "peach-honey-lemon", name: "Peach Honey Lemon" },
+  { id: "pina-colada-spritz", name: "Piña Colada Spritz" },
+  { id: "coconut-sunrise", name: "Coconut Sunrise" },
+  { id: "tropical-raspberry-sunset", name: "Tropical Raspberry Sunset" },
+  { id: "watermelon-mojito", name: "Watermelon Mojito" },
 ];
 
 // Catering form options

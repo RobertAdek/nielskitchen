@@ -7,7 +7,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   Dialog,
   DialogContent,
@@ -22,43 +29,79 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { MOCKTAILS, MOCKTAIL_SERVING_SIZES, type Mocktail } from "@shared/schema";
+import { MOCKTAILS, type Mocktail } from "@shared/schema";
 import { GlassWater, CheckCircle, Loader2 } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 
-const mocktailRequestSchema = z.object({
+const EVENT_TYPES = [
+  "Wedding",
+  "Birthday Party",
+  "Corporate Event",
+  "Private Party",
+  "Baby Shower",
+  "Bridal Shower",
+  "Anniversary",
+  "Graduation",
+  "Holiday Party",
+  "Other",
+] as const;
+
+const mocktailServiceSchema = z.object({
   customerName: z.string().min(2, "Name is required"),
   email: z.string().email("Valid email is required"),
   phone: z.string().min(10, "Valid phone number is required"),
   eventDate: z.string().min(1, "Event date is required"),
-  quantity: z.number().min(1, "Quantity is required"),
-  servingSize: z.string().min(1, "Serving size is required"),
-  additionalNotes: z.string().optional(),
+  eventStartTime: z.string().min(1, "Start time is required"),
+  eventEndTime: z.string().min(1, "End time is required"),
+  eventLocation: z.string().min(5, "Event location is required"),
+  guestCount: z.number().min(1, "Estimated guest count is required"),
+  eventType: z.string().min(1, "Event type is required"),
+  preferredMocktails: z.string().optional(),
+  specialInstructions: z.string().optional(),
+  confirmService: z.boolean().refine((val) => val === true, {
+    message: "You must confirm you understand the service terms",
+  }),
 });
 
-type MocktailRequestFormData = z.infer<typeof mocktailRequestSchema>;
+type MocktailServiceFormData = z.infer<typeof mocktailServiceSchema>;
 
 export default function Mocktails() {
   const [selectedMocktail, setSelectedMocktail] = useState<Mocktail | null>(null);
   const [showSuccess, setShowSuccess] = useState(false);
 
-  const form = useForm<MocktailRequestFormData>({
-    resolver: zodResolver(mocktailRequestSchema),
+  const form = useForm<MocktailServiceFormData>({
+    resolver: zodResolver(mocktailServiceSchema),
     defaultValues: {
       customerName: "",
       email: "",
       phone: "",
       eventDate: "",
-      quantity: 1,
-      servingSize: "",
-      additionalNotes: "",
+      eventStartTime: "",
+      eventEndTime: "",
+      eventLocation: "",
+      guestCount: 50,
+      eventType: "",
+      preferredMocktails: "",
+      specialInstructions: "",
+      confirmService: false,
     },
   });
 
   const submitRequest = useMutation({
-    mutationFn: async (data: MocktailRequestFormData & { mocktailId: string; mocktailName: string }) => {
-      return apiRequest("POST", "/api/mocktails", data);
+    mutationFn: async (data: MocktailServiceFormData & { mocktailId: string; mocktailName: string }) => {
+      const payload = {
+        mocktailId: data.mocktailId,
+        mocktailName: data.mocktailName,
+        customerName: data.customerName,
+        email: data.email,
+        phone: data.phone,
+        eventDate: data.eventDate,
+        quantity: data.guestCount,
+        servingSize: "full-service",
+        additionalNotes: `Event Type: ${data.eventType}\nLocation: ${data.eventLocation}\nTime: ${data.eventStartTime} - ${data.eventEndTime}\nGuests: ${data.guestCount}\nPreferred Mocktails: ${data.preferredMocktails || "No preference"}\nSpecial Instructions: ${data.specialInstructions || "None"}`,
+      };
+      return apiRequest("POST", "/api/mocktails", payload);
     },
     onSuccess: () => {
       setShowSuccess(true);
@@ -66,7 +109,7 @@ export default function Mocktails() {
     },
   });
 
-  const onSubmit = (data: MocktailRequestFormData) => {
+  const onSubmit = (data: MocktailServiceFormData) => {
     if (!selectedMocktail) return;
     submitRequest.mutate({
       ...data,
@@ -92,9 +135,11 @@ export default function Mocktails() {
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6">
             Mocktails & <span className="text-gradient-gold">Specialty Drinks</span>
           </h1>
-          <p className="text-[hsl(35_12%_55%)] max-w-2xl mx-auto text-lg">
-            Refreshing, beautifully crafted non-alcoholic beverages to complement
-            your dining experience. Click on any drink to request it for your event.
+          <p className="text-[hsl(35_12%_55%)] max-w-3xl mx-auto text-lg mb-6">
+            Niel's Kitchen provides full on-ground mocktail and non-alcoholic drink service for your event.
+          </p>
+          <p className="text-[hsl(40_15%_70%)] max-w-2xl mx-auto text-base">
+            Click on any drink to book our complete beverage service for your special occasion.
           </p>
         </div>
 
@@ -122,22 +167,9 @@ export default function Mocktails() {
                     </Badge>
                   </div>
 
-                  <div className="space-y-3">
-                    <p className="text-sm text-[hsl(35_12%_50%)] font-medium">
-                      Ingredients:
-                    </p>
-                    <ul className="space-y-1.5">
-                      {drink.ingredients.map((ingredient, idx) => (
-                        <li
-                          key={idx}
-                          className="text-sm text-[hsl(40_15%_75%)] flex items-start gap-2"
-                        >
-                          <span className="text-[hsl(42_60%_50%)] mt-1.5 text-[8px]">●</span>
-                          <span>{ingredient}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <p className="text-sm text-[hsl(35_12%_55%)] leading-relaxed">
+                    Premium handcrafted non-alcoholic beverage, professionally prepared and served at your event.
+                  </p>
 
                   <Button 
                     className="w-full mt-4 bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)] font-semibold"
@@ -147,7 +179,7 @@ export default function Mocktails() {
                     }}
                     data-testid={`button-request-${drink.id}`}
                   >
-                    Request This Drink
+                    Book This Service
                   </Button>
                 </div>
               </CardContent>
@@ -162,7 +194,7 @@ export default function Mocktails() {
                 Custom Drinks Available
               </h3>
               <p className="text-[hsl(35_10%_50%)] text-sm leading-relaxed">
-                Looking for a specific mocktail or want to customize ingredients?
+                Looking for a specific mocktail or want to customize your beverage menu?
                 Contact us to discuss your preferences.
               </p>
             </CardContent>
@@ -171,7 +203,7 @@ export default function Mocktails() {
       </div>
 
       <Dialog open={!!selectedMocktail} onOpenChange={handleCloseDialog}>
-        <DialogContent className="max-w-lg bg-[hsl(20_10%_8%)] border-[hsl(35_15%_18%)]">
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-[hsl(20_10%_8%)] border-[hsl(35_15%_18%)]">
           {showSuccess ? (
             <div className="py-8 text-center space-y-6">
               <div className="flex justify-center">
@@ -181,10 +213,10 @@ export default function Mocktails() {
               </div>
               <div className="space-y-3">
                 <h2 className="text-2xl font-serif font-bold text-[hsl(40_20%_90%)]">
-                  Request Received!
+                  Service Request Received!
                 </h2>
                 <p className="text-[hsl(35_10%_55%)]">
-                  Thanks for your interest in {selectedMocktail?.name}! We'll contact you shortly to confirm your order.
+                  Thank you for booking our mocktail service! We'll contact you shortly to confirm your event details.
                 </p>
               </div>
               <Button
@@ -199,12 +231,27 @@ export default function Mocktails() {
             <>
               <DialogHeader>
                 <DialogTitle className="font-serif text-2xl text-[hsl(42_65%_60%)]">
-                  Request {selectedMocktail?.name}
+                  Book Mocktail Service
                 </DialogTitle>
               </DialogHeader>
 
+              <div className="bg-[hsl(35_20%_12%)] border border-[hsl(42_40%_25%/0.3)] rounded-lg p-4 mb-6">
+                <p className="text-[hsl(40_20%_75%)] text-sm leading-relaxed">
+                  By selecting this service, you are booking Niel's Kitchen as your dedicated drinks team for your event.
+                </p>
+                <p className="text-[hsl(40_15%_65%)] text-sm leading-relaxed mt-3">
+                  We will be fully present on the ground to serve all mocktails and non-alcoholic drinks from the beginning to the end of your event. Our responsibility includes planning, preparing, setting up, and professionally serving drinks throughout the event duration.
+                </p>
+                <p className="text-[hsl(40_15%_65%)] text-sm leading-relaxed mt-3">
+                  Your responsibility is to book and pay for the service. Our responsibility is to ensure that all mocktails and drinks are provided, managed, and served seamlessly on the event day.
+                </p>
+                <p className="text-[hsl(42_60%_55%)] text-sm font-medium mt-3">
+                  All mocktails and drinks for this event will be provided exclusively by Niel's Kitchen.
+                </p>
+              </div>
+
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
                   <FormField
                     control={form.control}
                     name="customerName"
@@ -216,7 +263,7 @@ export default function Mocktails() {
                             placeholder="John Doe"
                             className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]"
                             {...field}
-                            data-testid="input-mocktail-name"
+                            data-testid="input-service-name"
                           />
                         </FormControl>
                         <FormMessage />
@@ -237,7 +284,7 @@ export default function Mocktails() {
                               placeholder="john@example.com"
                               className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]"
                               {...field}
-                              data-testid="input-mocktail-email"
+                              data-testid="input-service-email"
                             />
                           </FormControl>
                           <FormMessage />
@@ -255,49 +302,7 @@ export default function Mocktails() {
                               placeholder="(555) 123-4567"
                               className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]"
                               {...field}
-                              data-testid="input-mocktail-phone"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <FormField
-                      control={form.control}
-                      name="eventDate"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-[hsl(38_15%_70%)]">Event Date *</FormLabel>
-                          <FormControl>
-                            <Input
-                              type="date"
-                              className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)]"
-                              {...field}
-                              data-testid="input-mocktail-date"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="quantity"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-[hsl(38_15%_70%)]">Quantity *</FormLabel>
-                          <FormControl>
-                            <Input
-                              type="number"
-                              min="1"
-                              placeholder="1"
-                              className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)]"
-                              {...field}
-                              onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
-                              data-testid="input-mocktail-quantity"
+                              data-testid="input-service-phone"
                             />
                           </FormControl>
                           <FormMessage />
@@ -308,33 +313,150 @@ export default function Mocktails() {
 
                   <FormField
                     control={form.control}
-                    name="servingSize"
+                    name="eventDate"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-[hsl(38_15%_70%)]">Serving Size *</FormLabel>
+                        <FormLabel className="text-[hsl(38_15%_70%)]">Event Date *</FormLabel>
                         <FormControl>
-                          <RadioGroup
-                            onValueChange={field.onChange}
-                            defaultValue={field.value}
-                            className="grid grid-cols-1 md:grid-cols-2 gap-2"
-                          >
-                            {MOCKTAIL_SERVING_SIZES.map((size) => (
-                              <FormItem
-                                key={size.value}
-                                className="flex items-center space-x-3 space-y-0"
+                          <Input
+                            type="date"
+                            className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)]"
+                            {...field}
+                            data-testid="input-service-date"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="eventStartTime"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-[hsl(38_15%_70%)]">Event Start Time *</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="time"
+                              className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)]"
+                              {...field}
+                              data-testid="input-service-start-time"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="eventEndTime"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-[hsl(38_15%_70%)]">Event End Time *</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="time"
+                              className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)]"
+                              {...field}
+                              data-testid="input-service-end-time"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <FormField
+                    control={form.control}
+                    name="eventLocation"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-[hsl(38_15%_70%)]">Event Location *</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="Venue name and address"
+                            className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]"
+                            {...field}
+                            data-testid="input-service-location"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="guestCount"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-[hsl(38_15%_70%)]">Estimated Number of Guests *</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="number"
+                              min="1"
+                              placeholder="50"
+                              className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)]"
+                              {...field}
+                              onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
+                              data-testid="input-service-guests"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="eventType"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-[hsl(38_15%_70%)]">Type of Event *</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger 
+                                className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)]"
+                                data-testid="select-service-event-type"
                               >
-                                <FormControl>
-                                  <RadioGroupItem
-                                    value={size.value}
-                                    data-testid={`radio-size-${size.value}`}
-                                  />
-                                </FormControl>
-                                <FormLabel className="font-normal cursor-pointer text-[hsl(40_15%_75%)]">
-                                  {size.label}
-                                </FormLabel>
-                              </FormItem>
-                            ))}
-                          </RadioGroup>
+                                <SelectValue placeholder="Select event type" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent className="bg-[hsl(25_10%_12%)] border-[hsl(35_15%_20%)]">
+                              {EVENT_TYPES.map((type) => (
+                                <SelectItem 
+                                  key={type} 
+                                  value={type}
+                                  className="text-[hsl(40_15%_80%)] focus:bg-[hsl(42_40%_20%)] focus:text-[hsl(42_60%_70%)]"
+                                >
+                                  {type}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <FormField
+                    control={form.control}
+                    name="preferredMocktails"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-[hsl(38_15%_70%)]">Preferred Mocktail Selection (Optional)</FormLabel>
+                        <FormControl>
+                          <Textarea
+                            placeholder="List any specific mocktails you'd like us to serve, or leave blank for our recommendation..."
+                            className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)] resize-none"
+                            rows={3}
+                            {...field}
+                            data-testid="textarea-service-mocktails"
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -343,20 +465,43 @@ export default function Mocktails() {
 
                   <FormField
                     control={form.control}
-                    name="additionalNotes"
+                    name="specialInstructions"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-[hsl(38_15%_70%)]">Additional Notes</FormLabel>
+                        <FormLabel className="text-[hsl(38_15%_70%)]">Special Instructions or Requests</FormLabel>
                         <FormControl>
                           <Textarea
-                            placeholder="Any special requests or dietary restrictions..."
+                            placeholder="Any dietary restrictions, allergies, or special requirements..."
                             className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)] resize-none"
                             rows={3}
                             {...field}
-                            data-testid="textarea-mocktail-notes"
+                            data-testid="textarea-service-instructions"
                           />
                         </FormControl>
                         <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="confirmService"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-lg border border-[hsl(42_40%_25%/0.3)] bg-[hsl(35_20%_12%)] p-4">
+                        <FormControl>
+                          <Checkbox
+                            checked={field.value}
+                            onCheckedChange={field.onChange}
+                            className="border-[hsl(42_40%_40%)] data-[state=checked]:bg-[hsl(42_70%_50%)] data-[state=checked]:border-[hsl(42_70%_50%)]"
+                            data-testid="checkbox-confirm-service"
+                          />
+                        </FormControl>
+                        <div className="space-y-1 leading-none">
+                          <FormLabel className="text-[hsl(40_20%_75%)] text-sm font-normal cursor-pointer">
+                            I understand that Niel's Kitchen will be responsible for providing and serving all mocktails and non-alcoholic drinks for my event on the selected date.
+                          </FormLabel>
+                          <FormMessage />
+                        </div>
                       </FormItem>
                     )}
                   />
@@ -365,7 +510,7 @@ export default function Mocktails() {
                     type="submit"
                     className="w-full bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)] font-semibold"
                     disabled={submitRequest.isPending}
-                    data-testid="button-submit-mocktail"
+                    data-testid="button-submit-service"
                   >
                     {submitRequest.isPending ? (
                       <>
@@ -373,7 +518,7 @@ export default function Mocktails() {
                         Submitting...
                       </>
                     ) : (
-                      "Submit Request"
+                      "Submit Service Request"
                     )}
                   </Button>
                 </form>
