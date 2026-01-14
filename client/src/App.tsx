@@ -20,7 +20,6 @@ import Gallery from "@/pages/gallery";
 import Account from "@/pages/account";
 import NotFound from "@/pages/not-found";
 
-import AdminLogin from "@/pages/admin/login";
 import AdminLayout from "@/pages/admin/layout";
 import AdminDashboard from "@/pages/admin/index";
 import AdminMenu from "@/pages/admin/menu";
@@ -67,7 +66,6 @@ function AdminRouter() {
 function App() {
   const [location] = useLocation();
   const isAdminRoute = location.startsWith("/admin");
-  const isAdminLogin = location === "/admin/login";
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -75,9 +73,7 @@ function App() {
         <CustomerProvider>
           <AdminProvider>
             <CartProvider>
-              {isAdminLogin ? (
-                <AdminLogin />
-              ) : isAdminRoute ? (
+              {isAdminRoute ? (
                 <AdminRouter />
               ) : (
                 <div className="min-h-screen flex flex-col bg-background">

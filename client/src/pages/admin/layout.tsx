@@ -1,9 +1,10 @@
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { useLocation, Link } from "wouter";
 import { useAdmin } from "@/lib/admin-context";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import { AuthModal } from "@/components/auth-modal";
 import {
   LayoutDashboard,
   UtensilsCrossed,
@@ -18,7 +19,7 @@ import {
   Menu,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { useState } from "react";
+import logoImage from "@assets/ChatGPT_Image_Jan_14,_2026,_12_17_50_PM_1768411696856.png";
 
 interface AdminLayoutProps {
   children: ReactNode;
@@ -43,12 +44,13 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   const { admin, isLoading, logout } = useAdmin();
   const [location, setLocation] = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   useEffect(() => {
     if (!isLoading && !admin) {
-      setLocation("/admin/login");
+      setShowAuthModal(true);
     }
-  }, [admin, isLoading, setLocation]);
+  }, [admin, isLoading]);
 
   if (isLoading) {
     return (
@@ -59,12 +61,41 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   }
 
   if (!admin) {
-    return null;
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-background gap-6 p-4">
+        <img 
+          src={logoImage} 
+          alt="Niels Kitchen Logo" 
+          className="w-24 h-24 object-contain"
+        />
+        <div className="text-center">
+          <h1 className="text-2xl font-serif text-primary mb-2">Admin Access Required</h1>
+          <p className="text-muted-foreground mb-6">Please login with your admin credentials to continue.</p>
+          <Button 
+            onClick={() => setShowAuthModal(true)}
+            className="bg-primary text-primary-foreground"
+            data-testid="button-admin-login-prompt"
+          >
+            Login as Admin
+          </Button>
+        </div>
+        <AuthModal 
+          open={showAuthModal} 
+          onOpenChange={(open) => {
+            setShowAuthModal(open);
+            if (!open && !admin) {
+              setLocation("/");
+            }
+          }}
+          initialMode="login"
+        />
+      </div>
+    );
   }
 
   const handleLogout = () => {
     logout();
-    setLocation("/admin/login");
+    setLocation("/");
   };
 
   const allNavItems = admin.role === "super_admin" 
@@ -76,9 +107,11 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       <div className="p-4 border-b border-border">
         <Link href="/">
           <div className="flex items-center gap-3 cursor-pointer">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <span className="text-primary font-serif text-lg font-bold">NK</span>
-            </div>
+            <img 
+              src={logoImage} 
+              alt="Niels Kitchen Logo" 
+              className="w-10 h-10 object-contain"
+            />
             <div>
               <h2 className="font-serif text-primary font-semibold">Niel's Kitchen</h2>
               <p className="text-xs text-muted-foreground">Admin Dashboard</p>
@@ -148,7 +181,11 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           </SheetContent>
         </Sheet>
         <div className="flex items-center gap-2">
-          <span className="text-primary font-serif font-bold">NK</span>
+          <img 
+            src={logoImage} 
+            alt="Niels Kitchen Logo" 
+            className="w-8 h-8 object-contain"
+          />
           <span className="text-sm font-medium">Admin</span>
         </div>
         <div className="w-10" />

@@ -1,11 +1,14 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { useCustomer } from "@/lib/customer-context";
-import { Loader2, Eye, EyeOff } from "lucide-react";
+import { useAdmin } from "@/lib/admin-context";
+import { Loader2, Eye, EyeOff, Shield } from "lucide-react";
 
 type AuthMode = "login" | "register" | "setPassword";
 
@@ -18,11 +21,14 @@ interface AuthModalProps {
 
 export function AuthModal({ open, onOpenChange, initialMode = "login", prefillEmail }: AuthModalProps) {
   const [mode, setMode] = useState<AuthMode>(initialMode);
+  const [isAdminLogin, setIsAdminLogin] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { toast } = useToast();
-  const { login, register, setPassword } = useCustomer();
+  const { login: customerLogin, register, setPassword } = useCustomer();
+  const { login: adminLogin } = useAdmin();
+  const [, setLocation] = useLocation();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -37,7 +43,7 @@ export function AuthModal({ open, onOpenChange, initialMode = "login", prefillEm
   const validate = () => {
     const newErrors: Record<string, string> = {};
 
-    if (mode === "register") {
+    if (mode === "register" && !isAdminLogin) {
       if (!formData.name.trim()) newErrors.name = "Name is required";
     }
     if (!formData.email.trim()) {
@@ -47,10 +53,10 @@ export function AuthModal({ open, onOpenChange, initialMode = "login", prefillEm
     }
     if (!formData.password) {
       newErrors.password = "Password is required";
-    } else if (formData.password.length < 8) {
+    } else if (formData.password.length < 8 && !isAdminLogin) {
       newErrors.password = "Password must be at least 8 characters";
     }
-    if (mode === "register" || mode === "setPassword") {
+    if ((mode === "register" || mode === "setPassword") && !isAdminLogin) {
       if (formData.password !== formData.confirmPassword) {
         newErrors.confirmPassword = "Passwords do not match";
       }
@@ -66,9 +72,17 @@ export function AuthModal({ open, onOpenChange, initialMode = "login", prefillEm
 
     setIsLoading(true);
     try {
-      if (mode === "login") {
-        await login(formData.email, formData.password);
+      if (isAdminLogin) {
+        await adminLogin(formData.email, formData.password);
+        toast({ title: "Welcome back, Admin!" });
+        onOpenChange(false);
+        resetForm();
+        setLocation("/admin");
+      } else if (mode === "login") {
+        await customerLogin(formData.email, formData.password);
         toast({ title: "Welcome back!" });
+        onOpenChange(false);
+        resetForm();
       } else if (mode === "register") {
         await register({
           name: formData.name,
@@ -77,12 +91,14 @@ export function AuthModal({ open, onOpenChange, initialMode = "login", prefillEm
           password: formData.password,
         });
         toast({ title: "Account created successfully!" });
+        onOpenChange(false);
+        resetForm();
       } else if (mode === "setPassword") {
         await setPassword(formData.email, formData.password);
         toast({ title: "Password set successfully!" });
+        onOpenChange(false);
+        resetForm();
       }
-      onOpenChange(false);
-      resetForm();
     } catch (error: any) {
       if (error.needsPassword) {
         setMode("setPassword");
@@ -92,7 +108,7 @@ export function AuthModal({ open, onOpenChange, initialMode = "login", prefillEm
         });
       } else {
         toast({ 
-          title: mode === "login" ? "Login failed" : mode === "register" ? "Registration failed" : "Failed to set password",
+          title: isAdminLogin ? "Admin login failed" : mode === "login" ? "Login failed" : mode === "register" ? "Registration failed" : "Failed to set password",
           description: error.error || error.message || "Please try again",
           variant: "destructive" 
         });
@@ -107,24 +123,36 @@ export function AuthModal({ open, onOpenChange, initialMode = "login", prefillEm
     setErrors({});
     setShowPassword(false);
     setShowConfirmPassword(false);
+    setIsAdminLogin(false);
+    setMode("login");
   };
 
   const switchMode = (newMode: AuthMode) => {
     setMode(newMode);
     setErrors({});
+    if (newMode === "register") {
+      setIsAdminLogin(false);
+    }
+  };
+
+  const handleOpenChange = (newOpen: boolean) => {
+    if (!newOpen) {
+      resetForm();
+    }
+    onOpenChange(newOpen);
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md bg-card border-primary/20">
         <DialogHeader>
           <DialogTitle className="text-2xl font-serif text-primary">
-            {mode === "login" ? "Welcome Back" : mode === "register" ? "Create Account" : "Set Your Password"}
+            {isAdminLogin ? "Admin Login" : mode === "login" ? "Welcome Back" : mode === "register" ? "Create Account" : "Set Your Password"}
           </DialogTitle>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
-          {mode === "register" && (
+          {mode === "register" && !isAdminLogin && (
             <div className="space-y-2">
               <Label htmlFor="name">Full Name</Label>
               <Input
@@ -154,7 +182,7 @@ export function AuthModal({ open, onOpenChange, initialMode = "login", prefillEm
             {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
           </div>
 
-          {mode === "register" && (
+          {mode === "register" && !isAdminLogin && (
             <div className="space-y-2">
               <Label htmlFor="phone">Phone (Optional)</Label>
               <Input
@@ -193,7 +221,7 @@ export function AuthModal({ open, onOpenChange, initialMode = "login", prefillEm
             {errors.password && <p className="text-sm text-destructive">{errors.password}</p>}
           </div>
 
-          {(mode === "register" || mode === "setPassword") && (
+          {(mode === "register" || mode === "setPassword") && !isAdminLogin && (
             <div className="space-y-2">
               <Label htmlFor="confirmPassword">Confirm Password</Label>
               <div className="relative">
@@ -220,6 +248,20 @@ export function AuthModal({ open, onOpenChange, initialMode = "login", prefillEm
             </div>
           )}
 
+          {mode === "login" && (
+            <div className="flex items-center justify-between py-2 px-3 rounded-lg bg-muted/50">
+              <div className="flex items-center gap-2">
+                <Shield className="h-4 w-4 text-primary" />
+                <span className="text-sm font-medium">Admin Login</span>
+              </div>
+              <Switch
+                checked={isAdminLogin}
+                onCheckedChange={setIsAdminLogin}
+                data-testid="switch-admin-login"
+              />
+            </div>
+          )}
+
           <Button 
             type="submit" 
             className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
@@ -227,11 +269,11 @@ export function AuthModal({ open, onOpenChange, initialMode = "login", prefillEm
             data-testid="button-auth-submit"
           >
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {mode === "login" ? "Login" : mode === "register" ? "Create Account" : "Set Password"}
+            {isAdminLogin ? "Login as Admin" : mode === "login" ? "Login" : mode === "register" ? "Create Account" : "Set Password"}
           </Button>
         </form>
 
-        {mode !== "setPassword" && (
+        {mode !== "setPassword" && !isAdminLogin && (
           <div className="mt-4 text-center text-sm text-muted-foreground">
             {mode === "login" ? (
               <>
@@ -264,6 +306,12 @@ export function AuthModal({ open, onOpenChange, initialMode = "login", prefillEm
         {mode === "setPassword" && (
           <p className="mt-4 text-center text-sm text-muted-foreground">
             We've saved your details from a previous order. Create a password to access your account.
+          </p>
+        )}
+
+        {isAdminLogin && (
+          <p className="mt-2 text-center text-xs text-muted-foreground">
+            Use admin credentials to access the dashboard
           </p>
         )}
       </DialogContent>
