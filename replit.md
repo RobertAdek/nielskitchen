@@ -1,13 +1,15 @@
-# Nielskitchen - Premium Nigerian Catering Website
+# Nielskitchen - Premium Luxury Catering Website
 
 ## Overview
-A modern, premium-looking responsive website for Nielskitchen featuring a black + gold luxury theme. The site allows customers to browse the food menu, add items to cart, place orders, request catering services, and view mocktail offerings.
+A modern, premium-looking responsive website for Nielskitchen featuring a pure black background with gold/cream luxury theme. The site allows customers to browse the food menu, add items to cart, place orders, request catering services, view mocktail offerings, and includes a comprehensive admin dashboard.
 
 ## Tech Stack
 - **Frontend**: React + Vite with TypeScript
 - **Styling**: Tailwind CSS with custom black + gold luxury theme
-- **Backend**: Express.js with in-memory storage
-- **State Management**: React Context (Cart), TanStack Query (API)
+- **Backend**: Express.js with PostgreSQL database
+- **Database**: PostgreSQL with Drizzle ORM
+- **Authentication**: JWT-based admin authentication with bcrypt password hashing
+- **State Management**: React Context (Cart, Admin), TanStack Query (API)
 - **Routing**: Wouter
 
 ## Project Structure
@@ -27,86 +29,129 @@ client/
 │   │   ├── home.tsx
 │   │   ├── catering.tsx
 │   │   ├── mocktails.tsx
-│   │   └── not-found.tsx
+│   │   ├── terms.tsx
+│   │   ├── privacy.tsx
+│   │   ├── about.tsx
+│   │   ├── faq.tsx
+│   │   ├── gallery.tsx
+│   │   ├── not-found.tsx
+│   │   └── admin/
+│   │       ├── login.tsx
+│   │       ├── layout.tsx
+│   │       ├── index.tsx (dashboard)
+│   │       ├── menu.tsx
+│   │       ├── orders.tsx
+│   │       ├── catering.tsx
+│   │       ├── mocktail-requests.tsx
+│   │       ├── settings.tsx
+│   │       └── profile.tsx
 │   ├── lib/
 │   │   ├── cart-context.tsx
+│   │   ├── admin-context.tsx
 │   │   ├── queryClient.ts
 │   │   └── utils.ts
 │   ├── App.tsx
 │   └── index.css
 ├── index.html
 server/
-├── routes.ts          # API endpoints
-├── storage.ts         # In-memory data storage
+├── routes.ts          # Public API endpoints
+├── admin-routes.ts    # Admin API endpoints with RBAC
+├── storage.ts         # Database storage implementation
+├── db.ts              # Database connection
+├── seed-admin.ts      # Seed script for initial admin
 └── index.ts
 shared/
-└── schema.ts          # Data models and types
+└── schema.ts          # Drizzle schema and types
 ```
 
 ## Features
 
-### Home Page (Food Ordering)
+### Public Site
+
+#### Home Page (Food Ordering)
 - Hero section with branding and CTAs
-- Food menu organized by categories:
-  - Rice & Main Staples (priced)
-  - Proteins (priced)
-  - Soups (priced)
-  - Small Chops / Snacks (priced)
-  - Entrees / Main Dishes (price on request)
-  - Salads (price on request)
-  - Sides (price on request)
+- Food menu organized by categories with half-tray pricing
 - Search and category filtering
 - Add to cart functionality for priced items
 - "Price on Request" badge for unpriced items
 
-### Cart & Checkout
+#### Cart & Checkout
 - Slide-out cart drawer
 - Quantity controls (+/-)
 - Subtotal calculation
-- Checkout modal with:
-  - Customer name
-  - Phone number
-  - Pickup/Delivery note
-  - Preferred date/time
-  - Order notes
-- Success confirmation message
+- Checkout with invoice generation
+- Payment via Zelle (nielskitchenllc@gmail.com) and CashApp
 
-### Catering Page
+#### Catering Page
 - Premium hero section with service highlights
-- Comprehensive catering request form:
-  - Customer info (name, email, phone)
-  - Event details (date, location, times)
-  - Guest count and budget
-  - Menu selections (main dishes, proteins, sides, sauces, appetizers)
-  - Service add-ons (servers, drinks, dining ware)
-  - Kids party options (conditional)
-  - Dietary restrictions and notes
+- Comprehensive catering consultation form
 
-### Mocktails Page
+#### Mocktails Page
 - Non-alcoholic specialty drinks display
-- Card layout with drink names and ingredients
-- 8 signature mocktails included
+- On-ground service booking
+
+#### Informational Pages
+- Terms of Service
+- Privacy Policy
+- About Us
+- FAQ
+- Gallery with media upload
+
+### Admin Dashboard
+
+#### Authentication
+- JWT-based login with 24-hour token expiration
+- Password hashing with bcrypt
+- Token validation and automatic logout on expiry
+- Required SESSION_SECRET environment variable (no fallback)
+
+#### Role-Based Access Control (RBAC)
+- **super_admin**: Full access including admin management and audit logs
+- **admin**: Can manage menu, orders, catering, settings
+- **viewer**: Read-only access to all data
+
+#### Dashboard Features
+- Stats overview (orders, catering, revenue)
+- Menu management (CRUD for items and categories)
+- Orders management with status updates
+- Catering requests management
+- Mocktail requests management
+- Site settings configuration
+- Audit logs (super_admin only)
+- Admin user management (super_admin only)
+- Profile and password management
 
 ## API Endpoints
 
-### Orders
+### Public API
 - `POST /api/orders` - Create a new food order
-- `GET /api/orders` - Get all orders
 - `GET /api/orders/:id` - Get specific order
-
-### Catering
 - `POST /api/catering` - Submit catering request
-- `GET /api/catering` - Get all catering requests
-- `GET /api/catering/:id` - Get specific request
+- `POST /api/mocktail-requests` - Submit mocktail request
+
+### Admin API (all require authentication)
+- `POST /api/admin/login` - Admin login
+- `GET /api/admin/me` - Get current admin profile
+- `PATCH /api/admin/me` - Update profile
+- `POST /api/admin/change-password` - Change password
+- Menu items, categories, orders, catering, mocktails CRUD
+- Settings management
+- Audit logs (super_admin)
+- Admin management (super_admin)
 
 ## Design System
-- **Primary Color**: Gold (#D4AF37 / hsl 45 93% 47%)
-- **Background**: Deep black (4% lightness)
-- **Cards**: Dark charcoal (7% lightness)
+- **Primary Color**: Gold (hsl 45 90% 55%)
+- **Secondary**: Cream (hsl 42 35% 88%)
+- **Background**: Pure black (hsl 0 0% 4%)
+- **Cards**: Dark charcoal (hsl 0 0% 7%)
 - **Typography**: 
   - Headings: Playfair Display (serif)
   - Body: Inter (sans-serif)
 - **Effects**: Gold glow on CTAs, smooth hover transitions
+
+## Environment Variables
+- `DATABASE_URL` - PostgreSQL connection string
+- `SESSION_SECRET` - Required for JWT authentication (no fallback allowed)
 
 ## Running the Application
 ```bash
@@ -114,10 +159,27 @@ npm run dev
 ```
 The application runs on port 5000.
 
+## Seeding Admin User
+```bash
+npx tsx server/seed-admin.ts
+```
+Creates default super_admin: admin@nielskitchen.com / admin123
+
+## Contact Information
+- **WhatsApp**: 3177601549
+- **Email**: nielskitchenllc@gmail.com
+- **Instagram**: https://www.instagram.com/nielskitchen/
+- **Zelle Payment**: nielskitchenllc@gmail.com
+
+## User Preferences
+- Universal luxury catering language only - NO regional/African references
+- Pure black background with gold/cream color scheme
+- NK monogram logo (77x77px in header)
+- Manual payment verification (Zelle/CashApp)
+
 ## Recent Changes
-- Initial implementation of complete MVP
-- Black + gold luxury theme configuration
-- Food ordering with cart functionality
-- Comprehensive catering request form
-- Mocktails showcase page
-- Backend API for orders and catering requests
+- Added PostgreSQL database with Drizzle ORM
+- Implemented comprehensive admin dashboard with RBAC
+- Added JWT authentication with security best practices
+- Created seed script for initial admin user
+- Fixed security issues: required JWT secret, role-based middleware, token expiration handling
