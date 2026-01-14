@@ -20,15 +20,14 @@ export function Navigation() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[hsl(45_30%_15%/0.3)] bg-black/95 backdrop-blur-md supports-[backdrop-filter]:bg-black/85">
-      <nav className="container mx-auto flex h-16 items-center justify-between gap-4 px-4 md:px-6">
-        <Link href="/" className="flex items-center gap-3" data-testid="link-home-logo">
+      <nav className="container mx-auto flex h-24 items-center justify-between gap-4 px-4 md:px-6">
+        <Link href="/" className="flex items-center" data-testid="link-home-logo">
           <img 
             src={logoImage} 
             alt="Niels Kitchen Logo" 
-            className="w-12 h-12 object-contain"
+            className="w-36 h-36 object-contain"
             data-testid="logo-image"
           />
-          <span className="font-serif text-xl font-bold text-gradient-gold hidden sm:inline">Nielskitchen</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-10">
@@ -75,13 +74,12 @@ export function Navigation() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[280px] bg-black border-l border-[hsl(45_30%_15%/0.3)]">
               <div className="flex flex-col gap-8 mt-8">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center">
                   <img 
                     src={logoImage} 
                     alt="Niels Kitchen Logo" 
-                    className="w-12 h-12 object-contain"
+                    className="w-24 h-24 object-contain"
                   />
-                  <span className="font-serif text-xl font-bold text-gradient-gold">Nielskitchen</span>
                 </div>
                 <nav className="flex flex-col gap-5">
                   {navLinks.map((link) => (
