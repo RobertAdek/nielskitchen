@@ -90,6 +90,33 @@ export const insertCateringRequestSchema = createInsertSchema(cateringRequests).
 export type InsertCateringRequest = z.infer<typeof insertCateringRequestSchema>;
 export type CateringRequest = typeof cateringRequests.$inferSelect;
 
+// Mocktail request schemas
+export const mocktailRequests = pgTable("mocktail_requests", {
+  id: varchar("id").primaryKey(),
+  mocktailId: text("mocktail_id").notNull(),
+  mocktailName: text("mocktail_name").notNull(),
+  customerName: text("customer_name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone").notNull(),
+  eventDate: text("event_date").notNull(),
+  quantity: integer("quantity").notNull(),
+  servingSize: text("serving_size").notNull(),
+  additionalNotes: text("additional_notes"),
+  status: text("status").notNull().default("pending"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertMocktailRequestSchema = createInsertSchema(mocktailRequests).omit({ id: true, createdAt: true });
+export type InsertMocktailRequest = z.infer<typeof insertMocktailRequestSchema>;
+export type MocktailRequest = typeof mocktailRequests.$inferSelect;
+
+export const MOCKTAIL_SERVING_SIZES = [
+  { value: "pitcher", label: "Pitcher (serves 6-8)" },
+  { value: "gallon", label: "Gallon (serves 12-16)" },
+  { value: "dispenser", label: "Beverage Dispenser (serves 25-30)" },
+  { value: "custom", label: "Custom Amount" },
+] as const;
+
 // Food data
 export const FOOD_CATEGORIES = [
   "Rice & Main Staples",

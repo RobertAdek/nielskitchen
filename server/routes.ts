@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertOrderSchema, insertCateringRequestSchema } from "@shared/schema";
+import { insertOrderSchema, insertCateringRequestSchema, insertMocktailRequestSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(
@@ -134,6 +134,46 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error fetching catering request:", error);
       res.status(500).json({ error: "Failed to fetch catering request" });
+    }
+  });
+
+  // Create a new mocktail request
+  app.post("/api/mocktails", async (req, res) => {
+    try {
+      const mocktailData = {
+        mocktailId: req.body.mocktailId,
+        mocktailName: req.body.mocktailName,
+        customerName: req.body.customerName,
+        email: req.body.email,
+        phone: req.body.phone,
+        eventDate: req.body.eventDate,
+        quantity: req.body.quantity,
+        servingSize: req.body.servingSize,
+        additionalNotes: req.body.additionalNotes || null,
+        status: "pending",
+      };
+      
+      const validatedData = insertMocktailRequestSchema.parse(mocktailData);
+      const request = await storage.createMocktailRequest(validatedData);
+      res.status(201).json(request);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ error: "Invalid mocktail request data", details: error.errors });
+      } else {
+        console.error("Error creating mocktail request:", error);
+        res.status(500).json({ error: "Failed to create mocktail request" });
+      }
+    }
+  });
+
+  // Get all mocktail requests
+  app.get("/api/mocktails", async (req, res) => {
+    try {
+      const requests = await storage.getMocktailRequests();
+      res.json(requests);
+    } catch (error) {
+      console.error("Error fetching mocktail requests:", error);
+      res.status(500).json({ error: "Failed to fetch mocktail requests" });
     }
   });
 
