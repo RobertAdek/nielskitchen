@@ -4,7 +4,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* REFINED LUXURY THEME - Rich Warm Tones with Gold Accents */
+/* LUXURY BLACK & GOLD THEME */
 :root {
   --button-outline: rgba(255,255,255, .08);
   --badge-outline: rgba(255,255,255, .05);
@@ -12,63 +12,63 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .08);
   
-  /* Warm rich background tones */
-  --background: 25 14% 10%;
-  --foreground: 38 20% 94%;
+  /* Pure black backgrounds */
+  --background: 0 0% 4%;
+  --foreground: 45 30% 92%;
   
-  /* Warm borders */
-  --border: 30 15% 22%;
+  /* Dark borders with subtle gold tint */
+  --border: 40 10% 18%;
   
-  /* Cards with warm brown undertones */
-  --card: 28 12% 13%;
-  --card-foreground: 38 20% 94%;
-  --card-border: 32 14% 20%;
+  /* Cards - slightly lighter black */
+  --card: 0 0% 7%;
+  --card-foreground: 45 30% 92%;
+  --card-border: 40 15% 15%;
   
-  /* Sidebar with depth */
-  --sidebar: 28 10% 7%;
-  --sidebar-foreground: 40 15% 95%;
-  --sidebar-border: 35 12% 16%;
-  --sidebar-primary: 42 85% 55%;
-  --sidebar-primary-foreground: 30 15% 8%;
-  --sidebar-accent: 35 12% 14%;
-  --sidebar-accent-foreground: 40 15% 95%;
-  --sidebar-ring: 42 85% 55%;
+  /* Sidebar - deep black */
+  --sidebar: 0 0% 3%;
+  --sidebar-foreground: 45 25% 90%;
+  --sidebar-border: 40 10% 12%;
+  --sidebar-primary: 45 90% 55%;
+  --sidebar-primary-foreground: 0 0% 5%;
+  --sidebar-accent: 40 10% 10%;
+  --sidebar-accent-foreground: 45 25% 90%;
+  --sidebar-ring: 45 90% 55%;
   
   /* Popover */
-  --popover: 28 10% 9%;
-  --popover-foreground: 40 15% 95%;
-  --popover-border: 35 12% 18%;
+  --popover: 0 0% 5%;
+  --popover-foreground: 45 25% 90%;
+  --popover-border: 40 10% 15%;
   
-  /* Primary - Refined warm gold */
-  --primary: 42 85% 55%;
-  --primary-foreground: 30 15% 8%;
+  /* Primary - Rich Gold */
+  --primary: 45 90% 55%;
+  --primary-foreground: 0 0% 5%;
   
-  /* Secondary - Warm cream */
-  --secondary: 38 25% 18%;
-  --secondary-foreground: 40 20% 92%;
+  /* Secondary - Cream */
+  --secondary: 42 35% 88%;
+  --secondary-foreground: 0 0% 8%;
   
-  /* Muted - Sophisticated gray with warmth */
-  --muted: 30 8% 16%;
-  --muted-foreground: 35 10% 55%;
+  /* Muted - Dark gray */
+  --muted: 0 0% 12%;
+  --muted-foreground: 40 10% 50%;
   
-  /* Accent - Soft bronze/champagne */
-  --accent: 38 20% 16%;
-  --accent-foreground: 40 20% 95%;
+  /* Accent - Cream tones */
+  --accent: 42 25% 85%;
+  --accent-foreground: 0 0% 8%;
   
   /* Destructive */
   --destructive: 0 72% 50%;
   --destructive-foreground: 0 5% 98%;
   
   /* Input styling */
-  --input: 35 15% 22%;
-  --ring: 42 85% 55%;
+  --input: 40 10% 18%;
+  --ring: 45 90% 55%;
   
-  /* Chart colors - warm palette */
-  --chart-1: 42 85% 55%;
-  --chart-2: 28 70% 50%;
-  --chart-3: 15 65% 45%;
-  --chart-4: 48 75% 50%;
-  --chart-5: 35 60% 55%;
+  /* Chart colors */
+  --chart-1: 45 90% 55%;
+  --chart-2: 42 35% 88%;
+  --chart-3: 35 70% 50%;
+  --chart-4: 50 80% 50%;
+  --chart-5: 38 60% 60%;
   
   /* Typography */
   --font-sans: 'Inter', sans-serif;
@@ -77,30 +77,30 @@
   
   --radius: .5rem;
   
-  /* Refined shadows */
-  --shadow-2xs: 0px 2px 4px 0px hsl(25 30% 5% / 0.35);
-  --shadow-xs: 0px 2px 6px 0px hsl(25 30% 5% / 0.40);
-  --shadow-sm: 0px 2px 8px 0px hsl(25 30% 5% / 0.45), 0px 1px 4px -1px hsl(25 30% 5% / 0.30);
-  --shadow: 0px 4px 12px 0px hsl(25 30% 5% / 0.50), 0px 2px 6px -1px hsl(25 30% 5% / 0.35);
-  --shadow-md: 0px 6px 16px 0px hsl(25 30% 5% / 0.55), 0px 3px 8px -1px hsl(25 30% 5% / 0.40);
-  --shadow-lg: 0px 8px 24px 0px hsl(25 30% 5% / 0.60), 0px 4px 12px -1px hsl(25 30% 5% / 0.45);
-  --shadow-xl: 0px 12px 32px 0px hsl(25 30% 5% / 0.65), 0px 6px 16px -1px hsl(25 30% 5% / 0.50);
-  --shadow-2xl: 0px 16px 48px 0px hsl(25 30% 5% / 0.70);
+  /* Shadows with deep black */
+  --shadow-2xs: 0px 2px 4px 0px hsl(0 0% 0% / 0.5);
+  --shadow-xs: 0px 2px 6px 0px hsl(0 0% 0% / 0.55);
+  --shadow-sm: 0px 2px 8px 0px hsl(0 0% 0% / 0.6), 0px 1px 4px -1px hsl(0 0% 0% / 0.4);
+  --shadow: 0px 4px 12px 0px hsl(0 0% 0% / 0.65), 0px 2px 6px -1px hsl(0 0% 0% / 0.45);
+  --shadow-md: 0px 6px 16px 0px hsl(0 0% 0% / 0.7), 0px 3px 8px -1px hsl(0 0% 0% / 0.5);
+  --shadow-lg: 0px 8px 24px 0px hsl(0 0% 0% / 0.75), 0px 4px 12px -1px hsl(0 0% 0% / 0.55);
+  --shadow-xl: 0px 12px 32px 0px hsl(0 0% 0% / 0.8), 0px 6px 16px -1px hsl(0 0% 0% / 0.6);
+  --shadow-2xl: 0px 16px 48px 0px hsl(0 0% 0% / 0.85);
   
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
-  /* Refined glow effects - softer and more elegant */
-  --gold-glow: 0 0 25px rgba(218, 180, 90, 0.25);
-  --gold-glow-strong: 0 0 40px rgba(218, 180, 90, 0.35);
+  /* Gold glow effects */
+  --gold-glow: 0 0 25px rgba(218, 180, 90, 0.3);
+  --gold-glow-strong: 0 0 40px rgba(218, 180, 90, 0.45);
   
   /* Elegant cream accent */
-  --cream: 40 40% 92%;
-  --cream-foreground: 30 15% 15%;
+  --cream: 42 35% 88%;
+  --cream-foreground: 0 0% 8%;
   
-  /* Warm copper accent for variety */
-  --copper: 25 70% 45%;
-  --copper-foreground: 40 20% 95%;
+  /* Rich gold accent */
+  --gold: 45 90% 55%;
+  --gold-foreground: 0 0% 5%;
 
   /* Fallback for older browsers */
   --sidebar-primary-border: hsl(var(--sidebar-primary));
@@ -175,10 +175,9 @@
   body {
     @apply font-sans antialiased;
     background: 
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(120, 90, 50, 0.08) 0%, transparent 50%),
-      radial-gradient(ellipse 60% 40% at 90% 80%, rgba(100, 70, 40, 0.06) 0%, transparent 40%),
-      radial-gradient(ellipse 50% 30% at 10% 60%, rgba(80, 60, 35, 0.05) 0%, transparent 40%),
-      linear-gradient(175deg, hsl(20 12% 12%) 0%, hsl(25 15% 10%) 25%, hsl(30 12% 8%) 50%, hsl(28 10% 11%) 75%, hsl(22 14% 9%) 100%);
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(218, 180, 90, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 90% 80%, rgba(218, 180, 90, 0.04) 0%, transparent 40%),
+      hsl(0 0% 4%);
     background-attachment: fixed;
     color: hsl(var(--foreground));
     min-height: 100vh;
@@ -240,10 +239,20 @@
 
   /* Gold gradient text */
   .text-gradient-gold {
-    background: linear-gradient(135deg, hsl(42 85% 60%) 0%, hsl(38 80% 50%) 50%, hsl(42 85% 60%) 100%);
+    background: linear-gradient(135deg, hsl(45 95% 65%) 0%, hsl(42 90% 55%) 50%, hsl(45 95% 65%) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+  
+  /* Cream text */
+  .text-cream {
+    color: hsl(42 35% 88%);
+  }
+  
+  /* Gold text */
+  .text-gold {
+    color: hsl(45 90% 55%);
   }
 
   /* Subtle pattern overlay */
@@ -367,16 +376,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(30 8% 8%);
+  background: hsl(0 0% 4%);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(35 15% 25%);
+  background: hsl(40 15% 20%);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(42 60% 45%);
+  background: hsl(45 80% 50%);
 }
 
 /* Focus states - refined */

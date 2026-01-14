@@ -45,7 +45,7 @@ export function FoodMenu() {
           <h2 className="text-3xl md:text-5xl font-serif font-bold mb-5">
             Our <span className="text-gradient-gold">Menu</span>
           </h2>
-          <p className="text-[hsl(35_12%_55%)] max-w-2xl mx-auto text-lg">
+          <p className="text-[hsl(40_10%_50%)] max-w-2xl mx-auto text-lg">
             Explore our curated selection of signature dishes, freshly prepared
             with the finest ingredients.
           </p>
@@ -53,13 +53,13 @@ export function FoodMenu() {
 
         <div className="space-y-8 mb-14">
           <div className="relative max-w-md mx-auto">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[hsl(35_15%_45%)]" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[hsl(40_10%_40%)]" />
             <Input
               type="search"
               placeholder="Search menu..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-12 py-3 bg-[hsl(28_12%_11%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)] focus-visible:ring-[hsl(42_70%_50%/0.5)] focus-visible:border-[hsl(42_50%_40%)]"
+              className="pl-12 py-3 bg-[hsl(0_0%_8%)] border-[hsl(45_30%_15%/0.3)] text-cream placeholder:text-[hsl(40_10%_35%)] focus-visible:ring-[hsl(45_90%_55%/0.5)] focus-visible:border-[hsl(45_90%_55%/0.4)]"
               data-testid="input-search-menu"
             />
           </div>
@@ -73,8 +73,8 @@ export function FoodMenu() {
                 onClick={() => setActiveCategory(category)}
                 className={
                   activeCategory === category
-                    ? "bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)] font-semibold"
-                    : "bg-[hsl(32_15%_15%)] text-[hsl(38_20%_65%)] border-[hsl(35_15%_22%)]"
+                    ? "bg-gradient-to-r from-[hsl(45_90%_55%)] to-[hsl(42_85%_50%)] text-black font-semibold"
+                    : "bg-[hsl(0_0%_10%)] text-[hsl(40_15%_60%)] border-[hsl(45_30%_15%/0.3)]"
                 }
                 data-testid={`button-category-${category.toLowerCase().replace(/[^a-z0-9]/g, "-")}`}
               >
@@ -86,7 +86,7 @@ export function FoodMenu() {
 
         {Object.keys(groupedItems).length === 0 ? (
           <div className="text-center py-16">
-            <p className="text-[hsl(35_12%_50%)] text-lg">
+            <p className="text-[hsl(40_10%_50%)] text-lg">
               No items found matching your search.
             </p>
           </div>
@@ -95,10 +95,10 @@ export function FoodMenu() {
             {Object.entries(groupedItems).map(([category, items]) => (
               <div key={category} className="space-y-8">
                 <div className="flex items-center gap-6">
-                  <h3 className="text-xl md:text-2xl font-serif font-semibold text-[hsl(42_65%_60%)]">
+                  <h3 className="text-xl md:text-2xl font-serif font-semibold text-gold">
                     {category}
                   </h3>
-                  <div className="flex-1 h-px bg-gradient-to-r from-[hsl(42_50%_40%/0.3)] to-transparent" />
+                  <div className="flex-1 h-px bg-gradient-to-r from-[hsl(45_90%_55%/0.3)] to-transparent" />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                   {items.map((food, index) => (
