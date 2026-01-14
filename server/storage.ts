@@ -1,5 +1,5 @@
 import { randomUUID } from "crypto";
-import type { InsertOrder, Order, InsertCateringRequest, CateringRequest, InsertMocktailRequest, MocktailRequest, User, InsertUser } from "@shared/schema";
+import type { InsertOrder, Order, InsertCateringRequest, CateringRequest, InsertMocktailRequest, MocktailRequest, User, InsertUser, InsertGalleryItem, GalleryItem } from "@shared/schema";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
@@ -14,6 +14,9 @@ export interface IStorage {
   createMocktailRequest(request: InsertMocktailRequest): Promise<MocktailRequest>;
   getMocktailRequests(): Promise<MocktailRequest[]>;
   getMocktailRequest(id: string): Promise<MocktailRequest | undefined>;
+  createGalleryItem(item: InsertGalleryItem): Promise<GalleryItem>;
+  getGalleryItems(): Promise<GalleryItem[]>;
+  deleteGalleryItem(id: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -21,12 +24,14 @@ export class MemStorage implements IStorage {
   private orders: Map<string, Order>;
   private cateringRequests: Map<string, CateringRequest>;
   private mocktailRequests: Map<string, MocktailRequest>;
+  private galleryItems: Map<string, GalleryItem>;
 
   constructor() {
     this.users = new Map();
     this.orders = new Map();
     this.cateringRequests = new Map();
     this.mocktailRequests = new Map();
+    this.galleryItems = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -83,6 +88,7 @@ export class MemStorage implements IStorage {
       dietaryRestrictions: insertRequest.dietaryRestrictions ?? null,
       additionalNotes: insertRequest.additionalNotes ?? null,
       kidsMeals: insertRequest.kidsMeals ?? null,
+      isKidsParty: insertRequest.isKidsParty ?? false,
       status: insertRequest.status || "pending",
       createdAt: new Date(),
     };
@@ -121,6 +127,29 @@ export class MemStorage implements IStorage {
 
   async getMocktailRequest(id: string): Promise<MocktailRequest | undefined> {
     return this.mocktailRequests.get(id);
+  }
+
+  async createGalleryItem(insertItem: InsertGalleryItem): Promise<GalleryItem> {
+    const id = randomUUID();
+    const item: GalleryItem = {
+      ...insertItem,
+      id,
+      description: insertItem.description ?? null,
+      eventType: insertItem.eventType ?? null,
+      createdAt: new Date(),
+    };
+    this.galleryItems.set(id, item);
+    return item;
+  }
+
+  async getGalleryItems(): Promise<GalleryItem[]> {
+    return Array.from(this.galleryItems.values()).sort(
+      (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
+    );
+  }
+
+  async deleteGalleryItem(id: string): Promise<boolean> {
+    return this.galleryItems.delete(id);
   }
 }
 

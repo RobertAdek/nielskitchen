@@ -220,6 +220,21 @@ export const DRINK_OPTIONS = [
 ] as const;
 export const KIDS_MEAL_OPTIONS = ["Popcorn", "Chicken & Fries", "Waffles and Chicken", "Spaghetti", "Spaghetti & Chicken", "Ice Cream", "Kids Drink"] as const;
 
+// Gallery items for portfolio
+export const galleryItems = pgTable("gallery_items", {
+  id: varchar("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description"),
+  eventType: text("event_type"),
+  mediaType: text("media_type").notNull(), // "image" or "video"
+  objectPath: text("object_path").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertGalleryItemSchema = createInsertSchema(galleryItems).omit({ id: true, createdAt: true });
+export type InsertGalleryItem = z.infer<typeof insertGalleryItemSchema>;
+export type GalleryItem = typeof galleryItems.$inferSelect;
+
 // Legacy user types for compatibility
 export const users = pgTable("users", {
   id: varchar("id").primaryKey(),
