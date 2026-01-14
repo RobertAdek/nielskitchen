@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Form,
   FormControl,
@@ -33,6 +34,9 @@ const checkoutSchema = z.object({
   deliveryNote: z.string().optional(),
   preferredDateTime: z.string().optional(),
   orderNotes: z.string().optional(),
+  paymentConsent: z.boolean().refine((val) => val === true, {
+    message: "You must agree to the payment terms to proceed",
+  }),
 });
 
 type CheckoutFormData = z.infer<typeof checkoutSchema>;
@@ -63,6 +67,7 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
       deliveryNote: "",
       preferredDateTime: "",
       orderNotes: "",
+      paymentConsent: false,
     },
   });
 
@@ -305,6 +310,63 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
                     </FormItem>
                   )}
                 />
+
+                <div className="pt-4 border-t border-[hsl(35_15%_18%)] space-y-4">
+                  <h4 className="font-serif text-lg text-[hsl(40_20%_88%)]">Payment Method</h4>
+                  
+                  <div className="space-y-3 bg-[hsl(28_12%_10%)] p-4 rounded-md border border-[hsl(35_15%_18%)]">
+                    <div className="flex items-start gap-3">
+                      <div className="w-5 h-5 border border-[hsl(42_50%_40%)] rounded flex items-center justify-center mt-0.5">
+                        <div className="w-2.5 h-2.5 bg-[hsl(42_70%_55%)] rounded-sm" />
+                      </div>
+                      <div>
+                        <p className="font-medium text-[hsl(42_60%_60%)]">Zelle (Manual Payment)</p>
+                        <p className="text-sm text-[hsl(35_10%_55%)] mt-1">
+                          Send payment to: <span className="text-[hsl(42_50%_65%)] font-medium">nielskitchenllc@gmail.com</span>
+                        </p>
+                        <p className="text-xs text-[hsl(35_10%_45%)] mt-2">
+                          Payments made via Zelle must be completed before service confirmation. Niel's Kitchen will verify all payments manually.
+                        </p>
+                      </div>
+                    </div>
+                    
+                    <div className="border-t border-[hsl(35_15%_15%)] pt-3">
+                      <div className="flex items-start gap-3">
+                        <div className="w-5 h-5 border border-[hsl(35_15%_25%)] rounded flex items-center justify-center mt-0.5">
+                        </div>
+                        <div>
+                          <p className="font-medium text-[hsl(35_10%_55%)]">CashApp</p>
+                          <p className="text-xs text-[hsl(35_10%_45%)] mt-1">
+                            CashApp details coming soon
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <FormField
+                    control={form.control}
+                    name="paymentConsent"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                        <FormControl>
+                          <Checkbox
+                            checked={field.value}
+                            onCheckedChange={field.onChange}
+                            className="border-[hsl(42_50%_40%)] data-[state=checked]:bg-[hsl(42_70%_50%)] data-[state=checked]:border-[hsl(42_70%_50%)]"
+                            data-testid="checkbox-payment-consent"
+                          />
+                        </FormControl>
+                        <div className="space-y-1 leading-none">
+                          <FormLabel className="text-[hsl(38_15%_70%)] text-sm font-normal cursor-pointer">
+                            I understand that payment must be completed via Zelle or CashApp before my order is confirmed. I agree to the payment terms.
+                          </FormLabel>
+                          <FormMessage />
+                        </div>
+                      </FormItem>
+                    )}
+                  />
+                </div>
 
                 <div className="flex items-center justify-between pt-5 border-t border-[hsl(35_15%_18%)]">
                   <div>

@@ -1,5 +1,6 @@
 import { Link } from "wouter";
-import { Phone, Mail, MapPin, Facebook, Instagram, Twitter } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
+import { SiInstagram, SiTiktok, SiSnapchat, SiWhatsapp } from "react-icons/si";
 import logoImage from "@assets/ChatGPT_Image_Jan_14,_2026,_12_17_50_PM_1768411696856.png";
 
 export function Footer() {
@@ -59,20 +60,22 @@ export function Footer() {
             </h4>
             <div className="space-y-4">
               <a
-                href="tel:+1234567890"
+                href="https://wa.me/13177601549"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-3 text-[hsl(40_10%_45%)] hover:text-gold transition-colors text-sm"
-                data-testid="link-phone"
+                data-testid="link-whatsapp"
               >
-                <Phone className="h-4 w-4 text-gold" />
-                <span>(123) 456-7890</span>
+                <SiWhatsapp className="h-4 w-4 text-gold" />
+                <span>Contact via WhatsApp</span>
               </a>
               <a
-                href="mailto:hello@nielskitchen.com"
+                href="mailto:nielskitchenllc@gmail.com"
                 className="flex items-center gap-3 text-[hsl(40_10%_45%)] hover:text-gold transition-colors text-sm"
                 data-testid="link-email"
               >
                 <Mail className="h-4 w-4 text-gold" />
-                <span>hello@nielskitchen.com</span>
+                <span>nielskitchenllc@gmail.com</span>
               </a>
               <div className="flex items-start gap-3 text-[hsl(40_10%_45%)] text-sm">
                 <MapPin className="h-4 w-4 mt-0.5 text-gold" />
@@ -82,25 +85,27 @@ export function Footer() {
 
             <div className="flex items-center gap-4 pt-3">
               <a
-                href="#"
-                className="text-[hsl(40_10%_35%)] hover:text-gold transition-colors"
-                data-testid="link-facebook"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                href="#"
+                href="https://www.instagram.com/nielskitchen/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-[hsl(40_10%_35%)] hover:text-gold transition-colors"
                 data-testid="link-instagram"
               >
-                <Instagram className="h-5 w-5" />
+                <SiInstagram className="h-5 w-5" />
               </a>
               <a
                 href="#"
                 className="text-[hsl(40_10%_35%)] hover:text-gold transition-colors"
-                data-testid="link-twitter"
+                data-testid="link-tiktok"
               >
-                <Twitter className="h-5 w-5" />
+                <SiTiktok className="h-5 w-5" />
+              </a>
+              <a
+                href="#"
+                className="text-[hsl(40_10%_35%)] hover:text-gold transition-colors"
+                data-testid="link-snapchat"
+              >
+                <SiSnapchat className="h-5 w-5" />
               </a>
             </div>
           </div>
