@@ -63,10 +63,10 @@ export function Footer() {
                 href="https://wa.me/13177601549"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 text-[hsl(40_10%_45%)] hover:text-gold transition-colors text-sm"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[hsl(145_70%_35%)] hover:bg-[hsl(145_70%_40%)] text-white rounded-md transition-colors text-sm font-medium"
                 data-testid="link-whatsapp"
               >
-                <SiWhatsapp className="h-4 w-4 text-gold" />
+                <SiWhatsapp className="h-4 w-4" />
                 <span>Contact via WhatsApp</span>
               </a>
               <a
