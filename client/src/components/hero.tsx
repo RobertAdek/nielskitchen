@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
+import logoImage from "@assets/ChatGPT_Image_Jan_14,_2026,_12_17_50_PM_1768411696856.png";
 import cateringImg from "@assets/stock_images/elegant_catering_foo_9d04d48f.jpg";
 import privateDiningImg from "@assets/stock_images/private_dining_elega_68333dac.jpg";
 import foodTraysImg from "@assets/stock_images/food_platter_appetiz_841579e2.jpg";
@@ -124,12 +125,12 @@ export function Hero() {
             
             <div className="relative fade-in">
               <div className="aspect-[4/5] rounded-md bg-[hsl(0_0%_8%)] border border-[hsl(45_50%_30%/0.3)] flex items-center justify-center overflow-hidden">
-                <div className="text-center p-8">
-                  <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[hsl(45_90%_55%/0.2)] to-transparent flex items-center justify-center border border-[hsl(45_90%_55%/0.3)]">
-                    <span className="text-gold font-serif font-bold text-4xl">N</span>
-                  </div>
-                  <p className="text-[hsl(40_10%_45%)] text-sm">Your image here</p>
-                </div>
+                <img 
+                  src={logoImage} 
+                  alt="Nielskitchen Logo" 
+                  className="w-3/4 h-auto object-contain"
+                  data-testid="hero-logo-image"
+                />
               </div>
               <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-gradient-to-br from-[hsl(45_90%_55%/0.15)] to-transparent rounded-full blur-2xl" />
             </div>
