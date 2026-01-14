@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import emailjs from "@emailjs/browser";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -88,6 +89,39 @@ export default function Mocktails() {
     },
   });
 
+  const sendMocktailEmails = async (data: MocktailServiceFormData & { mocktailName: string }) => {
+    const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const CLIENT_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_CLIENT_TEMPLATE_ID;
+    const ADMIN_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_ADMIN_TEMPLATE_ID;
+    const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!SERVICE_ID || !CLIENT_TEMPLATE_ID || !ADMIN_TEMPLATE_ID || !PUBLIC_KEY) {
+      console.warn("EmailJS credentials not configured, skipping email");
+      return;
+    }
+
+    const templateParams = {
+      customer_name: data.customerName,
+      customer_email: data.email,
+      customer_phone: data.phone,
+      service_type: "Mocktail On-Ground Service",
+      event_type: data.eventType,
+      event_date: data.eventDate,
+      event_time: `${data.eventStartTime} - ${data.eventEndTime}`,
+      event_location: data.eventLocation,
+      guest_count: data.guestCount,
+      preferred_mocktails: data.preferredMocktails || "No preference",
+      special_instructions: data.specialInstructions || "None",
+    };
+
+    try {
+      await emailjs.send(SERVICE_ID, CLIENT_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
+      await emailjs.send(SERVICE_ID, ADMIN_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
+    } catch (error) {
+      console.error("EmailJS error:", error);
+    }
+  };
+
   const submitRequest = useMutation({
     mutationFn: async (data: MocktailServiceFormData & { mocktailId: string; mocktailName: string }) => {
       const payload = {
@@ -101,7 +135,9 @@ export default function Mocktails() {
         servingSize: "full-service",
         additionalNotes: `Event Type: ${data.eventType}\nLocation: ${data.eventLocation}\nTime: ${data.eventStartTime} - ${data.eventEndTime}\nGuests: ${data.guestCount}\nPreferred Mocktails: ${data.preferredMocktails || "No preference"}\nSpecial Instructions: ${data.specialInstructions || "None"}`,
       };
-      return apiRequest("POST", "/api/mocktails", payload);
+      const response = await apiRequest("POST", "/api/mocktails", payload);
+      await sendMocktailEmails({ ...data, mocktailName: data.mocktailName });
+      return response;
     },
     onSuccess: () => {
       setShowSuccess(true);

@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { CheckCircle, Loader2, ChefHat, Users, Calendar, UtensilsCrossed, Sparkles } from "lucide-react";
+import emailjs from "@emailjs/browser";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -118,9 +119,54 @@ export default function Catering() {
 
   const isKidsParty = form.watch("isKidsParty");
 
+  const sendCateringEmails = async (data: CateringFormData) => {
+    const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const CLIENT_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_CLIENT_TEMPLATE_ID;
+    const ADMIN_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_ADMIN_TEMPLATE_ID;
+    const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!SERVICE_ID || !CLIENT_TEMPLATE_ID || !ADMIN_TEMPLATE_ID || !PUBLIC_KEY) {
+      console.warn("EmailJS credentials not configured, skipping email");
+      return;
+    }
+
+    const templateParams = {
+      customer_name: `${data.firstName} ${data.lastName}`,
+      customer_email: data.email,
+      customer_phone: data.phone,
+      event_name: data.eventName,
+      event_location: data.eventLocation,
+      event_date: data.appointmentDateTime,
+      guest_count: data.exactGuests,
+      budget: data.budget,
+      meal_type: data.mealType,
+      main_dishes: data.mainDishes.join(", "),
+      proteins: data.proteins.join(", "),
+      sides: data.sides.join(", "),
+      sauces: data.sauces.join(", "),
+      appetizers: data.appetizers.join(", "),
+      needs_servers: data.needsServers,
+      needs_drinks: data.needsDrinks,
+      dining_ware: data.diningWare,
+      dietary_restrictions: data.dietaryRestrictions || "None",
+      additional_notes: data.additionalNotes || "None",
+      is_kids_party: data.isKidsParty ? "Yes" : "No",
+      kids_meals: data.kidsMeals?.join(", ") || "N/A",
+    };
+
+    try {
+      await emailjs.send(SERVICE_ID, CLIENT_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
+      await emailjs.send(SERVICE_ID, ADMIN_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
+    } catch (error) {
+      console.error("EmailJS error:", error);
+    }
+  };
+
   const submitCatering = useMutation({
     mutationFn: async (data: CateringFormData) => {
-      return apiRequest("POST", "/api/catering", data);
+      const response = await apiRequest("POST", "/api/catering", data);
+      await sendCateringEmails(data);
+      return response;
     },
     onSuccess: () => {
       setSubmitted(true);

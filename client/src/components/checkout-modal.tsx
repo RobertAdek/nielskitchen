@@ -2,7 +2,8 @@ import { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle, Loader2, Printer, Download } from "lucide-react";
+import { CheckCircle, Loader2, Printer } from "lucide-react";
+import emailjs from "@emailjs/browser";
 import {
   Dialog,
   DialogContent,
@@ -71,13 +72,49 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
     },
   });
 
+  const sendEmails = async (data: CheckoutFormData) => {
+    const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const CLIENT_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_CLIENT_TEMPLATE_ID;
+    const ADMIN_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_ADMIN_TEMPLATE_ID;
+    const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!SERVICE_ID || !CLIENT_TEMPLATE_ID || !ADMIN_TEMPLATE_ID || !PUBLIC_KEY) {
+      console.warn("EmailJS credentials not configured, skipping email");
+      return;
+    }
+
+    const orderItemsList = items
+      .map((item) => `${item.foodName}${item.size !== "default" ? ` (${item.size})` : ""} x${item.quantity} - $${item.price * item.quantity}`)
+      .join("\n");
+
+    const templateParams = {
+      customer_name: data.customerName,
+      customer_email: data.email,
+      customer_phone: data.phone,
+      order_items: orderItemsList,
+      subtotal: `$${subtotal}`,
+      delivery_note: data.deliveryNote || "Not specified",
+      preferred_datetime: data.preferredDateTime || "Not specified",
+      order_notes: data.orderNotes || "None",
+    };
+
+    try {
+      await emailjs.send(SERVICE_ID, CLIENT_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
+      await emailjs.send(SERVICE_ID, ADMIN_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
+    } catch (error) {
+      console.error("EmailJS error:", error);
+    }
+  };
+
   const submitOrder = useMutation({
     mutationFn: async (data: CheckoutFormData) => {
-      return apiRequest("POST", "/api/orders", {
+      const response = await apiRequest("POST", "/api/orders", {
         ...data,
         items,
         subtotal,
       });
+      await sendEmails(data);
+      return response;
     },
     onSuccess: (_, variables) => {
       setOrderData({
