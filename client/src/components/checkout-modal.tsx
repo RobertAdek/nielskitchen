@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle, Loader2 } from "lucide-react";
+import { CheckCircle, Loader2, Printer, Download } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -23,6 +23,8 @@ import {
 import { useCart } from "@/lib/cart-context";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { Invoice } from "./invoice";
+import type { CartItem } from "@shared/schema";
 
 const checkoutSchema = z.object({
   customerName: z.string().min(2, "Name must be at least 2 characters"),
@@ -43,6 +45,14 @@ interface CheckoutModalProps {
 export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
   const { items, subtotal, clearCart } = useCart();
   const [submitted, setSubmitted] = useState(false);
+  const [orderData, setOrderData] = useState<{
+    customerName: string;
+    phone: string;
+    items: CartItem[];
+    subtotal: number;
+    deliveryDate: string;
+  } | null>(null);
+  const invoiceRef = useRef<HTMLDivElement>(null);
 
   const form = useForm<CheckoutFormData>({
     resolver: zodResolver(checkoutSchema),
@@ -64,7 +74,14 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
         subtotal,
       });
     },
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
+      setOrderData({
+        customerName: variables.customerName,
+        phone: variables.phone,
+        items: [...items],
+        subtotal,
+        deliveryDate: variables.preferredDateTime || new Date().toISOString().split("T")[0],
+      });
       setSubmitted(true);
       clearCart();
     },
@@ -77,37 +94,88 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
   const handleClose = () => {
     if (submitted) {
       setSubmitted(false);
+      setOrderData(null);
       form.reset();
     }
     onOpenChange(false);
   };
 
+  const handlePrint = () => {
+    if (invoiceRef.current) {
+      const printWindow = window.open("", "_blank");
+      if (printWindow) {
+        printWindow.document.write(`
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <title>Invoice - Niels Kitchen</title>
+              <style>
+                body { margin: 0; padding: 20px; background: #0a0a0a; font-family: system-ui, -apple-system, sans-serif; }
+                @media print {
+                  body { background: white; }
+                }
+              </style>
+            </head>
+            <body>
+              ${invoiceRef.current.outerHTML}
+            </body>
+          </html>
+        `);
+        printWindow.document.close();
+        printWindow.print();
+      }
+    }
+  };
+
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md bg-[hsl(28_10%_9%)] border-[hsl(35_15%_18%)]">
-        {submitted ? (
-          <div className="py-8 text-center space-y-6">
-            <div className="flex justify-center">
-              <div className="h-20 w-20 rounded-full bg-gradient-to-br from-[hsl(145_50%_35%/0.2)] to-[hsl(145_50%_25%/0.1)] flex items-center justify-center">
-                <CheckCircle className="h-10 w-10 text-[hsl(145_55%_50%)]" />
+      <DialogContent className={`bg-[hsl(28_10%_9%)] border-[hsl(35_15%_18%)] ${submitted ? 'sm:max-w-2xl max-h-[90vh] overflow-y-auto' : 'sm:max-w-md'}`}>
+        {submitted && orderData ? (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[hsl(145_50%_35%/0.2)] to-[hsl(145_50%_25%/0.1)] flex items-center justify-center">
+                  <CheckCircle className="h-5 w-5 text-[hsl(145_55%_50%)]" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-serif font-bold text-[hsl(40_20%_90%)]">
+                    Order Received!
+                  </h3>
+                  <p className="text-sm text-[hsl(35_10%_55%)]">
+                    We'll contact you shortly to confirm.
+                  </p>
+                </div>
               </div>
+              <Button 
+                variant="outline"
+                size="sm"
+                onClick={handlePrint}
+                className="border-[hsl(42_50%_35%/0.4)] text-[hsl(42_60%_60%)] hover:bg-[hsl(42_50%_25%/0.2)]"
+                data-testid="button-print-invoice"
+              >
+                <Printer className="h-4 w-4 mr-2" />
+                Print
+              </Button>
             </div>
-            <div className="space-y-3">
-              <h3 className="text-2xl font-serif font-bold text-[hsl(40_20%_90%)]">
-                Order Received!
-              </h3>
-              <p className="text-[hsl(35_10%_55%)]">
-                We'll contact you shortly to confirm your order and send payment
-                instructions.
-              </p>
+
+            <Invoice 
+              ref={invoiceRef}
+              customerName={orderData.customerName}
+              phone={orderData.phone}
+              items={orderData.items}
+              subtotal={orderData.subtotal}
+              deliveryDate={orderData.deliveryDate}
+            />
+
+            <div className="flex justify-center pt-2">
+              <Button 
+                onClick={handleClose} 
+                className="bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)]"
+                data-testid="button-close-success"
+              >
+                Close
+              </Button>
             </div>
-            <Button 
-              onClick={handleClose} 
-              className="bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)]"
-              data-testid="button-close-success"
-            >
-              Close
-            </Button>
           </div>
         ) : (
           <>
