@@ -11,6 +11,10 @@ import Home from "@/pages/home";
 import Catering from "@/pages/catering";
 import Mocktails from "@/pages/mocktails";
 import Terms from "@/pages/terms";
+import Privacy from "@/pages/privacy";
+import About from "@/pages/about";
+import FAQ from "@/pages/faq";
+import Gallery from "@/pages/gallery";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +24,10 @@ function Router() {
       <Route path="/catering" component={Catering} />
       <Route path="/mocktails" component={Mocktails} />
       <Route path="/terms" component={Terms} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/about" component={About} />
+      <Route path="/faq" component={FAQ} />
+      <Route path="/gallery" component={Gallery} />
       <Route component={NotFound} />
     </Switch>
   );

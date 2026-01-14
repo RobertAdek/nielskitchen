@@ -52,11 +52,39 @@ export function Footer() {
                 Mocktails
               </Link>
               <Link
+                href="/gallery"
+                className="text-[hsl(40_10%_45%)] hover:text-gold transition-colors text-sm"
+                data-testid="link-footer-gallery"
+              >
+                Gallery
+              </Link>
+              <Link
+                href="/about"
+                className="text-[hsl(40_10%_45%)] hover:text-gold transition-colors text-sm"
+                data-testid="link-footer-about"
+              >
+                About Us
+              </Link>
+              <Link
+                href="/faq"
+                className="text-[hsl(40_10%_45%)] hover:text-gold transition-colors text-sm"
+                data-testid="link-footer-faq"
+              >
+                FAQ
+              </Link>
+              <Link
                 href="/terms"
                 className="text-[hsl(40_10%_45%)] hover:text-gold transition-colors text-sm"
                 data-testid="link-footer-terms"
               >
                 Terms of Service
+              </Link>
+              <Link
+                href="/privacy"
+                className="text-[hsl(40_10%_45%)] hover:text-gold transition-colors text-sm"
+                data-testid="link-footer-privacy"
+              >
+                Privacy Policy
               </Link>
             </nav>
           </div>
