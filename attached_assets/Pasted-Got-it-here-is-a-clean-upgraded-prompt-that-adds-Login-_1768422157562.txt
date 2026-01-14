@@ -1,0 +1,210 @@
+Got it 👍 — here is a **clean, upgraded prompt** that **adds Login / Create Account to the HOME HEADER**, while still keeping **guest checkout + auto-account creation from orders** exactly how you want it.
+
+You can copy-paste this **directly to your agent**.
+
+---
+
+## FINAL PROMPT FOR AGENT
+
+### (Login & Create Account in Header + Guest Checkout + Auto Account Creation)
+
+Build a **customer authentication system** for Niel’s Kitchen with **Login and Create Account accessible from the home page header**, while still allowing customers to place orders **without logging in**.
+
+---
+
+## 1) Header Authentication (Global)
+
+* Add **Login** and **Create Account** buttons in the website **header (navbar)**.
+* These buttons must be visible on:
+
+  * Home page
+  * Menu pages
+  * Catering pages
+  * Mocktail pages
+* Clicking either should open:
+
+  * A modal (preferred) **OR**
+  * A dedicated auth page
+
+### Header behavior:
+
+* If user is **not logged in**:
+
+  * Show: `Login | Create Account`
+* If user **is logged in**:
+
+  * Show: `My Account | Logout`
+
+---
+
+## 2) Create Account (Optional, Not Mandatory)
+
+* Users can create an account at any time from the header.
+* Create Account form fields:
+
+  * Name
+  * Email
+  * Phone (optional)
+  * Password
+  * Confirm password
+* Password rules:
+
+  * Minimum 8 characters
+* Store passwords securely (bcrypt).
+* After signup:
+
+  * Auto-login user
+  * Redirect to home or account page
+
+---
+
+## 3) Login
+
+* Login form:
+
+  * Email
+  * Password
+* Include:
+
+  * “Forgot password” link
+* Successful login:
+
+  * Save session (JWT or secure cookies)
+  * Autofill user details during checkout
+  * Allow access to `/account`
+
+---
+
+## 4) Guest Checkout (Still Allowed)
+
+* Ordering food, catering, or mocktails **does NOT require login**.
+* Checkout form collects:
+
+  * Name
+  * Email
+  * Phone
+  * Address / Event details
+
+---
+
+## 5) Auto-Account Creation From Order (Key Requirement)
+
+If a customer places an order **while not logged in**:
+
+### System logic:
+
+1. Check if email already exists in `customers` table.
+2. If email does NOT exist:
+
+   * Automatically create a customer record using order details.
+   * Set `password_hash = null`.
+3. After order submission, show a message/modal:
+
+**User-facing message (required):**
+
+> “We’ve saved your details to make your next order faster.
+> Please create a password to access your account next time.”
+
+4. Prompt user to:
+
+   * Create password now
+   * OR skip for now
+
+---
+
+## 6) If Email Already Exists
+
+* If guest email already belongs to an account:
+
+  * Do NOT create a new account
+  * Prompt:
+
+    > “An account already exists with this email. Log in to use your saved details.”
+* Options:
+
+  * Login
+  * Continue as guest
+
+---
+
+## 7) Returning Users Experience
+
+* When a returning customer starts checkout and enters an email:
+
+  * If email exists → suggest login:
+
+    > “Welcome back! Log in to autofill your saved details.”
+
+---
+
+## 8) Customer Account Page
+
+Create `/account` where logged-in users can:
+
+* View profile info
+* Edit saved details
+* See past orders
+* Log out
+
+---
+
+## 9) Database Requirements
+
+Create tables/collections:
+
+* `customers`
+
+  * id
+  * name
+  * email (unique)
+  * phone
+  * address
+  * password_hash (nullable)
+  * created_at
+* `orders`
+
+  * id
+  * customer_id (nullable until linked)
+  * order details
+  * status
+  * created_at
+
+---
+
+## 10) Security & Technical Requirements
+
+* Hash passwords using bcrypt
+* Use JWT or HTTP-only cookies
+* Protect `/account` routes
+* Rate limit login attempts
+* Forgot password & reset via email (EmailJS acceptable)
+
+---
+
+## 11) Deliverables
+
+* Login & Create Account visible in home header
+* Guest checkout works
+* Auto account creation after first order
+* Password setup prompt
+* Login works on return visits
+* Checkout autofills for logged-in users
+
+---
+
+### OPTIONAL (Nice-to-Have)
+
+* Remember login across sessions
+* “Order faster next time” message after signup
+* Social login later (Google)
+
+---
+
+If you want, I can also:
+
+* Rewrite this in **technical tickets**
+* Simplify it for **non-technical agents**
+* Add **UX copy** for all messages
+* Convert it to **Next.js / Supabase / Firebase style**
+
+Just tell me which one.

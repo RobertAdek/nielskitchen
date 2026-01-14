@@ -2,13 +2,14 @@ import { randomUUID } from "crypto";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 import { 
-  orders, cateringRequests, mocktailRequests, galleryItems, users, admins, menuItems, categories, cateringPackages, mocktailPackages, siteSettings, auditLogs,
+  orders, cateringRequests, mocktailRequests, galleryItems, users, admins, menuItems, categories, cateringPackages, mocktailPackages, siteSettings, auditLogs, customers,
   type InsertOrder, type Order, type InsertCateringRequest, type CateringRequest, 
   type InsertMocktailRequest, type MocktailRequest, type User, type InsertUser, 
   type InsertGalleryItem, type GalleryItem, type InsertAdmin, type Admin,
   type InsertMenuItem, type MenuItem, type InsertCategory, type Category,
   type InsertCateringPackage, type CateringPackage, type InsertMocktailPackage, type MocktailPackage,
-  type InsertSiteSetting, type SiteSetting, type InsertAuditLog, type AuditLog
+  type InsertSiteSetting, type SiteSetting, type InsertAuditLog, type AuditLog,
+  type InsertCustomer, type Customer
 } from "@shared/schema";
 
 export interface IStorage {
@@ -81,6 +82,13 @@ export interface IStorage {
   // Audit logs
   createAuditLog(log: InsertAuditLog): Promise<AuditLog>;
   getAuditLogs(limit?: number): Promise<AuditLog[]>;
+  
+  // Customers
+  createCustomer(customer: InsertCustomer): Promise<Customer>;
+  getCustomerByEmail(email: string): Promise<Customer | undefined>;
+  getCustomer(id: number): Promise<Customer | undefined>;
+  updateCustomer(id: number, data: Partial<InsertCustomer>): Promise<Customer | undefined>;
+  getCustomerOrders(customerId: number): Promise<Order[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -357,6 +365,31 @@ export class DatabaseStorage implements IStorage {
 
   async getAuditLogs(limit: number = 100): Promise<AuditLog[]> {
     return db.select().from(auditLogs).orderBy(desc(auditLogs.createdAt)).limit(limit);
+  }
+
+  // Customers
+  async createCustomer(insertCustomer: InsertCustomer): Promise<Customer> {
+    const [customer] = await db.insert(customers).values(insertCustomer).returning();
+    return customer;
+  }
+
+  async getCustomerByEmail(email: string): Promise<Customer | undefined> {
+    const [customer] = await db.select().from(customers).where(eq(customers.email, email));
+    return customer || undefined;
+  }
+
+  async getCustomer(id: number): Promise<Customer | undefined> {
+    const [customer] = await db.select().from(customers).where(eq(customers.id, id));
+    return customer || undefined;
+  }
+
+  async updateCustomer(id: number, data: Partial<InsertCustomer>): Promise<Customer | undefined> {
+    const [customer] = await db.update(customers).set({ ...data, updatedAt: new Date() }).where(eq(customers.id, id)).returning();
+    return customer || undefined;
+  }
+
+  async getCustomerOrders(customerId: number): Promise<Order[]> {
+    return db.select().from(orders).where(eq(orders.customerId, customerId)).orderBy(desc(orders.createdAt));
   }
 }
 

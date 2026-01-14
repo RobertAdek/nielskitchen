@@ -166,6 +166,8 @@ export interface Mocktail {
 // Order schemas
 export const orders = pgTable("orders", {
   id: varchar("id").primaryKey(),
+  customerId: integer("customer_id"),
+  customerEmail: text("customer_email"),
   customerName: text("customer_name").notNull(),
   phone: text("phone").notNull(),
   deliveryNote: text("delivery_note"),
@@ -366,6 +368,22 @@ export const galleryItems = pgTable("gallery_items", {
 export const insertGalleryItemSchema = createInsertSchema(galleryItems).omit({ id: true, createdAt: true });
 export type InsertGalleryItem = z.infer<typeof insertGalleryItemSchema>;
 export type GalleryItem = typeof galleryItems.$inferSelect;
+
+// Customers table
+export const customers = pgTable("customers", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  phone: text("phone"),
+  address: text("address"),
+  passwordHash: text("password_hash"), // nullable - set when user creates password
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertCustomerSchema = createInsertSchema(customers).omit({ id: true, createdAt: true, updatedAt: true });
+export type InsertCustomer = z.infer<typeof insertCustomerSchema>;
+export type Customer = typeof customers.$inferSelect;
 
 // Legacy user types for compatibility
 export const users = pgTable("users", {

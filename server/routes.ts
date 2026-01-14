@@ -5,6 +5,7 @@ import { insertOrderSchema, insertCateringRequestSchema, insertMocktailRequestSc
 import { z } from "zod";
 import { registerObjectStorageRoutes, ObjectStorageService } from "./replit_integrations/object_storage";
 import { registerAdminRoutes } from "./admin-routes";
+import { registerCustomerRoutes } from "./customer-routes";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -247,6 +248,9 @@ export async function registerRoutes(
 
   // Register admin routes
   registerAdminRoutes(app);
+  
+  // Register customer routes
+  registerCustomerRoutes(app);
 
   return httpServer;
 }

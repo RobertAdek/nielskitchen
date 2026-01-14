@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "@/lib/cart-context";
 import { AdminProvider } from "@/lib/admin-context";
+import { CustomerProvider } from "@/lib/customer-context";
 import { Navigation } from "@/components/navigation";
 import { CartDrawer } from "@/components/cart-drawer";
 import { Footer } from "@/components/footer";
@@ -16,6 +17,7 @@ import Privacy from "@/pages/privacy";
 import About from "@/pages/about";
 import FAQ from "@/pages/faq";
 import Gallery from "@/pages/gallery";
+import Account from "@/pages/account";
 import NotFound from "@/pages/not-found";
 
 import AdminLogin from "@/pages/admin/login";
@@ -39,6 +41,7 @@ function PublicRouter() {
       <Route path="/about" component={About} />
       <Route path="/faq" component={FAQ} />
       <Route path="/gallery" component={Gallery} />
+      <Route path="/account" component={Account} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -69,25 +72,27 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <AdminProvider>
-          <CartProvider>
-            {isAdminLogin ? (
-              <AdminLogin />
-            ) : isAdminRoute ? (
-              <AdminRouter />
-            ) : (
-              <div className="min-h-screen flex flex-col bg-background">
-                <Navigation />
-                <main className="flex-1">
-                  <PublicRouter />
-                </main>
-                <Footer />
-                <CartDrawer />
-              </div>
-            )}
-            <Toaster />
-          </CartProvider>
-        </AdminProvider>
+        <CustomerProvider>
+          <AdminProvider>
+            <CartProvider>
+              {isAdminLogin ? (
+                <AdminLogin />
+              ) : isAdminRoute ? (
+                <AdminRouter />
+              ) : (
+                <div className="min-h-screen flex flex-col bg-background">
+                  <Navigation />
+                  <main className="flex-1">
+                    <PublicRouter />
+                  </main>
+                  <Footer />
+                  <CartDrawer />
+                </div>
+              )}
+              <Toaster />
+            </CartProvider>
+          </AdminProvider>
+        </CustomerProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );
