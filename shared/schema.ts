@@ -1,6 +1,138 @@
-import { pgTable, text, varchar, integer, boolean, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, boolean, timestamp, jsonb, serial } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
+import { relations } from "drizzle-orm";
+
+// Admin roles
+export const ADMIN_ROLES = ["super_admin", "admin", "viewer"] as const;
+export type AdminRole = typeof ADMIN_ROLES[number];
+
+// Admin users table
+export const admins = pgTable("admins", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  password: text("password").notNull(),
+  name: text("name").notNull(),
+  phone: text("phone"),
+  role: text("role").notNull().default("admin"),
+  profilePhoto: text("profile_photo"),
+  isActive: boolean("is_active").notNull().default(true),
+  lastLogin: timestamp("last_login"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertAdminSchema = createInsertSchema(admins).omit({ id: true, createdAt: true, updatedAt: true, lastLogin: true });
+export type InsertAdmin = z.infer<typeof insertAdminSchema>;
+export type Admin = typeof admins.$inferSelect;
+
+// Menu items table (database-managed food items)
+export const menuItems = pgTable("menu_items", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  description: text("description"),
+  category: text("category").notNull(),
+  priceOptions: jsonb("price_options").notNull().default([]),
+  isPriceOnRequest: boolean("is_price_on_request").notNull().default(false),
+  promoPrice: integer("promo_price"),
+  isAvailable: boolean("is_available").notNull().default(true),
+  imageUrl: text("image_url"),
+  sortOrder: integer("sort_order").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertMenuItemSchema = createInsertSchema(menuItems).omit({ id: true, createdAt: true, updatedAt: true });
+export type InsertMenuItem = z.infer<typeof insertMenuItemSchema>;
+export type MenuItem = typeof menuItems.$inferSelect;
+
+// Categories table
+export const categories = pgTable("categories", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull().unique(),
+  description: text("description"),
+  sortOrder: integer("sort_order").notNull().default(0),
+  isActive: boolean("is_active").notNull().default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertCategorySchema = createInsertSchema(categories).omit({ id: true, createdAt: true });
+export type InsertCategory = z.infer<typeof insertCategorySchema>;
+export type Category = typeof categories.$inferSelect;
+
+// Catering packages table
+export const cateringPackages = pgTable("catering_packages", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  description: text("description"),
+  includedItems: jsonb("included_items").notNull().default([]),
+  pricingType: text("pricing_type").notNull().default("flat"),
+  basePrice: integer("base_price"),
+  perGuestPrice: integer("per_guest_price"),
+  minimumGuests: integer("minimum_guests"),
+  addOns: jsonb("add_ons").default([]),
+  isAvailable: boolean("is_available").notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertCateringPackageSchema = createInsertSchema(cateringPackages).omit({ id: true, createdAt: true, updatedAt: true });
+export type InsertCateringPackage = z.infer<typeof insertCateringPackageSchema>;
+export type CateringPackage = typeof cateringPackages.$inferSelect;
+
+// Mocktail packages table
+export const mocktailPackages = pgTable("mocktail_packages", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  description: text("description"),
+  pricingType: text("pricing_type").notNull().default("flat"),
+  price: integer("price"),
+  perPersonPrice: integer("per_person_price"),
+  includedDrinks: jsonb("included_drinks").notNull().default([]),
+  addOns: jsonb("add_ons").default([]),
+  isAvailable: boolean("is_available").notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertMocktailPackageSchema = createInsertSchema(mocktailPackages).omit({ id: true, createdAt: true, updatedAt: true });
+export type InsertMocktailPackage = z.infer<typeof insertMocktailPackageSchema>;
+export type MocktailPackage = typeof mocktailPackages.$inferSelect;
+
+// Site settings table
+export const siteSettings = pgTable("site_settings", {
+  id: serial("id").primaryKey(),
+  key: text("key").notNull().unique(),
+  value: text("value"),
+  type: text("type").notNull().default("text"),
+  description: text("description"),
+  updatedAt: timestamp("updated_at").defaultNow(),
+  updatedBy: integer("updated_by"),
+});
+
+export const insertSiteSettingSchema = createInsertSchema(siteSettings).omit({ id: true, updatedAt: true });
+export type InsertSiteSetting = z.infer<typeof insertSiteSettingSchema>;
+export type SiteSetting = typeof siteSettings.$inferSelect;
+
+// Audit log table
+export const auditLogs = pgTable("audit_logs", {
+  id: serial("id").primaryKey(),
+  adminId: integer("admin_id"),
+  adminEmail: text("admin_email"),
+  action: text("action").notNull(),
+  entityType: text("entity_type"),
+  entityId: text("entity_id"),
+  oldValue: jsonb("old_value"),
+  newValue: jsonb("new_value"),
+  ipAddress: text("ip_address"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertAuditLogSchema = createInsertSchema(auditLogs).omit({ id: true, createdAt: true });
+export type InsertAuditLog = z.infer<typeof insertAuditLogSchema>;
+export type AuditLog = typeof auditLogs.$inferSelect;
 
 // Food item types
 export interface FoodPriceOption {

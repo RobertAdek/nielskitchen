@@ -1,84 +1,138 @@
 import { randomUUID } from "crypto";
-import type { InsertOrder, Order, InsertCateringRequest, CateringRequest, InsertMocktailRequest, MocktailRequest, User, InsertUser, InsertGalleryItem, GalleryItem } from "@shared/schema";
+import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
+import { 
+  orders, cateringRequests, mocktailRequests, galleryItems, users, admins, menuItems, categories, cateringPackages, mocktailPackages, siteSettings, auditLogs,
+  type InsertOrder, type Order, type InsertCateringRequest, type CateringRequest, 
+  type InsertMocktailRequest, type MocktailRequest, type User, type InsertUser, 
+  type InsertGalleryItem, type GalleryItem, type InsertAdmin, type Admin,
+  type InsertMenuItem, type MenuItem, type InsertCategory, type Category,
+  type InsertCateringPackage, type CateringPackage, type InsertMocktailPackage, type MocktailPackage,
+  type InsertSiteSetting, type SiteSetting, type InsertAuditLog, type AuditLog
+} from "@shared/schema";
 
 export interface IStorage {
+  // Users
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  
+  // Orders
   createOrder(order: InsertOrder): Promise<Order>;
   getOrders(): Promise<Order[]>;
   getOrder(id: string): Promise<Order | undefined>;
+  updateOrderStatus(id: string, status: string): Promise<Order | undefined>;
+  
+  // Catering requests
   createCateringRequest(request: InsertCateringRequest): Promise<CateringRequest>;
   getCateringRequests(): Promise<CateringRequest[]>;
   getCateringRequest(id: string): Promise<CateringRequest | undefined>;
+  updateCateringRequestStatus(id: string, status: string): Promise<CateringRequest | undefined>;
+  
+  // Mocktail requests
   createMocktailRequest(request: InsertMocktailRequest): Promise<MocktailRequest>;
   getMocktailRequests(): Promise<MocktailRequest[]>;
   getMocktailRequest(id: string): Promise<MocktailRequest | undefined>;
+  updateMocktailRequestStatus(id: string, status: string): Promise<MocktailRequest | undefined>;
+  
+  // Gallery
   createGalleryItem(item: InsertGalleryItem): Promise<GalleryItem>;
   getGalleryItems(): Promise<GalleryItem[]>;
   deleteGalleryItem(id: string): Promise<boolean>;
+  
+  // Admin users
+  createAdmin(admin: InsertAdmin): Promise<Admin>;
+  getAdminByEmail(email: string): Promise<Admin | undefined>;
+  getAdmin(id: number): Promise<Admin | undefined>;
+  getAdmins(): Promise<Admin[]>;
+  updateAdmin(id: number, data: Partial<InsertAdmin>): Promise<Admin | undefined>;
+  updateAdminLastLogin(id: number): Promise<void>;
+  
+  // Menu items
+  createMenuItem(item: InsertMenuItem): Promise<MenuItem>;
+  getMenuItems(): Promise<MenuItem[]>;
+  getMenuItem(id: number): Promise<MenuItem | undefined>;
+  updateMenuItem(id: number, data: Partial<InsertMenuItem>): Promise<MenuItem | undefined>;
+  deleteMenuItem(id: number): Promise<boolean>;
+  
+  // Categories
+  createCategory(category: InsertCategory): Promise<Category>;
+  getCategories(): Promise<Category[]>;
+  updateCategory(id: number, data: Partial<InsertCategory>): Promise<Category | undefined>;
+  deleteCategory(id: number): Promise<boolean>;
+  
+  // Catering packages
+  createCateringPackage(pkg: InsertCateringPackage): Promise<CateringPackage>;
+  getCateringPackages(): Promise<CateringPackage[]>;
+  updateCateringPackage(id: number, data: Partial<InsertCateringPackage>): Promise<CateringPackage | undefined>;
+  deleteCateringPackage(id: number): Promise<boolean>;
+  
+  // Mocktail packages
+  createMocktailPackage(pkg: InsertMocktailPackage): Promise<MocktailPackage>;
+  getMocktailPackages(): Promise<MocktailPackage[]>;
+  updateMocktailPackage(id: number, data: Partial<InsertMocktailPackage>): Promise<MocktailPackage | undefined>;
+  deleteMocktailPackage(id: number): Promise<boolean>;
+  
+  // Site settings
+  getSetting(key: string): Promise<SiteSetting | undefined>;
+  getSettings(): Promise<SiteSetting[]>;
+  upsertSetting(key: string, value: string, adminId?: number): Promise<SiteSetting>;
+  
+  // Audit logs
+  createAuditLog(log: InsertAuditLog): Promise<AuditLog>;
+  getAuditLogs(limit?: number): Promise<AuditLog[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private orders: Map<string, Order>;
-  private cateringRequests: Map<string, CateringRequest>;
-  private mocktailRequests: Map<string, MocktailRequest>;
-  private galleryItems: Map<string, GalleryItem>;
-
-  constructor() {
-    this.users = new Map();
-    this.orders = new Map();
-    this.cateringRequests = new Map();
-    this.mocktailRequests = new Map();
-    this.galleryItems = new Map();
-  }
-
+export class DatabaseStorage implements IStorage {
+  // Users
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db.insert(users).values({ ...insertUser, id }).returning();
     return user;
   }
 
+  // Orders
   async createOrder(insertOrder: InsertOrder): Promise<Order> {
     const id = randomUUID();
-    const order: Order = {
+    const [order] = await db.insert(orders).values({
       ...insertOrder,
       id,
       deliveryNote: insertOrder.deliveryNote ?? null,
       preferredDateTime: insertOrder.preferredDateTime ?? null,
       orderNotes: insertOrder.orderNotes ?? null,
       status: insertOrder.status || "pending",
-      createdAt: new Date(),
-    };
-    this.orders.set(id, order);
+    }).returning();
     return order;
   }
 
   async getOrders(): Promise<Order[]> {
-    return Array.from(this.orders.values()).sort(
-      (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
-    );
+    return db.select().from(orders).orderBy(desc(orders.createdAt));
   }
 
   async getOrder(id: string): Promise<Order | undefined> {
-    return this.orders.get(id);
+    const [order] = await db.select().from(orders).where(eq(orders.id, id));
+    return order || undefined;
   }
 
+  async updateOrderStatus(id: string, status: string): Promise<Order | undefined> {
+    const [order] = await db.update(orders).set({ status }).where(eq(orders.id, id)).returning();
+    return order || undefined;
+  }
+
+  // Catering requests
   async createCateringRequest(insertRequest: InsertCateringRequest): Promise<CateringRequest> {
     const id = randomUUID();
-    const request: CateringRequest = {
+    const [request] = await db.insert(cateringRequests).values({
       ...insertRequest,
       id,
       mainDishOther: insertRequest.mainDishOther ?? null,
@@ -90,67 +144,220 @@ export class MemStorage implements IStorage {
       kidsMeals: insertRequest.kidsMeals ?? null,
       isKidsParty: insertRequest.isKidsParty ?? false,
       status: insertRequest.status || "pending",
-      createdAt: new Date(),
-    };
-    this.cateringRequests.set(id, request);
+    }).returning();
     return request;
   }
 
   async getCateringRequests(): Promise<CateringRequest[]> {
-    return Array.from(this.cateringRequests.values()).sort(
-      (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
-    );
+    return db.select().from(cateringRequests).orderBy(desc(cateringRequests.createdAt));
   }
 
   async getCateringRequest(id: string): Promise<CateringRequest | undefined> {
-    return this.cateringRequests.get(id);
+    const [request] = await db.select().from(cateringRequests).where(eq(cateringRequests.id, id));
+    return request || undefined;
   }
 
+  async updateCateringRequestStatus(id: string, status: string): Promise<CateringRequest | undefined> {
+    const [request] = await db.update(cateringRequests).set({ status }).where(eq(cateringRequests.id, id)).returning();
+    return request || undefined;
+  }
+
+  // Mocktail requests
   async createMocktailRequest(insertRequest: InsertMocktailRequest): Promise<MocktailRequest> {
     const id = randomUUID();
-    const request: MocktailRequest = {
+    const [request] = await db.insert(mocktailRequests).values({
       ...insertRequest,
       id,
       additionalNotes: insertRequest.additionalNotes ?? null,
       status: insertRequest.status || "pending",
-      createdAt: new Date(),
-    };
-    this.mocktailRequests.set(id, request);
+    }).returning();
     return request;
   }
 
   async getMocktailRequests(): Promise<MocktailRequest[]> {
-    return Array.from(this.mocktailRequests.values()).sort(
-      (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
-    );
+    return db.select().from(mocktailRequests).orderBy(desc(mocktailRequests.createdAt));
   }
 
   async getMocktailRequest(id: string): Promise<MocktailRequest | undefined> {
-    return this.mocktailRequests.get(id);
+    const [request] = await db.select().from(mocktailRequests).where(eq(mocktailRequests.id, id));
+    return request || undefined;
   }
 
+  async updateMocktailRequestStatus(id: string, status: string): Promise<MocktailRequest | undefined> {
+    const [request] = await db.update(mocktailRequests).set({ status }).where(eq(mocktailRequests.id, id)).returning();
+    return request || undefined;
+  }
+
+  // Gallery
   async createGalleryItem(insertItem: InsertGalleryItem): Promise<GalleryItem> {
     const id = randomUUID();
-    const item: GalleryItem = {
+    const [item] = await db.insert(galleryItems).values({
       ...insertItem,
       id,
       description: insertItem.description ?? null,
       eventType: insertItem.eventType ?? null,
-      createdAt: new Date(),
-    };
-    this.galleryItems.set(id, item);
+    }).returning();
     return item;
   }
 
   async getGalleryItems(): Promise<GalleryItem[]> {
-    return Array.from(this.galleryItems.values()).sort(
-      (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
-    );
+    return db.select().from(galleryItems).orderBy(desc(galleryItems.createdAt));
   }
 
   async deleteGalleryItem(id: string): Promise<boolean> {
-    return this.galleryItems.delete(id);
+    const result = await db.delete(galleryItems).where(eq(galleryItems.id, id)).returning();
+    return result.length > 0;
+  }
+
+  // Admin users
+  async createAdmin(insertAdmin: InsertAdmin): Promise<Admin> {
+    const [admin] = await db.insert(admins).values(insertAdmin).returning();
+    return admin;
+  }
+
+  async getAdminByEmail(email: string): Promise<Admin | undefined> {
+    const [admin] = await db.select().from(admins).where(eq(admins.email, email));
+    return admin || undefined;
+  }
+
+  async getAdmin(id: number): Promise<Admin | undefined> {
+    const [admin] = await db.select().from(admins).where(eq(admins.id, id));
+    return admin || undefined;
+  }
+
+  async getAdmins(): Promise<Admin[]> {
+    return db.select().from(admins).orderBy(desc(admins.createdAt));
+  }
+
+  async updateAdmin(id: number, data: Partial<InsertAdmin>): Promise<Admin | undefined> {
+    const [admin] = await db.update(admins).set({ ...data, updatedAt: new Date() }).where(eq(admins.id, id)).returning();
+    return admin || undefined;
+  }
+
+  async updateAdminLastLogin(id: number): Promise<void> {
+    await db.update(admins).set({ lastLogin: new Date() }).where(eq(admins.id, id));
+  }
+
+  // Menu items
+  async createMenuItem(insertItem: InsertMenuItem): Promise<MenuItem> {
+    const [item] = await db.insert(menuItems).values(insertItem).returning();
+    return item;
+  }
+
+  async getMenuItems(): Promise<MenuItem[]> {
+    return db.select().from(menuItems).orderBy(menuItems.sortOrder);
+  }
+
+  async getMenuItem(id: number): Promise<MenuItem | undefined> {
+    const [item] = await db.select().from(menuItems).where(eq(menuItems.id, id));
+    return item || undefined;
+  }
+
+  async updateMenuItem(id: number, data: Partial<InsertMenuItem>): Promise<MenuItem | undefined> {
+    const [item] = await db.update(menuItems).set({ ...data, updatedAt: new Date() }).where(eq(menuItems.id, id)).returning();
+    return item || undefined;
+  }
+
+  async deleteMenuItem(id: number): Promise<boolean> {
+    const result = await db.delete(menuItems).where(eq(menuItems.id, id)).returning();
+    return result.length > 0;
+  }
+
+  // Categories
+  async createCategory(insertCategory: InsertCategory): Promise<Category> {
+    const [category] = await db.insert(categories).values(insertCategory).returning();
+    return category;
+  }
+
+  async getCategories(): Promise<Category[]> {
+    return db.select().from(categories).orderBy(categories.sortOrder);
+  }
+
+  async updateCategory(id: number, data: Partial<InsertCategory>): Promise<Category | undefined> {
+    const [category] = await db.update(categories).set(data).where(eq(categories.id, id)).returning();
+    return category || undefined;
+  }
+
+  async deleteCategory(id: number): Promise<boolean> {
+    const result = await db.delete(categories).where(eq(categories.id, id)).returning();
+    return result.length > 0;
+  }
+
+  // Catering packages
+  async createCateringPackage(insertPkg: InsertCateringPackage): Promise<CateringPackage> {
+    const [pkg] = await db.insert(cateringPackages).values(insertPkg).returning();
+    return pkg;
+  }
+
+  async getCateringPackages(): Promise<CateringPackage[]> {
+    return db.select().from(cateringPackages).orderBy(cateringPackages.sortOrder);
+  }
+
+  async updateCateringPackage(id: number, data: Partial<InsertCateringPackage>): Promise<CateringPackage | undefined> {
+    const [pkg] = await db.update(cateringPackages).set({ ...data, updatedAt: new Date() }).where(eq(cateringPackages.id, id)).returning();
+    return pkg || undefined;
+  }
+
+  async deleteCateringPackage(id: number): Promise<boolean> {
+    const result = await db.delete(cateringPackages).where(eq(cateringPackages.id, id)).returning();
+    return result.length > 0;
+  }
+
+  // Mocktail packages
+  async createMocktailPackage(insertPkg: InsertMocktailPackage): Promise<MocktailPackage> {
+    const [pkg] = await db.insert(mocktailPackages).values(insertPkg).returning();
+    return pkg;
+  }
+
+  async getMocktailPackages(): Promise<MocktailPackage[]> {
+    return db.select().from(mocktailPackages).orderBy(mocktailPackages.sortOrder);
+  }
+
+  async updateMocktailPackage(id: number, data: Partial<InsertMocktailPackage>): Promise<MocktailPackage | undefined> {
+    const [pkg] = await db.update(mocktailPackages).set({ ...data, updatedAt: new Date() }).where(eq(mocktailPackages.id, id)).returning();
+    return pkg || undefined;
+  }
+
+  async deleteMocktailPackage(id: number): Promise<boolean> {
+    const result = await db.delete(mocktailPackages).where(eq(mocktailPackages.id, id)).returning();
+    return result.length > 0;
+  }
+
+  // Site settings
+  async getSetting(key: string): Promise<SiteSetting | undefined> {
+    const [setting] = await db.select().from(siteSettings).where(eq(siteSettings.key, key));
+    return setting || undefined;
+  }
+
+  async getSettings(): Promise<SiteSetting[]> {
+    return db.select().from(siteSettings);
+  }
+
+  async upsertSetting(key: string, value: string, adminId?: number): Promise<SiteSetting> {
+    const existing = await this.getSetting(key);
+    if (existing) {
+      const [setting] = await db.update(siteSettings)
+        .set({ value, updatedAt: new Date(), updatedBy: adminId })
+        .where(eq(siteSettings.key, key))
+        .returning();
+      return setting;
+    } else {
+      const [setting] = await db.insert(siteSettings)
+        .values({ key, value, updatedBy: adminId })
+        .returning();
+      return setting;
+    }
+  }
+
+  // Audit logs
+  async createAuditLog(insertLog: InsertAuditLog): Promise<AuditLog> {
+    const [log] = await db.insert(auditLogs).values(insertLog).returning();
+    return log;
+  }
+
+  async getAuditLogs(limit: number = 100): Promise<AuditLog[]> {
+    return db.select().from(auditLogs).orderBy(desc(auditLogs.createdAt)).limit(limit);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

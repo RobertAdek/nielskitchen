@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { insertOrderSchema, insertCateringRequestSchema, insertMocktailRequestSchema, insertGalleryItemSchema } from "@shared/schema";
 import { z } from "zod";
 import { registerObjectStorageRoutes, ObjectStorageService } from "./replit_integrations/object_storage";
+import { registerAdminRoutes } from "./admin-routes";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -243,6 +244,9 @@ export async function registerRoutes(
       res.status(500).json({ error: "Failed to delete gallery item" });
     }
   });
+
+  // Register admin routes
+  registerAdminRoutes(app);
 
   return httpServer;
 }

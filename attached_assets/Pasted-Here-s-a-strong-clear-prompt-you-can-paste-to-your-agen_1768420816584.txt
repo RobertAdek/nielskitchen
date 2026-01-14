@@ -1,0 +1,147 @@
+Here’s a strong, clear prompt you can paste to your agent (Replit/dev agent) to build an **Admin Profile + Admin Dashboard** that can edit **food prices, catering services, mocktail services, and more**. I’m writing it like a product spec + technical requirements so the agent can execute without guessing.
+
+---
+
+## Prompt for your agent
+
+Build an **Admin Profile + Admin Dashboard** for Niel’s Kitchen that allows authorized admins to log in and manage all content and pricing across the website.
+
+### 1) Admin Authentication & Roles
+
+* Create **Admin login** (email + password).
+* Only authenticated admins can access `/admin`.
+* Use **role-based access**:
+
+  * `super_admin` (full access)
+  * `admin` (can edit menu/services/prices)
+  * `viewer` (read-only)
+* Include **forgot password** flow.
+* Store admin accounts in the database.
+* Add an **Admin Profile page** where the admin can:
+
+  * Update name, email, phone
+  * Change password
+  * Upload profile photo (optional)
+
+### 2) Admin Dashboard Pages (CRUD)
+
+Create a clean dashboard layout (sidebar + topbar) with the following modules:
+
+#### A) Food Menu Management
+
+* Add/Edit/Delete menu items:
+
+  * name
+  * description
+  * category (e.g., Rice, Protein, Sides, Drinks)
+  * price
+  * promo price (optional)
+  * availability toggle (in stock/out of stock)
+  * image upload
+* Ability to update **prices instantly** and reflect changes on the customer-facing site.
+
+#### B) Catering Services Management
+
+* Add/Edit/Delete catering packages:
+
+  * package name
+  * what’s included (list)
+  * pricing type (flat / per guest)
+  * base price
+  * per-guest price (if applicable)
+  * minimum guests
+  * add-ons (optional)
+  * availability toggle
+* Allow admin to change any catering price and package content anytime.
+
+#### C) Mocktail / Drinks Services Management
+
+* Add/Edit/Delete mocktail packages and drink items:
+
+  * package/item name
+  * description
+  * price (flat/per person)
+  * included drinks list
+  * add-ons
+  * availability toggle
+* Admin can edit drink pricing and package details.
+
+#### D) Orders & Bookings Management
+
+* View all orders/bookings submitted by customers.
+* Each order should show:
+
+  * customer info
+  * items/services selected
+  * total amount (if applicable)
+  * payment method (Zelle/Paystack/etc.)
+  * status (Pending, Confirmed, Completed, Cancelled)
+  * timestamp
+* Admin can:
+
+  * update status
+  * add internal notes
+  * download order details
+  * email customer (optional)
+
+#### E) Settings / Site Content
+
+* Manage:
+
+  * business phone number
+  * business email
+  * address
+  * social links
+  * banner announcements (e.g., “Now taking Valentine Orders”)
+* These should update the website globally.
+
+### 3) Database & API Requirements
+
+* Use a real database (PostgreSQL recommended).
+* Create tables/collections for:
+
+  * admins
+  * menu_items
+  * categories
+  * catering_packages
+  * mocktail_packages
+  * orders/bookings
+  * settings
+* Build secure API endpoints for admin CRUD actions.
+* Validate inputs and prevent unauthorized access.
+* Audit trail (basic): log which admin changed what and when.
+
+### 4) Frontend Requirements (React)
+
+* Admin UI should be clean, modern, and match Niel’s Kitchen brand (black & gold).
+* Use data tables with:
+
+  * search
+  * filter by category/status
+  * pagination
+* Use forms with:
+
+  * inline validation
+  * success/error toasts
+* All edits should update the public pages immediately.
+
+### 5) Security Requirements
+
+* Protect admin routes.
+* Passwords must be hashed (bcrypt).
+* Use JWT sessions or secure cookies.
+* Add rate limiting on login (basic protection).
+
+### 6) Deliverables
+
+* Working `/admin` dashboard
+* Admin profile page
+* Full CRUD for menu, catering, mocktails
+* Orders management page
+* Settings page
+* Database schema + migrations
+* Seed script to create first `super_admin`
+
+---
+
+If you want, I can also tailor this prompt to your exact stack (e.g., **Next.js + Prisma**, **React + Express**, **Supabase**, etc.). Just tell me what backend you’re using for the site.

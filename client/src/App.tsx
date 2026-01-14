@@ -1,9 +1,10 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "@/lib/cart-context";
+import { AdminProvider } from "@/lib/admin-context";
 import { Navigation } from "@/components/navigation";
 import { CartDrawer } from "@/components/cart-drawer";
 import { Footer } from "@/components/footer";
@@ -17,7 +18,17 @@ import FAQ from "@/pages/faq";
 import Gallery from "@/pages/gallery";
 import NotFound from "@/pages/not-found";
 
-function Router() {
+import AdminLogin from "@/pages/admin/login";
+import AdminLayout from "@/pages/admin/layout";
+import AdminDashboard from "@/pages/admin/index";
+import AdminMenu from "@/pages/admin/menu";
+import AdminOrders from "@/pages/admin/orders";
+import AdminCatering from "@/pages/admin/catering";
+import AdminMocktailRequests from "@/pages/admin/mocktail-requests";
+import AdminSettings from "@/pages/admin/settings";
+import AdminProfile from "@/pages/admin/profile";
+
+function PublicRouter() {
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -33,21 +44,50 @@ function Router() {
   );
 }
 
+function AdminRouter() {
+  return (
+    <AdminLayout>
+      <Switch>
+        <Route path="/admin" component={AdminDashboard} />
+        <Route path="/admin/menu" component={AdminMenu} />
+        <Route path="/admin/orders" component={AdminOrders} />
+        <Route path="/admin/catering" component={AdminCatering} />
+        <Route path="/admin/mocktails" component={AdminMocktailRequests} />
+        <Route path="/admin/settings" component={AdminSettings} />
+        <Route path="/admin/profile" component={AdminProfile} />
+        <Route component={NotFound} />
+      </Switch>
+    </AdminLayout>
+  );
+}
+
 function App() {
+  const [location] = useLocation();
+  const isAdminRoute = location.startsWith("/admin");
+  const isAdminLogin = location === "/admin/login";
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <CartProvider>
-          <div className="min-h-screen flex flex-col bg-background">
-            <Navigation />
-            <main className="flex-1">
-              <Router />
-            </main>
-            <Footer />
-            <CartDrawer />
-          </div>
-          <Toaster />
-        </CartProvider>
+        <AdminProvider>
+          <CartProvider>
+            {isAdminLogin ? (
+              <AdminLogin />
+            ) : isAdminRoute ? (
+              <AdminRouter />
+            ) : (
+              <div className="min-h-screen flex flex-col bg-background">
+                <Navigation />
+                <main className="flex-1">
+                  <PublicRouter />
+                </main>
+                <Footer />
+                <CartDrawer />
+              </div>
+            )}
+            <Toaster />
+          </CartProvider>
+        </AdminProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

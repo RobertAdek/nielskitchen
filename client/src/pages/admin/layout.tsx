@@ -1,0 +1,168 @@
+import { ReactNode, useEffect } from "react";
+import { useLocation, Link } from "wouter";
+import { useAdmin } from "@/lib/admin-context";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
+import {
+  LayoutDashboard,
+  UtensilsCrossed,
+  ShoppingCart,
+  ChefHat,
+  Wine,
+  Settings,
+  Users,
+  FileText,
+  LogOut,
+  User,
+  Menu,
+} from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { useState } from "react";
+
+interface AdminLayoutProps {
+  children: ReactNode;
+}
+
+const navItems = [
+  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/menu", label: "Menu Items", icon: UtensilsCrossed },
+  { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
+  { href: "/admin/catering", label: "Catering Requests", icon: ChefHat },
+  { href: "/admin/mocktails", label: "Mocktail Requests", icon: Wine },
+  { href: "/admin/settings", label: "Settings", icon: Settings },
+  { href: "/admin/profile", label: "Profile", icon: User },
+];
+
+const superAdminItems = [
+  { href: "/admin/admins", label: "Admin Users", icon: Users },
+  { href: "/admin/audit-logs", label: "Audit Logs", icon: FileText },
+];
+
+export default function AdminLayout({ children }: AdminLayoutProps) {
+  const { admin, isLoading, logout } = useAdmin();
+  const [location, setLocation] = useLocation();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isLoading && !admin) {
+      setLocation("/admin/login");
+    }
+  }, [admin, isLoading, setLocation]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="animate-pulse text-primary">Loading...</div>
+      </div>
+    );
+  }
+
+  if (!admin) {
+    return null;
+  }
+
+  const handleLogout = () => {
+    logout();
+    setLocation("/admin/login");
+  };
+
+  const allNavItems = admin.role === "super_admin" 
+    ? [...navItems, ...superAdminItems] 
+    : navItems;
+
+  const SidebarContent = () => (
+    <div className="flex flex-col h-full">
+      <div className="p-4 border-b border-border">
+        <Link href="/">
+          <div className="flex items-center gap-3 cursor-pointer">
+            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+              <span className="text-primary font-serif text-lg font-bold">NK</span>
+            </div>
+            <div>
+              <h2 className="font-serif text-primary font-semibold">Niel's Kitchen</h2>
+              <p className="text-xs text-muted-foreground">Admin Dashboard</p>
+            </div>
+          </div>
+        </Link>
+      </div>
+
+      <ScrollArea className="flex-1 py-4">
+        <nav className="space-y-1 px-2">
+          {allNavItems.map((item) => {
+            const isActive = location === item.href || 
+              (item.href !== "/admin" && location.startsWith(item.href));
+            return (
+              <Link key={item.href} href={item.href}>
+                <Button
+                  variant={isActive ? "secondary" : "ghost"}
+                  className="w-full justify-start gap-3"
+                  onClick={() => setSidebarOpen(false)}
+                  data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  <item.icon className="h-4 w-4" />
+                  {item.label}
+                </Button>
+              </Link>
+            );
+          })}
+        </nav>
+      </ScrollArea>
+
+      <Separator />
+
+      <div className="p-4 space-y-3">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+            <User className="h-4 w-4 text-primary" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium truncate">{admin.name}</p>
+            <p className="text-xs text-muted-foreground capitalize">{admin.role.replace("_", " ")}</p>
+          </div>
+        </div>
+        <Button
+          variant="outline"
+          className="w-full justify-start gap-2"
+          onClick={handleLogout}
+          data-testid="button-logout"
+        >
+          <LogOut className="h-4 w-4" />
+          Sign Out
+        </Button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-background">
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-background border-b border-border p-4 flex items-center justify-between">
+        <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" data-testid="button-mobile-menu">
+              <Menu className="h-5 w-5" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="w-64 p-0">
+            <SidebarContent />
+          </SheetContent>
+        </Sheet>
+        <div className="flex items-center gap-2">
+          <span className="text-primary font-serif font-bold">NK</span>
+          <span className="text-sm font-medium">Admin</span>
+        </div>
+        <div className="w-10" />
+      </div>
+
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-50 lg:flex lg:w-64 lg:flex-col border-r border-border bg-card">
+        <SidebarContent />
+      </aside>
+
+      <main className="lg:pl-64 pt-16 lg:pt-0">
+        <div className="p-6">
+          {children}
+        </div>
+      </main>
+    </div>
+  );
+}
