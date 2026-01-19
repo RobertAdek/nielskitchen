@@ -28,6 +28,8 @@ import AdminCatering from "@/pages/admin/catering";
 import AdminMocktailRequests from "@/pages/admin/mocktail-requests";
 import AdminSettings from "@/pages/admin/settings";
 import AdminProfile from "@/pages/admin/profile";
+import AdminUsers from "@/pages/admin/admins";
+import AuditLogs from "@/pages/admin/audit-logs";
 
 function PublicRouter() {
   return (
@@ -57,6 +59,8 @@ function AdminRouter() {
         <Route path="/admin/mocktails" component={AdminMocktailRequests} />
         <Route path="/admin/settings" component={AdminSettings} />
         <Route path="/admin/profile" component={AdminProfile} />
+        <Route path="/admin/admins" component={AdminUsers} />
+        <Route path="/admin/audit-logs" component={AuditLogs} />
         <Route component={NotFound} />
       </Switch>
     </AdminLayout>
