@@ -14,6 +14,7 @@ const navLinks = [
   { href: "/catering", label: "Catering" },
   { href: "/mocktails", label: "Mocktails" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/privacy", label: "Privacy Policy" },
 ];
 
 export function Navigation() {
