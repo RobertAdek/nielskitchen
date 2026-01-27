@@ -17,6 +17,7 @@ import {
   LogOut,
   User,
   Menu,
+  Image,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import logoImage from "@assets/ChatGPT_Image_Jan_14,_2026,_12_17_50_PM_1768411696856.png";
@@ -31,6 +32,7 @@ const navItems = [
   { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
   { href: "/admin/catering", label: "Catering Requests", icon: ChefHat },
   { href: "/admin/mocktails", label: "Mocktail Requests", icon: Wine },
+  { href: "/admin/gallery", label: "Gallery", icon: Image },
   { href: "/admin/settings", label: "Settings", icon: Settings },
   { href: "/admin/profile", label: "Profile", icon: User },
 ];

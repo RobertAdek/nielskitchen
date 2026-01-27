@@ -183,44 +183,7 @@ export async function registerRoutes(
   // Register object storage routes for file uploads
   registerObjectStorageRoutes(app);
 
-  // Create a new gallery item
-  app.post("/api/gallery", async (req, res) => {
-    try {
-      const objectStorageService = new ObjectStorageService();
-      const objectPath = req.body.objectPath;
-      
-      // Set public ACL on the uploaded object
-      try {
-        await objectStorageService.trySetObjectEntityAclPolicy(objectPath, {
-          owner: "gallery",
-          visibility: "public",
-        });
-      } catch (aclError) {
-        console.warn("Could not set ACL policy:", aclError);
-      }
-      
-      const galleryData = {
-        title: req.body.title,
-        description: req.body.description || null,
-        eventType: req.body.eventType || null,
-        mediaType: req.body.mediaType,
-        objectPath: objectPath,
-      };
-      
-      const validatedData = insertGalleryItemSchema.parse(galleryData);
-      const item = await storage.createGalleryItem(validatedData);
-      res.status(201).json(item);
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        res.status(400).json({ error: "Invalid gallery item data", details: error.errors });
-      } else {
-        console.error("Error creating gallery item:", error);
-        res.status(500).json({ error: "Failed to create gallery item" });
-      }
-    }
-  });
-
-  // Get all gallery items
+  // Get all gallery items (public)
   app.get("/api/gallery", async (req, res) => {
     try {
       const items = await storage.getGalleryItems();
@@ -228,21 +191,6 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error fetching gallery items:", error);
       res.status(500).json({ error: "Failed to fetch gallery items" });
-    }
-  });
-
-  // Delete a gallery item
-  app.delete("/api/gallery/:id", async (req, res) => {
-    try {
-      const deleted = await storage.deleteGalleryItem(req.params.id);
-      if (!deleted) {
-        res.status(404).json({ error: "Gallery item not found" });
-        return;
-      }
-      res.json({ success: true });
-    } catch (error) {
-      console.error("Error deleting gallery item:", error);
-      res.status(500).json({ error: "Failed to delete gallery item" });
     }
   });
 

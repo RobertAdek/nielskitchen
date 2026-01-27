@@ -596,4 +596,67 @@ export function registerAdminRoutes(app: Express) {
       res.status(500).json({ error: "Failed to update admin" });
     }
   });
+
+  // ============ GALLERY MANAGEMENT (admin only) ============
+  app.post("/api/admin/gallery", authenticateAdmin, requireRole("admin", "super_admin"), async (req, res) => {
+    try {
+      const { ObjectStorageService } = await import("./replit_integrations/object_storage/objectStorage");
+      const objectStorageService = new ObjectStorageService();
+      const objectPath = req.body.objectPath;
+      
+      try {
+        await objectStorageService.trySetObjectEntityAclPolicy(objectPath, {
+          owner: "gallery",
+          visibility: "public",
+        });
+      } catch (aclError) {
+        console.warn("Could not set ACL policy:", aclError);
+      }
+      
+      const galleryData = {
+        title: req.body.title,
+        description: req.body.description || null,
+        eventType: req.body.eventType || null,
+        mediaType: req.body.mediaType,
+        objectPath: objectPath,
+      };
+      
+      const item = await storage.createGalleryItem(galleryData);
+      
+      await storage.createAuditLog({
+        adminId: req.admin!.id,
+        adminEmail: req.admin!.email,
+        action: "create",
+        entityType: "gallery",
+        entityId: String(item.id),
+      });
+      
+      res.status(201).json(item);
+    } catch (error) {
+      console.error("Error creating gallery item:", error);
+      res.status(500).json({ error: "Failed to create gallery item" });
+    }
+  });
+
+  app.delete("/api/admin/gallery/:id", authenticateAdmin, requireRole("admin", "super_admin"), async (req, res) => {
+    try {
+      const deleted = await storage.deleteGalleryItem(req.params.id);
+      if (!deleted) {
+        return res.status(404).json({ error: "Gallery item not found" });
+      }
+      
+      await storage.createAuditLog({
+        adminId: req.admin!.id,
+        adminEmail: req.admin!.email,
+        action: "delete",
+        entityType: "gallery",
+        entityId: req.params.id,
+      });
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting gallery item:", error);
+      res.status(500).json({ error: "Failed to delete gallery item" });
+    }
+  });
 }
