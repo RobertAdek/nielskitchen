@@ -44,14 +44,14 @@ export function FoodCard({ food }: FoodCardProps) {
       className="group border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)] hover:border-[hsl(42_50%_35%/0.4)] hover-glow transition-all duration-400"
       data-testid={`card-food-${food.id}`}
     >
-      <CardContent className="p-5">
-        <div className="space-y-4">
+      <CardContent className="p-4 sm:p-5">
+        <div className="space-y-3 sm:space-y-4">
           <div>
-            <h3 className="font-serif text-lg font-semibold text-[hsl(40_20%_90%)] group-hover:text-[hsl(42_70%_65%)] transition-colors duration-300">
+            <h3 className="font-serif text-base sm:text-lg font-semibold text-[hsl(40_20%_90%)] group-hover:text-[hsl(42_70%_65%)] transition-colors duration-300">
               {food.name}
             </h3>
             {food.description && (
-              <p className="text-sm text-[hsl(35_10%_50%)] mt-1.5 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[hsl(35_10%_50%)] mt-1 sm:mt-1.5 leading-relaxed">
                 {food.description}
               </p>
             )}

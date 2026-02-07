@@ -161,61 +161,61 @@ export default function Mocktails() {
   };
 
   return (
-    <div className="min-h-screen py-16 md:py-24">
+    <div className="min-h-screen py-10 md:py-24">
       <div className="container px-4 md:px-6">
-        <div className="text-center mb-14 md:mb-20 fade-in">
-          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[hsl(42_50%_40%/0.3)] bg-[hsl(35_30%_15%/0.5)] backdrop-blur-sm mb-8">
+        <div className="text-center mb-10 md:mb-20 fade-in">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[hsl(42_50%_40%/0.3)] bg-[hsl(35_30%_15%/0.5)] backdrop-blur-sm mb-6 md:mb-8">
             <GlassWater className="h-4 w-4 text-[hsl(42_85%_60%)]" />
             <span className="text-[hsl(40_30%_80%)] text-sm font-medium tracking-wide">Non-Alcoholic</span>
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-4 md:mb-6">
             Mocktails & <span className="text-gradient-gold">Specialty Drinks</span>
           </h1>
-          <p className="text-[hsl(35_12%_55%)] max-w-3xl mx-auto text-lg mb-6">
+          <p className="text-[hsl(35_12%_55%)] max-w-3xl mx-auto text-base md:text-lg mb-4 md:mb-6">
             Niel's Kitchen provides full on-ground mocktail and non-alcoholic drink service for your event.
           </p>
-          <p className="text-[hsl(40_15%_70%)] max-w-2xl mx-auto text-base">
+          <p className="text-[hsl(40_15%_70%)] max-w-2xl mx-auto text-sm md:text-base">
             Click on any drink to book our complete beverage service for your special occasion.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
           {MOCKTAILS.map((drink, index) => (
             <Card
               key={drink.id}
-              className="group border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)] hover:border-[hsl(42_50%_35%/0.4)] hover-glow transition-all duration-400 overflow-visible fade-in cursor-pointer"
+              className="group border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)] transition-all duration-400 overflow-visible fade-in cursor-pointer"
               style={{ animationDelay: `${index * 0.08}s` }}
               onClick={() => setSelectedMocktail(drink)}
               data-testid={`card-mocktail-${drink.id}`}
             >
               <div className="h-1 bg-gradient-to-r from-[hsl(42_70%_45%/0.3)] via-[hsl(42_80%_55%)] to-[hsl(42_70%_45%/0.3)]" />
-              <CardContent className="p-6">
-                <div className="space-y-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-serif text-xl font-semibold text-[hsl(40_20%_90%)] group-hover:text-[hsl(42_70%_65%)] transition-colors duration-300">
+              <CardContent className="p-3 sm:p-6">
+                <div className="space-y-2 sm:space-y-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-serif text-sm sm:text-xl font-semibold text-[hsl(40_20%_90%)] group-hover:text-[hsl(42_70%_65%)] transition-colors duration-300">
                       {drink.name}
                     </h3>
                     <Badge
                       variant="outline"
-                      className="border-[hsl(145_40%_35%/0.4)] text-[hsl(145_50%_55%)] bg-[hsl(145_40%_25%/0.15)] shrink-0"
+                      className="border-[hsl(145_40%_35%/0.4)] text-[hsl(145_50%_55%)] bg-[hsl(145_40%_25%/0.15)] shrink-0 text-[10px] sm:text-xs"
                     >
                       Fresh
                     </Badge>
                   </div>
 
-                  <p className="text-sm text-[hsl(35_12%_55%)] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[hsl(35_12%_55%)] leading-relaxed hidden sm:block">
                     Premium handcrafted non-alcoholic beverage, professionally prepared and served at your event.
                   </p>
 
                   <Button 
-                    className="w-full mt-4 bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)] font-semibold"
+                    className="w-full mt-2 sm:mt-4 bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)] font-semibold text-xs sm:text-sm"
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedMocktail(drink);
                     }}
                     data-testid={`button-request-${drink.id}`}
                   >
-                    Book This Service
+                    Book Service
                   </Button>
                 </div>
               </CardContent>
@@ -239,7 +239,7 @@ export default function Mocktails() {
       </div>
 
       <Dialog open={!!selectedMocktail} onOpenChange={handleCloseDialog}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-[hsl(20_10%_8%)] border-[hsl(35_15%_18%)]">
+        <DialogContent className="max-w-2xl max-h-[85vh] sm:max-h-[90vh] overflow-y-auto bg-[hsl(20_10%_8%)] border-[hsl(35_15%_18%)] w-[calc(100%-2rem)] sm:w-full">
           {showSuccess ? (
             <div className="py-8 text-center space-y-6">
               <div className="flex justify-center">

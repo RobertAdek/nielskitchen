@@ -46,15 +46,15 @@ export function Hero() {
 
   return (
     <>
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-black">
+      <section className="relative min-h-[65vh] sm:min-h-[75vh] md:min-h-[85vh] flex items-center justify-center overflow-hidden bg-black">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(218,180,90,0.12),transparent)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_80%_100%,rgba(218,180,90,0.08),transparent)]" />
         
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[hsl(45_90%_55%/0.6)] to-transparent" />
         
         <div className="container relative z-10 px-4 md:px-6 text-center">
-          <div className="max-w-4xl mx-auto space-y-8 fade-in">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight tracking-tight">
+          <div className="max-w-4xl mx-auto space-y-6 md:space-y-8 fade-in">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight tracking-tight">
               <span className="text-cream">Creating exceptional</span>
               <br />
               <span className="text-gradient-gold">culinary experiences</span>
@@ -62,21 +62,21 @@ export function Hero() {
               <span className="text-cream">one bite at a time.</span>
             </h1>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-4 sm:pt-8">
               <Button
                 size="lg"
-                className="min-w-[200px] text-base bg-gradient-to-r from-[hsl(45_90%_55%)] to-[hsl(42_85%_50%)] text-black font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                className="w-full sm:w-auto sm:min-w-[200px] text-base bg-gradient-to-r from-[hsl(45_90%_55%)] to-[hsl(42_85%_50%)] text-black font-semibold shadow-lg transition-all duration-300"
                 onClick={scrollToMenu}
                 data-testid="button-order-food"
               >
                 View Menu
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-              <Link href="/catering">
+              <Link href="/catering" className="w-full sm:w-auto">
                 <Button
                   variant="outline"
                   size="lg"
-                  className="min-w-[200px] text-base border-[hsl(45_90%_55%/0.5)] text-[hsl(45_90%_60%)] bg-transparent hover:bg-[hsl(45_90%_55%/0.1)]"
+                  className="w-full sm:w-auto sm:min-w-[200px] text-base border-[hsl(45_90%_55%/0.5)] text-[hsl(45_90%_60%)] bg-transparent"
                   data-testid="button-request-catering"
                 >
                   Contact Us
@@ -89,12 +89,12 @@ export function Hero() {
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent" />
       </section>
 
-      <section className="py-20 md:py-28 bg-black">
+      <section className="py-14 md:py-28 bg-black">
         <div className="container px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div className="space-y-6 fade-in">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+            <div className="space-y-5 md:space-y-6 fade-in">
               <p className="text-gold text-sm font-medium tracking-widest uppercase">Behind The Brand</p>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-cream">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-cream">
                 The Nielskitchen Story
               </h2>
               <div className="space-y-4 text-[hsl(40_15%_60%)] leading-relaxed">
@@ -138,10 +138,10 @@ export function Hero() {
         </div>
       </section>
 
-      <section className="py-20 md:py-28 bg-[hsl(0_0%_3%)]">
+      <section className="py-14 md:py-28 bg-[hsl(0_0%_3%)]">
         <div className="container px-4 md:px-6">
-          <div className="text-center mb-16 fade-in">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-cream mb-4">
+          <div className="text-center mb-10 md:mb-16 fade-in">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-cream mb-4">
               Services
             </h2>
             <p className="text-[hsl(40_10%_50%)] max-w-2xl mx-auto text-lg">
@@ -150,15 +150,15 @@ export function Hero() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {services.map((service, index) => (
               <div 
                 key={index}
-                className="group relative overflow-hidden rounded-md bg-[hsl(0_0%_6%)] border border-[hsl(45_30%_20%/0.3)] hover:border-[hsl(45_90%_55%/0.4)] transition-all duration-400 fade-in"
+                className="group relative overflow-hidden rounded-md bg-[hsl(0_0%_6%)] border border-[hsl(45_30%_20%/0.3)] transition-all duration-400 fade-in"
                 style={{ animationDelay: `${index * 0.1}s` }}
                 data-testid={`card-service-${index}`}
               >
-                <div className="aspect-[4/5] flex flex-col">
+                <div className="aspect-[3/4] sm:aspect-[4/5] flex flex-col">
                   <div className="flex-1 relative overflow-hidden">
                     <img 
                       src={service.image} 
@@ -167,16 +167,16 @@ export function Hero() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                   </div>
-                  <div className="p-6 text-center bg-[hsl(0_0%_6%)]">
-                    <h3 className="font-serif text-xl font-semibold text-cream mb-2 group-hover:text-gold transition-colors">
+                  <div className="p-3 sm:p-6 text-center bg-[hsl(0_0%_6%)]">
+                    <h3 className="font-serif text-base sm:text-xl font-semibold text-cream mb-1 sm:mb-2 group-hover:text-gold transition-colors">
                       {service.title}
                     </h3>
-                    <p className="text-[hsl(40_10%_45%)] text-sm mb-4">{service.description}</p>
+                    <p className="text-[hsl(40_10%_45%)] text-xs sm:text-sm mb-2 sm:mb-4 line-clamp-2">{service.description}</p>
                     <Link href="/catering">
                       <Button
                         variant="outline"
                         size="sm"
-                        className="border-[hsl(45_90%_55%/0.3)] text-gold hover:bg-[hsl(45_90%_55%/0.1)]"
+                        className="border-[hsl(45_90%_55%/0.3)] text-gold text-xs sm:text-sm"
                       >
                         Learn More
                       </Button>
@@ -189,27 +189,27 @@ export function Hero() {
         </div>
       </section>
 
-      <section className="py-20 md:py-28 bg-black">
+      <section className="py-14 md:py-28 bg-black">
         <div className="container px-4 md:px-6">
           <div className="max-w-4xl mx-auto text-center fade-in">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-cream mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-cream mb-8 md:mb-12">
               What Our Clients Say
             </h2>
             <div className="relative">
-              <div className="text-6xl text-gold/30 font-serif absolute -top-8 left-0">"</div>
-              <blockquote className="text-xl md:text-2xl text-[hsl(42_25%_75%)] italic leading-relaxed px-8">
+              <div className="text-4xl md:text-6xl text-gold/30 font-serif absolute -top-4 md:-top-8 left-0">"</div>
+              <blockquote className="text-lg md:text-2xl text-[hsl(42_25%_75%)] italic leading-relaxed px-6 md:px-8">
                 Nielskitchen is fantastic! The food was absolutely incredible and the service was impeccable. 
                 Every dish was prepared with such care and attention to detail. I highly recommend them 
                 for any event!
               </blockquote>
-              <div className="text-6xl text-gold/30 font-serif absolute -bottom-8 right-0">"</div>
+              <div className="text-4xl md:text-6xl text-gold/30 font-serif absolute -bottom-4 md:-bottom-8 right-0">"</div>
             </div>
-            <p className="mt-8 text-gold font-medium">— Happy Customer</p>
+            <p className="mt-6 md:mt-8 text-gold font-medium">— Happy Customer</p>
           </div>
         </div>
       </section>
 
-      <section className="py-16 md:py-20 bg-[hsl(0_0%_3%)]">
+      <section className="py-12 md:py-20 bg-[hsl(0_0%_3%)]">
         <div className="container px-4 md:px-6">
           <div className="max-w-2xl mx-auto text-center fade-in">
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-cream mb-4">

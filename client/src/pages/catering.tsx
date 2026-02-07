@@ -214,26 +214,26 @@ export default function Catering() {
   }
 
   return (
-    <div className="min-h-screen py-16 md:py-24">
+    <div className="min-h-screen py-10 md:py-24">
       <div className="container px-4 md:px-6">
         {!showForm ? (
           <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-14 fade-in">
-              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[hsl(42_50%_40%/0.3)] bg-[hsl(35_30%_15%/0.5)] backdrop-blur-sm mb-8">
+            <div className="text-center mb-10 md:mb-14 fade-in">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[hsl(42_50%_40%/0.3)] bg-[hsl(35_30%_15%/0.5)] backdrop-blur-sm mb-6 md:mb-8">
                 <ChefHat className="h-4 w-4 text-[hsl(42_85%_60%)]" />
                 <span className="text-[hsl(40_30%_80%)] text-sm font-medium tracking-wide">Premium Catering</span>
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-4 md:mb-6">
                 Elevate Your <span className="text-gradient-gold">Event</span>
               </h1>
-              <p className="text-[hsl(35_12%_55%)] max-w-2xl mx-auto text-lg mb-10">
+              <p className="text-[hsl(35_12%_55%)] max-w-2xl mx-auto text-base md:text-lg mb-8 md:mb-10">
                 From intimate gatherings to grand celebrations, we bring
                 exceptional culinary artistry to your special occasions with
                 impeccable service.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-6 mb-10 md:mb-14">
               {[
                 {
                   icon: Users,
@@ -253,17 +253,17 @@ export default function Catering() {
               ].map((feature, index) => (
                 <Card
                   key={index}
-                  className="border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)] hover-glow fade-in"
+                  className="border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)] fade-in"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
-                  <CardContent className="p-8 text-center">
-                    <div className="h-14 w-14 rounded-full bg-gradient-to-br from-[hsl(42_60%_40%/0.15)] to-[hsl(38_50%_30%/0.1)] flex items-center justify-center mx-auto mb-5">
-                      <feature.icon className="h-7 w-7 text-[hsl(42_70%_58%)]" />
+                  <CardContent className="p-4 sm:p-8 text-center">
+                    <div className="h-10 w-10 sm:h-14 sm:w-14 rounded-full bg-gradient-to-br from-[hsl(42_60%_40%/0.15)] to-[hsl(38_50%_30%/0.1)] flex items-center justify-center mx-auto mb-3 sm:mb-5">
+                      <feature.icon className="h-5 w-5 sm:h-7 sm:w-7 text-[hsl(42_70%_58%)]" />
                     </div>
-                    <h3 className="font-serif font-semibold text-[hsl(40_20%_88%)] mb-2">
+                    <h3 className="font-serif text-sm sm:text-base font-semibold text-[hsl(40_20%_88%)] mb-1 sm:mb-2">
                       {feature.title}
                     </h3>
-                    <p className="text-sm text-[hsl(35_10%_50%)]">
+                    <p className="text-xs sm:text-sm text-[hsl(35_10%_50%)] hidden sm:block">
                       {feature.description}
                     </p>
                   </CardContent>

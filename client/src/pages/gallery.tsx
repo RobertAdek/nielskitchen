@@ -24,12 +24,12 @@ export default function Gallery() {
           </Button>
         </Link>
 
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-12">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 md:mb-12">
           <div>
-            <h1 className="font-serif text-4xl md:text-5xl font-bold text-gradient-gold mb-4">
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-gradient-gold mb-3 md:mb-4">
               Our Portfolio
             </h1>
-            <p className="text-[hsl(40_10%_55%)] max-w-2xl text-lg">
+            <p className="text-[hsl(40_10%_55%)] max-w-2xl text-sm sm:text-lg">
               Celebrating memorable moments through exceptional catering. Here's a glimpse of the events we've had the honor to serve.
             </p>
           </div>
@@ -58,14 +58,14 @@ export default function Gallery() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {galleryItems.map((item) => (
               <Card 
                 key={item.id} 
                 className="bg-[hsl(28_12%_9%)] border-[hsl(35_15%_18%)] overflow-hidden group"
                 data-testid={`gallery-item-${item.id}`}
               >
-                <div className="relative h-48 bg-[hsl(28_15%_12%)]">
+                <div className="relative h-36 sm:h-48 bg-[hsl(28_15%_12%)]">
                   {item.mediaType === "video" ? (
                     <video
                       src={getMediaUrl(item.objectPath)}
@@ -91,13 +91,13 @@ export default function Gallery() {
                     )}
                   </div>
                 </div>
-                <CardContent className="p-4">
-                  <h3 className="font-serif text-lg text-cream mb-1">{item.title}</h3>
+                <CardContent className="p-3 sm:p-4">
+                  <h3 className="font-serif text-sm sm:text-lg text-cream mb-1">{item.title}</h3>
                   {item.eventType && (
-                    <p className="text-gold text-sm mb-2">{item.eventType}</p>
+                    <p className="text-gold text-xs sm:text-sm mb-1 sm:mb-2">{item.eventType}</p>
                   )}
                   {item.description && (
-                    <p className="text-[hsl(40_10%_50%)] text-sm line-clamp-2">{item.description}</p>
+                    <p className="text-[hsl(40_10%_50%)] text-xs sm:text-sm line-clamp-2">{item.description}</p>
                   )}
                 </CardContent>
               </Card>
@@ -105,11 +105,11 @@ export default function Gallery() {
           </div>
         )}
 
-        <div className="mt-16 text-center bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_8%)] border border-[hsl(35_15%_18%)] rounded-lg p-10">
-          <h2 className="font-serif text-3xl text-cream mb-4">
+        <div className="mt-10 md:mt-16 text-center bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_8%)] border border-[hsl(35_15%_18%)] rounded-lg p-6 sm:p-10">
+          <h2 className="font-serif text-2xl sm:text-3xl text-cream mb-3 md:mb-4">
             Let Us Create Your Next Celebration
           </h2>
-          <p className="text-[hsl(40_10%_55%)] mb-8 max-w-xl mx-auto">
+          <p className="text-[hsl(40_10%_55%)] mb-6 md:mb-8 max-w-xl mx-auto text-sm sm:text-base">
             Your special event deserves exceptional catering. Let Niel's Kitchen bring your vision to life with our premium services.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
