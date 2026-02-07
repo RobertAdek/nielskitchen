@@ -10,7 +10,7 @@ export async function seedSuperAdmin() {
     if (existingAdmins.length === 0) {
       const hashedPassword = await bcrypt.hash("admin123", SALT_ROUNDS);
       await db.insert(admins).values({
-        email: "admin@nielskitchen.com",
+        email: "adedolapoadehinmoye@gmail.com",
         password: hashedPassword,
         name: "Admin User",
         role: "super_admin",
