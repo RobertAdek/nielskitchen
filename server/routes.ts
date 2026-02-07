@@ -6,11 +6,14 @@ import { z } from "zod";
 import { registerObjectStorageRoutes, ObjectStorageService } from "./replit_integrations/object_storage";
 import { registerAdminRoutes } from "./admin-routes";
 import { registerCustomerRoutes } from "./customer-routes";
+import { seedSuperAdmin } from "./seed-on-start";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  
+  await seedSuperAdmin();
   
   // Create a new order
   app.post("/api/orders", async (req, res) => {
