@@ -29,7 +29,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Edit, Loader2, Users, Shield, Eye } from "lucide-react";
+import { Plus, Edit, Loader2, Users, Shield, Eye, KeyRound } from "lucide-react";
 
 interface Admin {
   id: number;
@@ -46,8 +46,11 @@ export default function AdminUsers() {
   const queryClient = useQueryClient();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isResetPasswordOpen, setIsResetPasswordOpen] = useState(false);
   const [selectedAdmin, setSelectedAdmin] = useState<Admin | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [resetPassword, setResetPassword] = useState("");
+  const [confirmResetPassword, setConfirmResetPassword] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -111,8 +114,54 @@ export default function AdminUsers() {
     },
   });
 
+  const resetPasswordMutation = useMutation({
+    mutationFn: async ({ id, newPassword }: { id: number; newPassword: string }) => {
+      const res = await authFetch(`/api/admin/admins/${id}/reset-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ newPassword }),
+      });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.error || "Failed to reset password");
+      }
+      return res.json();
+    },
+    onSuccess: () => {
+      toast({ title: "Password reset successfully" });
+      setIsResetPasswordOpen(false);
+      setResetPassword("");
+      setConfirmResetPassword("");
+      setSelectedAdmin(null);
+    },
+    onError: (error: Error) => {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    },
+  });
+
   const resetForm = () => {
     setFormData({ name: "", email: "", password: "", role: "viewer", phone: "" });
+  };
+
+  const openResetPassword = (admin: Admin) => {
+    setSelectedAdmin(admin);
+    setResetPassword("");
+    setConfirmResetPassword("");
+    setIsResetPasswordOpen(true);
+  };
+
+  const handleResetPassword = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedAdmin) return;
+    if (resetPassword !== confirmResetPassword) {
+      toast({ title: "Passwords do not match", variant: "destructive" });
+      return;
+    }
+    if (resetPassword.length < 6) {
+      toast({ title: "Password must be at least 6 characters", variant: "destructive" });
+      return;
+    }
+    resetPasswordMutation.mutate({ id: selectedAdmin.id, newPassword: resetPassword });
   };
 
   const openEdit = (admin: Admin) => {
@@ -298,14 +347,25 @@ export default function AdminUsers() {
                     </TableCell>
                     <TableCell>{admin.phone || "-"}</TableCell>
                     <TableCell className="text-right">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => openEdit(admin)}
-                        data-testid={`button-edit-admin-${admin.id}`}
-                      >
-                        <Edit className="h-4 w-4" />
-                      </Button>
+                      <div className="flex items-center justify-end gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => openResetPassword(admin)}
+                          data-testid={`button-reset-password-${admin.id}`}
+                          title="Reset Password"
+                        >
+                          <KeyRound className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => openEdit(admin)}
+                          data-testid={`button-edit-admin-${admin.id}`}
+                        >
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -314,6 +374,54 @@ export default function AdminUsers() {
           )}
         </CardContent>
       </Card>
+
+      <Dialog open={isResetPasswordOpen} onOpenChange={setIsResetPasswordOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Reset Password</DialogTitle>
+          </DialogHeader>
+          {selectedAdmin && (
+            <form onSubmit={handleResetPassword} className="space-y-4">
+              <p className="text-sm text-muted-foreground">
+                Set a new password for <span className="font-medium text-foreground">{selectedAdmin.name}</span> ({selectedAdmin.email})
+              </p>
+              <div className="space-y-2">
+                <Label htmlFor="reset-password">New Password</Label>
+                <Input
+                  id="reset-password"
+                  type="password"
+                  value={resetPassword}
+                  onChange={(e) => setResetPassword(e.target.value)}
+                  placeholder="Minimum 6 characters"
+                  required
+                  data-testid="input-reset-password"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="confirm-reset-password">Confirm New Password</Label>
+                <Input
+                  id="confirm-reset-password"
+                  type="password"
+                  value={confirmResetPassword}
+                  onChange={(e) => setConfirmResetPassword(e.target.value)}
+                  placeholder="Confirm password"
+                  required
+                  data-testid="input-confirm-reset-password"
+                />
+              </div>
+              <div className="flex gap-3 pt-4">
+                <Button type="button" variant="outline" onClick={() => setIsResetPasswordOpen(false)} className="flex-1">
+                  Cancel
+                </Button>
+                <Button type="submit" disabled={resetPasswordMutation.isPending} className="flex-1" data-testid="button-submit-reset-password">
+                  {resetPasswordMutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  Reset Password
+                </Button>
+              </div>
+            </form>
+          )}
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
         <DialogContent className="sm:max-w-md">

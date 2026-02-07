@@ -597,6 +597,38 @@ export function registerAdminRoutes(app: Express) {
     }
   });
 
+  // Reset password for an admin (super_admin only)
+  app.post("/api/admin/admins/:id/reset-password", authenticateAdmin, requireRole("super_admin"), async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const { newPassword } = req.body;
+
+      if (!newPassword || newPassword.length < 6) {
+        return res.status(400).json({ error: "Password must be at least 6 characters" });
+      }
+
+      const targetAdmin = await storage.getAdmin(id);
+      if (!targetAdmin) {
+        return res.status(404).json({ error: "Admin not found" });
+      }
+
+      const hashedPassword = await bcrypt.hash(newPassword, SALT_ROUNDS);
+      await storage.updateAdmin(id, { password: hashedPassword });
+
+      await storage.createAuditLog({
+        adminId: req.admin!.id,
+        adminEmail: req.admin!.email,
+        action: "reset_password",
+        entityType: "admin",
+        entityId: String(id),
+      });
+
+      res.json({ message: "Password reset successfully" });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to reset password" });
+    }
+  });
+
   // ============ GALLERY MANAGEMENT (admin only) ============
   app.post("/api/admin/gallery", authenticateAdmin, requireRole("admin", "super_admin"), async (req, res) => {
     try {
