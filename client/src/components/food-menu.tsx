@@ -40,7 +40,7 @@ export function FoodMenu() {
 
   return (
     <section id="menu" className="py-14 md:py-28">
-      <div className="container px-4 md:px-6">
+      <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-8 md:mb-14">
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-serif font-bold mb-3 md:mb-5">
             Our <span className="text-gradient-gold">Menu</span>

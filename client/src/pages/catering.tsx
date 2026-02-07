@@ -215,7 +215,7 @@ export default function Catering() {
 
   return (
     <div className="min-h-screen py-10 md:py-24">
-      <div className="container px-4 md:px-6">
+      <div className="container mx-auto px-4 md:px-6">
         {!showForm ? (
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-10 md:mb-14 fade-in">

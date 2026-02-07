@@ -162,7 +162,7 @@ export default function Mocktails() {
 
   return (
     <div className="min-h-screen py-10 md:py-24">
-      <div className="container px-4 md:px-6">
+      <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-10 md:mb-20 fade-in">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[hsl(42_50%_40%/0.3)] bg-[hsl(35_30%_15%/0.5)] backdrop-blur-sm mb-6 md:mb-8">
             <GlassWater className="h-4 w-4 text-[hsl(42_85%_60%)]" />

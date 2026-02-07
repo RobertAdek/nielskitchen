@@ -6,7 +6,7 @@ import logoImage from "@assets/ChatGPT_Image_Jan_14,_2026,_12_17_50_PM_176841169
 export function Footer() {
   return (
     <footer className="border-t border-[hsl(45_30%_15%/0.3)] bg-black">
-      <div className="container px-4 md:px-6 py-10 md:py-20">
+      <div className="container mx-auto px-4 md:px-6 py-10 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16">
           <div className="space-y-5">
             <Link href="/" className="inline-flex items-center gap-3">

@@ -132,7 +132,7 @@ const faqs = [
 export default function FAQ() {
   return (
     <div className="min-h-screen bg-black">
-      <div className="container px-4 md:px-6 py-12 md:py-20 max-w-4xl">
+      <div className="container mx-auto px-4 md:px-6 py-12 md:py-20 max-w-4xl">
         <Link href="/">
           <Button variant="ghost" className="mb-8 text-[hsl(42_60%_60%)] hover:text-gold" data-testid="button-back-home">
             <ArrowLeft className="h-4 w-4 mr-2" />

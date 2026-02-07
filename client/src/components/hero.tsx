@@ -52,7 +52,7 @@ export function Hero() {
         
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[hsl(45_90%_55%/0.6)] to-transparent" />
         
-        <div className="container relative z-10 px-4 md:px-6 text-center">
+        <div className="container mx-auto relative z-10 px-4 md:px-6 text-center">
           <div className="max-w-4xl mx-auto space-y-6 md:space-y-8 fade-in">
             <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight tracking-tight">
               <span className="text-cream">Creating exceptional</span>
@@ -90,7 +90,7 @@ export function Hero() {
       </section>
 
       <section className="py-14 md:py-28 bg-black">
-        <div className="container px-4 md:px-6">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
             <div className="space-y-5 md:space-y-6 fade-in">
               <p className="text-gold text-sm font-medium tracking-widest uppercase">Behind The Brand</p>
@@ -139,7 +139,7 @@ export function Hero() {
       </section>
 
       <section className="py-14 md:py-28 bg-[hsl(0_0%_3%)]">
-        <div className="container px-4 md:px-6">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-10 md:mb-16 fade-in">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-cream mb-4">
               Services
@@ -190,7 +190,7 @@ export function Hero() {
       </section>
 
       <section className="py-14 md:py-28 bg-black">
-        <div className="container px-4 md:px-6">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-4xl mx-auto text-center fade-in">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-cream mb-8 md:mb-12">
               What Our Clients Say
@@ -210,7 +210,7 @@ export function Hero() {
       </section>
 
       <section className="py-12 md:py-20 bg-[hsl(0_0%_3%)]">
-        <div className="container px-4 md:px-6">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-2xl mx-auto text-center fade-in">
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-cream mb-4">
               Stay Updated
