@@ -28,8 +28,9 @@ import {
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { CheckCircle, Loader2, Users, Calendar, Sparkles, DollarSign, Zap, PartyPopper } from "lucide-react";
+import { CheckCircle, Loader2, Users, Calendar, Sparkles, DollarSign, Zap, PartyPopper, Printer } from "lucide-react";
 import { EVENT_SERVICES, EVENT_CONTACT_METHODS, EVENT_REFERRAL_SOURCES } from "@shared/schema";
+import { EventInvoice } from "@/components/event-invoice";
 import eventHeroImg from "@assets/stock_images/elegant_event_setup__291e4f92.jpg";
 
 const eventFormSchema = z.object({
@@ -62,6 +63,7 @@ const highlights = [
 export default function EventPlanning() {
   const [submitted, setSubmitted] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const [invoiceData, setInvoiceData] = useState<EventFormData | null>(null);
   const { toast } = useToast();
 
   const form = useForm<EventFormData>({
@@ -90,7 +92,8 @@ export default function EventPlanning() {
       const response = await apiRequest("POST", "/api/event-requests", data);
       return response;
     },
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
+      setInvoiceData(variables);
       setSubmitted(true);
     },
     onError: () => {
@@ -102,37 +105,101 @@ export default function EventPlanning() {
     submitEvent.mutate(data);
   };
 
-  if (submitted) {
+  const handlePrint = () => {
+    const el = document.getElementById("event-invoice-container");
+    if (el) {
+      const printWindow = window.open("", "_blank");
+      if (printWindow) {
+        printWindow.document.write(`
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <title>Event Booking - Niels Kitchen</title>
+              <style>
+                body { margin: 0; padding: 20px; background: #0a0a0a; font-family: system-ui, -apple-system, sans-serif; }
+                @media print {
+                  body { background: white; }
+                }
+              </style>
+            </head>
+            <body>
+              ${el.innerHTML}
+            </body>
+          </html>
+        `);
+        printWindow.document.close();
+        printWindow.print();
+      }
+    }
+  };
+
+  if (submitted && invoiceData) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4">
-        <Card className="max-w-md w-full border-[hsl(35_15%_18%)] bg-gradient-to-br from-[hsl(28_12%_11%)] to-[hsl(25_10%_9%)]">
-          <CardContent className="py-12 text-center space-y-6">
-            <div className="flex justify-center">
-              <div className="h-20 w-20 rounded-full bg-gradient-to-br from-[hsl(145_50%_35%/0.2)] to-[hsl(145_50%_25%/0.1)] flex items-center justify-center">
-                <CheckCircle className="h-10 w-10 text-[hsl(145_55%_50%)]" />
+      <div className="min-h-screen py-10 md:py-20">
+        <div className="container mx-auto px-4 md:px-6 max-w-2xl">
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[hsl(145_50%_35%/0.2)] to-[hsl(145_50%_25%/0.1)] flex items-center justify-center">
+                  <CheckCircle className="h-5 w-5 text-[hsl(145_55%_50%)]" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-serif font-bold text-[hsl(40_20%_90%)]" data-testid="text-event-success">
+                    Booking Request Received!
+                  </h3>
+                  <p className="text-sm text-[hsl(35_10%_55%)]">
+                    Your custom quote will arrive within 72 hours.
+                  </p>
+                </div>
               </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handlePrint}
+                className="border-[hsl(42_50%_35%/0.4)] text-[hsl(42_60%_60%)]"
+                data-testid="button-print-event-invoice"
+              >
+                <Printer className="h-4 w-4 mr-2" />
+                Print Invoice
+              </Button>
             </div>
-            <div className="space-y-3">
-              <h2 className="text-2xl font-serif font-bold text-[hsl(40_20%_90%)]" data-testid="text-event-success">
-                Booking Request Received!
-              </h2>
-              <p className="text-[hsl(35_10%_55%)]">
-                Thanks! We'll send you a custom quote within 72 hours based on your event details.
-              </p>
+
+            <div id="event-invoice-container">
+              <EventInvoice
+                fullName={invoiceData.fullName}
+                phone={invoiceData.phone}
+                email={invoiceData.email || undefined}
+                eventDate={invoiceData.eventDate}
+                eventLocation={invoiceData.eventLocation}
+                preferredServingTime={invoiceData.preferredServingTime}
+                services={invoiceData.services}
+                guestCount={invoiceData.guestCount}
+                eventType={invoiceData.eventType}
+                preferredContact={invoiceData.preferredContact}
+                depositAgreed={invoiceData.depositAgreed}
+                electricalAgreed={invoiceData.electricalAgreed}
+                socialMediaPermission={invoiceData.socialMediaPermission || undefined}
+                referralSource={invoiceData.referralSource || undefined}
+                additionalNotes={invoiceData.additionalNotes || undefined}
+              />
             </div>
-            <Button
-              onClick={() => {
-                setSubmitted(false);
-                setShowForm(false);
-                form.reset();
-              }}
-              className="bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)]"
-              data-testid="button-new-event-request"
-            >
-              Submit Another Request
-            </Button>
-          </CardContent>
-        </Card>
+
+            <div className="flex flex-col sm:flex-row justify-center gap-3 pt-4">
+              <Button
+                onClick={() => {
+                  setSubmitted(false);
+                  setShowForm(false);
+                  setInvoiceData(null);
+                  form.reset();
+                }}
+                className="bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)]"
+                data-testid="button-new-event-request"
+              >
+                Submit Another Request
+              </Button>
+            </div>
+          </div>
+        </div>
       </div>
     );
   }
