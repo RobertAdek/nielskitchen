@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, UtensilsCrossed, ChefHat, GlassWater, PartyPopper, Image, BookOpen } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 import logoImage from "@assets/ChatGPT_Image_Jan_14,_2026,_12_17_50_PM_1768411696856.png";
@@ -12,13 +12,22 @@ import eventPlanningImg from "@assets/stock_images/elegant_event_setup__291e4f92
 import mocktailsImg from "@assets/stock_images/colorful_mocktails_c_afeade27.jpg";
 import customMenusImg from "@assets/stock_images/chef_preparing_gourm_ba652b31.jpg";
 
+const quickLinks = [
+  { label: "Food Menu", icon: UtensilsCrossed, action: "scroll-menu" },
+  { label: "Catering", icon: ChefHat, href: "/catering" },
+  { label: "Mocktails", icon: GlassWater, href: "/mocktails" },
+  { label: "Event Planning", icon: PartyPopper, href: "/event-planning" },
+  { label: "Gallery", icon: Image, href: "/gallery" },
+  { label: "About Us", icon: BookOpen, href: "/about" },
+];
+
 const services = [
-  { title: "Catering", description: "Full-service catering for events of all sizes", image: cateringImg },
-  { title: "Private Dining", description: "Intimate culinary experiences at your venue", image: privateDiningImg },
-  { title: "Food Trays", description: "Delicious prepared trays for any gathering", image: foodTraysImg },
-  { title: "Event Planning", description: "Complete event coordination and setup", image: eventPlanningImg },
-  { title: "Mocktails & Drinks", description: "Signature non-alcoholic beverages", image: mocktailsImg },
-  { title: "Custom Menus", description: "Personalized menus tailored to your taste", image: customMenusImg },
+  { title: "Catering", description: "Full-service catering for events of all sizes", image: cateringImg, href: "/catering" },
+  { title: "Private Dining", description: "Intimate culinary experiences at your venue", image: privateDiningImg, href: "/catering" },
+  { title: "Food Trays", description: "Delicious prepared trays for any gathering", image: foodTraysImg, href: "/catering" },
+  { title: "Event Planning", description: "Sweet & savory stations for your events", image: eventPlanningImg, href: "/event-planning" },
+  { title: "Mocktails & Drinks", description: "Signature non-alcoholic beverages", image: mocktailsImg, href: "/mocktails" },
+  { title: "Custom Menus", description: "Personalized menus tailored to your taste", image: customMenusImg, href: "/catering" },
 ];
 
 export function Hero() {
@@ -87,6 +96,40 @@ export function Hero() {
         </div>
         
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent" />
+      </section>
+
+      <section className="py-6 md:py-8 bg-black border-b border-[hsl(45_30%_15%/0.2)]">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory md:flex-wrap md:justify-center md:gap-3">
+            {quickLinks.map((link) => {
+              const Icon = link.icon;
+              if (link.action === "scroll-menu") {
+                return (
+                  <button
+                    key={link.label}
+                    onClick={() => document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })}
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-md bg-[hsl(0_0%_8%)] border border-[hsl(45_30%_20%/0.4)] text-cream text-sm font-medium whitespace-nowrap snap-start transition-colors duration-200 hover:border-[hsl(45_90%_55%/0.5)] hover:text-gold shrink-0"
+                    data-testid={`quicklink-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
+                  >
+                    <Icon className="h-4 w-4 text-gold" />
+                    {link.label}
+                  </button>
+                );
+              }
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href!}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-md bg-[hsl(0_0%_8%)] border border-[hsl(45_30%_20%/0.4)] text-cream text-sm font-medium whitespace-nowrap snap-start transition-colors duration-200 hover:border-[hsl(45_90%_55%/0.5)] hover:text-gold shrink-0"
+                  data-testid={`quicklink-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  <Icon className="h-4 w-4 text-gold" />
+                  {link.label}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
       <section className="py-14 md:py-28 bg-black">
@@ -172,7 +215,7 @@ export function Hero() {
                       {service.title}
                     </h3>
                     <p className="text-[hsl(40_10%_45%)] text-xs sm:text-sm mb-2 sm:mb-4 line-clamp-2">{service.description}</p>
-                    <Link href="/catering">
+                    <Link href={service.href}>
                       <Button
                         variant="outline"
                         size="sm"

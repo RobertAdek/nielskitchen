@@ -178,6 +178,11 @@ Creates default super_admin: admin@nielskitchen.com / admin123
 - Manual payment verification (Zelle/CashApp)
 
 ## Recent Changes
+- Added homepage category quick-links bar (below hero) for mobile accessibility - links to Food Menu, Catering, Mocktails, Event Planning, Gallery, About Us
+- Added Event Planning page (/event-planning) showcasing Kairos Luxe Eventz partner brand services (mini pancakes, waffle pops, crepes, churros, etc.) with Google Form booking link
+- Updated navigation, footer, and services section to include Event Planning
+- Added idempotent auto-seeding of 36 menu items across 7 categories on server startup
+- Added super_admin password reset functionality in Admin Users management
 - Added PostgreSQL database with Drizzle ORM
 - Implemented comprehensive admin dashboard with RBAC
 - Added JWT authentication with security best practices

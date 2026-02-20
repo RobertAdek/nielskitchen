@@ -17,6 +17,7 @@ import Privacy from "@/pages/privacy";
 import About from "@/pages/about";
 import FAQ from "@/pages/faq";
 import Gallery from "@/pages/gallery";
+import EventPlanning from "@/pages/event-planning";
 import Account from "@/pages/account";
 import NotFound from "@/pages/not-found";
 
@@ -43,6 +44,7 @@ function PublicRouter() {
       <Route path="/about" component={About} />
       <Route path="/faq" component={FAQ} />
       <Route path="/gallery" component={Gallery} />
+      <Route path="/event-planning" component={EventPlanning} />
       <Route path="/account" component={Account} />
       <Route component={NotFound} />
     </Switch>

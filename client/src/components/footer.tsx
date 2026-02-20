@@ -52,6 +52,13 @@ export function Footer() {
                 Mocktails
               </Link>
               <Link
+                href="/event-planning"
+                className="text-[hsl(40_10%_45%)] hover:text-gold transition-colors text-sm"
+                data-testid="link-footer-event-planning"
+              >
+                Event Planning
+              </Link>
+              <Link
                 href="/gallery"
                 className="text-[hsl(40_10%_45%)] hover:text-gold transition-colors text-sm"
                 data-testid="link-footer-gallery"
