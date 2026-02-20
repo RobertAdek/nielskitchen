@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertOrderSchema, insertCateringRequestSchema, insertMocktailRequestSchema, insertGalleryItemSchema } from "@shared/schema";
+import { insertOrderSchema, insertCateringRequestSchema, insertMocktailRequestSchema, insertEventRequestSchema, insertGalleryItemSchema } from "@shared/schema";
 import { z } from "zod";
 import { registerObjectStorageRoutes, ObjectStorageService } from "./replit_integrations/object_storage";
 import { registerAdminRoutes } from "./admin-routes";
@@ -180,6 +180,52 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error fetching mocktail requests:", error);
       res.status(500).json({ error: "Failed to fetch mocktail requests" });
+    }
+  });
+
+  // Create event planning request
+  app.post("/api/event-requests", async (req, res) => {
+    try {
+      const eventData = {
+        fullName: req.body.fullName,
+        phone: req.body.phone,
+        email: req.body.email || null,
+        eventDate: req.body.eventDate,
+        eventLocation: req.body.eventLocation,
+        preferredServingTime: req.body.preferredServingTime,
+        services: req.body.services,
+        guestCount: req.body.guestCount,
+        eventType: req.body.eventType,
+        preferredContact: req.body.preferredContact,
+        depositAgreed: req.body.depositAgreed,
+        electricalAgreed: req.body.electricalAgreed,
+        socialMediaPermission: req.body.socialMediaPermission || null,
+        referralSource: req.body.referralSource || null,
+        additionalNotes: req.body.additionalNotes || null,
+        status: "pending",
+      };
+      
+      const validatedData = insertEventRequestSchema.parse(eventData);
+      const request = await storage.createEventRequest(validatedData);
+      res.status(201).json(request);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ error: "Invalid event request data", details: error.errors });
+      } else {
+        console.error("Error creating event request:", error);
+        res.status(500).json({ error: "Failed to create event request" });
+      }
+    }
+  });
+
+  // Get all event requests
+  app.get("/api/event-requests", async (req, res) => {
+    try {
+      const requests = await storage.getEventRequests();
+      res.json(requests);
+    } catch (error) {
+      console.error("Error fetching event requests:", error);
+      res.status(500).json({ error: "Failed to fetch event requests" });
     }
   });
 

@@ -2,9 +2,10 @@ import { randomUUID } from "crypto";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 import { 
-  orders, cateringRequests, mocktailRequests, galleryItems, users, admins, menuItems, categories, cateringPackages, mocktailPackages, siteSettings, auditLogs, customers,
+  orders, cateringRequests, mocktailRequests, eventRequests, galleryItems, users, admins, menuItems, categories, cateringPackages, mocktailPackages, siteSettings, auditLogs, customers,
   type InsertOrder, type Order, type InsertCateringRequest, type CateringRequest, 
-  type InsertMocktailRequest, type MocktailRequest, type User, type InsertUser, 
+  type InsertMocktailRequest, type MocktailRequest, type InsertEventRequest, type EventRequest,
+  type User, type InsertUser, 
   type InsertGalleryItem, type GalleryItem, type InsertAdmin, type Admin,
   type InsertMenuItem, type MenuItem, type InsertCategory, type Category,
   type InsertCateringPackage, type CateringPackage, type InsertMocktailPackage, type MocktailPackage,
@@ -35,6 +36,12 @@ export interface IStorage {
   getMocktailRequests(): Promise<MocktailRequest[]>;
   getMocktailRequest(id: string): Promise<MocktailRequest | undefined>;
   updateMocktailRequestStatus(id: string, status: string): Promise<MocktailRequest | undefined>;
+  
+  // Event requests
+  createEventRequest(request: InsertEventRequest): Promise<EventRequest>;
+  getEventRequests(): Promise<EventRequest[]>;
+  getEventRequest(id: string): Promise<EventRequest | undefined>;
+  updateEventRequestStatus(id: string, status: string): Promise<EventRequest | undefined>;
   
   // Gallery
   createGalleryItem(item: InsertGalleryItem): Promise<GalleryItem>;
@@ -193,6 +200,35 @@ export class DatabaseStorage implements IStorage {
 
   async updateMocktailRequestStatus(id: string, status: string): Promise<MocktailRequest | undefined> {
     const [request] = await db.update(mocktailRequests).set({ status }).where(eq(mocktailRequests.id, id)).returning();
+    return request || undefined;
+  }
+
+  // Event requests
+  async createEventRequest(insertRequest: InsertEventRequest): Promise<EventRequest> {
+    const id = randomUUID();
+    const [request] = await db.insert(eventRequests).values({
+      ...insertRequest,
+      id,
+      email: insertRequest.email ?? null,
+      socialMediaPermission: insertRequest.socialMediaPermission ?? null,
+      referralSource: insertRequest.referralSource ?? null,
+      additionalNotes: insertRequest.additionalNotes ?? null,
+      status: insertRequest.status || "pending",
+    }).returning();
+    return request;
+  }
+
+  async getEventRequests(): Promise<EventRequest[]> {
+    return db.select().from(eventRequests).orderBy(desc(eventRequests.createdAt));
+  }
+
+  async getEventRequest(id: string): Promise<EventRequest | undefined> {
+    const [request] = await db.select().from(eventRequests).where(eq(eventRequests.id, id));
+    return request || undefined;
+  }
+
+  async updateEventRequestStatus(id: string, status: string): Promise<EventRequest | undefined> {
+    const [request] = await db.update(eventRequests).set({ status }).where(eq(eventRequests.id, id)).returning();
     return request || undefined;
   }
 

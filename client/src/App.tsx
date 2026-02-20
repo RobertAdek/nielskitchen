@@ -31,6 +31,7 @@ import AdminSettings from "@/pages/admin/settings";
 import AdminProfile from "@/pages/admin/profile";
 import AdminUsers from "@/pages/admin/admins";
 import AuditLogs from "@/pages/admin/audit-logs";
+import AdminEventRequests from "@/pages/admin/event-requests";
 import AdminGallery from "@/pages/admin/gallery";
 
 function PublicRouter() {
@@ -64,6 +65,7 @@ function AdminRouter() {
         <Route path="/admin/profile" component={AdminProfile} />
         <Route path="/admin/admins" component={AdminUsers} />
         <Route path="/admin/audit-logs" component={AuditLogs} />
+        <Route path="/admin/event-requests" component={AdminEventRequests} />
         <Route path="/admin/gallery" component={AdminGallery} />
         <Route component={NotFound} />
       </Switch>

@@ -354,6 +354,51 @@ export const DRINK_OPTIONS = [
 ] as const;
 export const KIDS_MEAL_OPTIONS = ["Popcorn", "Chicken & Fries", "Waffles and Chicken", "Spaghetti", "Spaghetti & Chicken", "Ice Cream", "Kids Drink"] as const;
 
+// Event planning request schemas
+export const EVENT_SERVICES = [
+  "Mini Pancakes",
+  "Waffle Pops",
+  "Crepes",
+  "Churros",
+  "Ice Cream Sundaes",
+  "Banana Splits",
+  "Parfait Bar",
+  "Fruit Bar",
+  "Nachos",
+  "Hot Dogs",
+  "Chicken Bites w/ Fries",
+  "Fun Popcorn",
+  "Cotton Candy",
+] as const;
+
+export const EVENT_CONTACT_METHODS = ["Email", "Text"] as const;
+export const EVENT_REFERRAL_SOURCES = ["Instagram", "Facebook", "Referral", "Returning client", "Other"] as const;
+
+export const eventRequests = pgTable("event_requests", {
+  id: varchar("id").primaryKey(),
+  fullName: text("full_name").notNull(),
+  phone: text("phone").notNull(),
+  email: text("email"),
+  eventDate: text("event_date").notNull(),
+  eventLocation: text("event_location").notNull(),
+  preferredServingTime: text("preferred_serving_time").notNull(),
+  services: text("services").array().notNull(),
+  guestCount: text("guest_count").notNull(),
+  eventType: text("event_type").notNull(),
+  preferredContact: text("preferred_contact").notNull(),
+  depositAgreed: boolean("deposit_agreed").notNull().default(false),
+  electricalAgreed: boolean("electrical_agreed").notNull().default(false),
+  socialMediaPermission: text("social_media_permission"),
+  referralSource: text("referral_source"),
+  additionalNotes: text("additional_notes"),
+  status: text("status").notNull().default("pending"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertEventRequestSchema = createInsertSchema(eventRequests).omit({ id: true, createdAt: true });
+export type InsertEventRequest = z.infer<typeof insertEventRequestSchema>;
+export type EventRequest = typeof eventRequests.$inferSelect;
+
 // Gallery items for portfolio
 export const galleryItems = pgTable("gallery_items", {
   id: varchar("id").primaryKey(),

@@ -398,6 +398,29 @@ export function registerAdminRoutes(app: Express) {
     }
   });
 
+  // ============ EVENT REQUESTS ============
+  app.get("/api/admin/event-requests", authenticateAdmin, async (req, res) => {
+    try {
+      const requests = await storage.getEventRequests();
+      res.json(requests);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to get event requests" });
+    }
+  });
+
+  app.patch("/api/admin/event-requests/:id/status", authenticateAdmin, requireRole("super_admin", "admin"), async (req, res) => {
+    try {
+      const { status } = req.body;
+      const request = await storage.updateEventRequestStatus(req.params.id, status);
+      if (!request) {
+        return res.status(404).json({ error: "Event request not found" });
+      }
+      res.json(request);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update event request status" });
+    }
+  });
+
   // ============ CATERING PACKAGES ============
   app.get("/api/admin/catering-packages", authenticateAdmin, async (req, res) => {
     try {
