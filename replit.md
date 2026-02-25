@@ -188,3 +188,6 @@ Creates default super_admin: admin@nielskitchen.com / admin123
 - Added JWT authentication with security best practices
 - Created seed script for initial admin user
 - Fixed security issues: required JWT secret, role-based middleware, token expiration handling
+- Added real-time admin dashboard with live activity feed (15s auto-polling for orders, catering, mocktails, event bookings)
+- Dashboard shows NEW badges on unseen items, live indicator, total revenue, total pending counts
+- Event Bookings stat card added to dashboard alongside orders, catering, and mocktails
