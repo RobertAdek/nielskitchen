@@ -1,26 +1,46 @@
 import { useState, useMemo } from "react";
-import { Search } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Search, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { FoodCard } from "@/components/food-card";
-import { ALL_FOOD_ITEMS, FOOD_CATEGORIES } from "@shared/schema";
+import type { FoodItem } from "@shared/schema";
+import type { MenuItem } from "@shared/schema";
+
+function dbItemToFoodItem(item: MenuItem): FoodItem {
+  return {
+    id: String(item.id),
+    name: item.name,
+    category: item.category,
+    description: item.description ?? undefined,
+    priceOptions: (item.priceOptions as { size: string; price: number }[]) ?? [],
+    isPriceOnRequest: item.isPriceOnRequest ?? false,
+  };
+}
 
 export function FoodMenu() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
-  const categories = ["All", ...FOOD_CATEGORIES];
+  const { data: rawItems = [], isLoading } = useQuery<MenuItem[]>({
+    queryKey: ["/api/menu-items"],
+    staleTime: 60 * 1000,
+  });
+
+  const menuItems = useMemo(() => rawItems.map(dbItemToFoodItem), [rawItems]);
+
+  const categories = useMemo(() => {
+    const cats = [...new Set(menuItems.map((item) => item.category))];
+    return ["All", ...cats];
+  }, [menuItems]);
 
   const filteredItems = useMemo(() => {
-    return ALL_FOOD_ITEMS.filter((item) => {
-      const matchesSearch = item.name
-        .toLowerCase()
-        .includes(searchQuery.toLowerCase());
-      const matchesCategory =
-        activeCategory === "All" || item.category === activeCategory;
+    return menuItems.filter((item) => {
+      const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesCategory = activeCategory === "All" || item.category === activeCategory;
       return matchesSearch && matchesCategory;
     });
-  }, [searchQuery, activeCategory]);
+  }, [menuItems, searchQuery, activeCategory]);
 
   const groupedItems = useMemo(() => {
     if (activeCategory !== "All") {
@@ -28,13 +48,11 @@ export function FoodMenu() {
     }
     return filteredItems.reduce(
       (acc, item) => {
-        if (!acc[item.category]) {
-          acc[item.category] = [];
-        }
+        if (!acc[item.category]) acc[item.category] = [];
         acc[item.category].push(item);
         return acc;
       },
-      {} as Record<string, typeof filteredItems>
+      {} as Record<string, FoodItem[]>
     );
   }, [filteredItems, activeCategory]);
 
@@ -84,7 +102,12 @@ export function FoodMenu() {
           </div>
         </div>
 
-        {Object.keys(groupedItems).length === 0 ? (
+        {isLoading ? (
+          <div className="flex flex-col items-center justify-center py-24 gap-4">
+            <Loader2 className="h-8 w-8 animate-spin text-[hsl(42_70%_55%)]" />
+            <p className="text-[hsl(40_10%_50%)]">Loading menu...</p>
+          </div>
+        ) : Object.keys(groupedItems).length === 0 ? (
           <div className="text-center py-16">
             <p className="text-[hsl(40_10%_50%)] text-lg">
               No items found matching your search.

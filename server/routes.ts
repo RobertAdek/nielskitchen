@@ -42,6 +42,17 @@ export async function registerRoutes(
     }
   });
 
+  // Get all menu items (public)
+  app.get("/api/menu-items", async (req, res) => {
+    try {
+      const items = await storage.getMenuItems();
+      res.json(items);
+    } catch (error) {
+      console.error("Error fetching menu items:", error);
+      res.status(500).json({ error: "Failed to fetch menu items" });
+    }
+  });
+
   // Get all orders
   app.get("/api/orders", async (req, res) => {
     try {
