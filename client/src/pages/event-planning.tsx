@@ -254,7 +254,7 @@ export default function EventPlanning() {
               <div className="text-center mb-10 md:mb-16">
                 <p className="text-gold text-sm font-medium tracking-widest uppercase mb-3">What We Offer</p>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-cream mb-4">
-                  Sweet & Savory Stations
+                  Kids <span className="text-gradient-gold">Party</span>
                 </h2>
                 <p className="text-[hsl(40_10%_50%)] max-w-xl mx-auto">
                   Choose from our curated selection of dessert and food stations to create the perfect event experience.
