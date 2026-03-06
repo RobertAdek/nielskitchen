@@ -56,7 +56,7 @@ export function Footer() {
                 className="text-[hsl(40_10%_45%)] hover:text-gold transition-colors text-sm"
                 data-testid="link-footer-event-planning"
               >
-                Event Planning
+                Kids Party
               </Link>
               <Link
                 href="/gallery"

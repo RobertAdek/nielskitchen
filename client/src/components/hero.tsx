@@ -16,7 +16,7 @@ const quickLinks = [
   { label: "Food Menu", icon: UtensilsCrossed, action: "scroll-menu" },
   { label: "Catering", icon: ChefHat, href: "/catering" },
   { label: "Mocktails", icon: GlassWater, href: "/mocktails" },
-  { label: "Event Planning", icon: PartyPopper, href: "/event-planning" },
+  { label: "Kids Party", icon: PartyPopper, href: "/event-planning" },
   { label: "Gallery", icon: Image, href: "/gallery" },
   { label: "About Us", icon: BookOpen, href: "/about" },
 ];
@@ -25,7 +25,7 @@ const services = [
   { title: "Catering", description: "Full-service catering for events of all sizes", image: cateringImg, href: "/catering" },
   { title: "Private Dining", description: "Intimate culinary experiences at your venue", image: privateDiningImg, href: "/catering" },
   { title: "Food Trays", description: "Delicious prepared trays for any gathering", image: foodTraysImg, href: "/catering" },
-  { title: "Event Planning", description: "Sweet & savory stations for your events", image: eventPlanningImg, href: "/event-planning" },
+  { title: "Kids Party", description: "Sweet & savory stations for your events", image: eventPlanningImg, href: "/event-planning" },
   { title: "Mocktails & Drinks", description: "Signature non-alcoholic beverages", image: mocktailsImg, href: "/mocktails" },
   { title: "Custom Menus", description: "Personalized menus tailored to your taste", image: customMenusImg, href: "/catering" },
 ];

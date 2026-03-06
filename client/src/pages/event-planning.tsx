@@ -215,7 +215,7 @@ export default function EventPlanning() {
             </div>
             <div className="container mx-auto relative z-10 px-4 md:px-6 text-center py-20">
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-cream mb-4" data-testid="text-event-title">
-                Event Planning & <span className="text-gradient-gold">Sweet Catering</span>
+                Kids <span className="text-gradient-gold">Party</span>
               </h1>
               <p className="text-[hsl(40_15%_60%)] text-lg max-w-2xl mx-auto mb-8">
                 Elevate your events with our exclusive dessert and specialty food stations.
