@@ -5,6 +5,7 @@ interface EventInvoiceProps {
   fullName: string;
   phone: string;
   email?: string;
+  dateOfBirth?: string;
   eventDate: string;
   eventLocation: string;
   preferredServingTime: string;
@@ -76,6 +77,9 @@ export const EventInvoice = forwardRef<HTMLDivElement, EventInvoiceProps>(
               <p className="text-[hsl(42_35%_85%)] font-medium">{props.fullName}</p>
               <p className="text-[hsl(42_35%_70%)] text-sm">{props.phone}</p>
               {props.email && <p className="text-[hsl(42_35%_70%)] text-sm">{props.email}</p>}
+              {props.dateOfBirth && (
+                <p className="text-[hsl(42_35%_70%)] text-sm">Birthday: {props.dateOfBirth}</p>
+              )}
             </div>
             <div className="text-right">
               <p className="text-[hsl(42_35%_60%)] text-xs uppercase tracking-wider mb-1">Date Submitted</p>

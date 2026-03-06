@@ -34,10 +34,18 @@ import { EVENT_SERVICES, EVENT_CONTACT_METHODS, EVENT_REFERRAL_SOURCES } from "@
 import { EventInvoice } from "@/components/event-invoice";
 import eventHeroImg from "@assets/stock_images/elegant_event_setup__291e4f92.jpg";
 
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+const DAYS = Array.from({ length: 31 }, (_, i) => String(i + 1));
+
 const eventFormSchema = z.object({
   fullName: z.string().min(2, "Full name is required"),
   phone: z.string().min(10, "Valid phone number is required"),
-  email: z.string().email("Valid email is required").optional().or(z.literal("")),
+  email: z.string().email("Valid email is required"),
+  dobMonth: z.string().min(1, "Month is required"),
+  dobDay: z.string().min(1, "Day is required"),
   eventDate: z.string().min(1, "Event date is required"),
   eventLocation: z.string().min(3, "Event location is required"),
   preferredServingTime: z.string().min(1, "Preferred serving time is required"),
@@ -73,6 +81,8 @@ export default function EventPlanning() {
       fullName: "",
       phone: "",
       email: "",
+      dobMonth: "",
+      dobDay: "",
       eventDate: "",
       eventLocation: "",
       preferredServingTime: "",
@@ -108,8 +118,9 @@ export default function EventPlanning() {
 
     const templateParams = {
       customer_name: data.fullName,
-      customer_email: data.email || "Not provided",
+      customer_email: data.email,
       customer_phone: data.phone,
+      date_of_birth: data.dobMonth && data.dobDay ? `${data.dobMonth} ${data.dobDay}` : "Not provided",
       event_type: data.eventType,
       event_date: data.eventDate,
       event_location: data.eventLocation,
@@ -127,9 +138,7 @@ export default function EventPlanning() {
     };
 
     try {
-      if (data.email) {
-        await emailjs.send(SERVICE_ID, CLIENT_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
-      }
+      await emailjs.send(SERVICE_ID, CLIENT_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
       await emailjs.send(SERVICE_ID, ADMIN_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
     } catch (error) {
       console.error("EmailJS error:", error);
@@ -138,7 +147,12 @@ export default function EventPlanning() {
 
   const submitEvent = useMutation({
     mutationFn: async (data: EventFormData) => {
-      const response = await apiRequest("POST", "/api/event-requests", data);
+      const { dobMonth, dobDay, ...rest } = data;
+      const payload = {
+        ...rest,
+        dateOfBirth: dobMonth && dobDay ? `${dobMonth} ${dobDay}` : null,
+      };
+      const response = await apiRequest("POST", "/api/event-requests", payload);
       await sendEventEmails(data);
       return response;
     },
@@ -219,6 +233,7 @@ export default function EventPlanning() {
                 fullName={invoiceData.fullName}
                 phone={invoiceData.phone}
                 email={invoiceData.email || undefined}
+                dateOfBirth={invoiceData.dobMonth && invoiceData.dobDay ? `${invoiceData.dobMonth} ${invoiceData.dobDay}` : undefined}
                 eventDate={invoiceData.eventDate}
                 eventLocation={invoiceData.eventLocation}
                 preferredServingTime={invoiceData.preferredServingTime}
@@ -431,7 +446,7 @@ export default function EventPlanning() {
                       )} />
                       <FormField control={form.control} name="email" render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-[hsl(38_15%_70%)]">Email Address</FormLabel>
+                          <FormLabel className="text-[hsl(38_15%_70%)]">Email Address *</FormLabel>
                           <FormControl>
                             <Input type="email" placeholder="john@example.com" className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)] text-[hsl(40_15%_85%)] placeholder:text-[hsl(35_10%_40%)]" {...field} data-testid="input-event-email" />
                           </FormControl>
@@ -456,6 +471,46 @@ export default function EventPlanning() {
                           <FormMessage />
                         </FormItem>
                       )} />
+
+                      <div className="md:col-span-2">
+                        <p className="text-[hsl(38_15%_70%)] text-sm font-medium mb-2">Date of Birth (Day &amp; Month) *</p>
+                        <div className="grid grid-cols-2 gap-3">
+                          <FormField control={form.control} name="dobMonth" render={({ field }) => (
+                            <FormItem>
+                              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                  <SelectTrigger className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)]" data-testid="select-dob-month">
+                                    <SelectValue placeholder="Month" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  {MONTHS.map((m) => (
+                                    <SelectItem key={m} value={m}>{m}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                          <FormField control={form.control} name="dobDay" render={({ field }) => (
+                            <FormItem>
+                              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                  <SelectTrigger className="bg-[hsl(28_12%_12%)] border-[hsl(35_15%_20%)]" data-testid="select-dob-day">
+                                    <SelectValue placeholder="Day" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  {DAYS.map((d) => (
+                                    <SelectItem key={d} value={d}>{d}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                        </div>
+                      </div>
                     </CardContent>
                   </Card>
 

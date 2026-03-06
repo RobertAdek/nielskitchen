@@ -19,6 +19,7 @@ interface EventRequest {
   fullName: string;
   phone: string;
   email: string | null;
+  dateOfBirth: string | null;
   eventDate: string;
   eventLocation: string;
   preferredServingTime: string;
@@ -181,6 +182,7 @@ export default function AdminEventRequests() {
                 <div><span className="text-muted-foreground">Name:</span><p className="font-medium">{selectedRequest.fullName}</p></div>
                 <div><span className="text-muted-foreground">Phone:</span><p className="font-medium">{selectedRequest.phone}</p></div>
                 <div><span className="text-muted-foreground">Email:</span><p className="font-medium">{selectedRequest.email || "N/A"}</p></div>
+                <div><span className="text-muted-foreground">Date of Birth:</span><p className="font-medium">{selectedRequest.dateOfBirth || "N/A"}</p></div>
                 <div><span className="text-muted-foreground">Contact Preference:</span><p className="font-medium">{selectedRequest.preferredContact}</p></div>
                 <div><span className="text-muted-foreground">Event Date:</span><p className="font-medium">{selectedRequest.eventDate}</p></div>
                 <div><span className="text-muted-foreground">Serving Time:</span><p className="font-medium">{selectedRequest.preferredServingTime}</p></div>

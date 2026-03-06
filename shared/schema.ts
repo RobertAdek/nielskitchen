@@ -379,6 +379,7 @@ export const eventRequests = pgTable("event_requests", {
   fullName: text("full_name").notNull(),
   phone: text("phone").notNull(),
   email: text("email"),
+  dateOfBirth: text("date_of_birth"),
   eventDate: text("event_date").notNull(),
   eventLocation: text("event_location").notNull(),
   preferredServingTime: text("preferred_serving_time").notNull(),
