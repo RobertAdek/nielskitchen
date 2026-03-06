@@ -2,7 +2,7 @@ import { randomUUID } from "crypto";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 import { 
-  orders, cateringRequests, mocktailRequests, eventRequests, galleryItems, users, admins, menuItems, categories, cateringPackages, mocktailPackages, siteSettings, auditLogs, customers,
+  orders, cateringRequests, mocktailRequests, eventRequests, galleryItems, users, admins, menuItems, categories, cateringPackages, mocktailPackages, siteSettings, auditLogs, customers, pushSubscriptions,
   type InsertOrder, type Order, type InsertCateringRequest, type CateringRequest, 
   type InsertMocktailRequest, type MocktailRequest, type InsertEventRequest, type EventRequest,
   type User, type InsertUser, 
@@ -10,7 +10,8 @@ import {
   type InsertMenuItem, type MenuItem, type InsertCategory, type Category,
   type InsertCateringPackage, type CateringPackage, type InsertMocktailPackage, type MocktailPackage,
   type InsertSiteSetting, type SiteSetting, type InsertAuditLog, type AuditLog,
-  type InsertCustomer, type Customer
+  type InsertCustomer, type Customer,
+  type InsertPushSubscription, type PushSubscription
 } from "@shared/schema";
 
 export interface IStorage {
@@ -96,6 +97,12 @@ export interface IStorage {
   getCustomer(id: number): Promise<Customer | undefined>;
   updateCustomer(id: number, data: Partial<InsertCustomer>): Promise<Customer | undefined>;
   getCustomerOrders(customerId: number): Promise<Order[]>;
+
+  // Push subscriptions
+  savePushSubscription(sub: InsertPushSubscription): Promise<PushSubscription>;
+  getPushSubscriptionsByRole(role: string): Promise<PushSubscription[]>;
+  getPushSubscriptionByEndpoint(endpoint: string): Promise<PushSubscription | undefined>;
+  deletePushSubscription(endpoint: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -426,6 +433,30 @@ export class DatabaseStorage implements IStorage {
 
   async getCustomerOrders(customerId: number): Promise<Order[]> {
     return db.select().from(orders).where(eq(orders.customerId, customerId)).orderBy(desc(orders.createdAt));
+  }
+
+  // Push subscriptions
+  async savePushSubscription(sub: InsertPushSubscription): Promise<PushSubscription> {
+    const existing = await this.getPushSubscriptionByEndpoint(sub.endpoint);
+    if (existing) {
+      const [updated] = await db.update(pushSubscriptions).set({ p256dh: sub.p256dh, auth: sub.auth, role: sub.role, phone: sub.phone ?? null }).where(eq(pushSubscriptions.endpoint, sub.endpoint)).returning();
+      return updated;
+    }
+    const [created] = await db.insert(pushSubscriptions).values(sub).returning();
+    return created;
+  }
+
+  async getPushSubscriptionsByRole(role: string): Promise<PushSubscription[]> {
+    return db.select().from(pushSubscriptions).where(eq(pushSubscriptions.role, role));
+  }
+
+  async getPushSubscriptionByEndpoint(endpoint: string): Promise<PushSubscription | undefined> {
+    const [sub] = await db.select().from(pushSubscriptions).where(eq(pushSubscriptions.endpoint, endpoint));
+    return sub || undefined;
+  }
+
+  async deletePushSubscription(endpoint: string): Promise<void> {
+    await db.delete(pushSubscriptions).where(eq(pushSubscriptions.endpoint, endpoint));
   }
 }
 

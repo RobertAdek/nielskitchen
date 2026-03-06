@@ -40,3 +40,10 @@ waitForPort = 5000
 
 [agent]
 integrations = ["javascript_object_storage:2.0.0", "javascript_database:1.0.0"]
+
+[userenv]
+
+[userenv.shared]
+VAPID_PUBLIC_KEY = "BA8TGOumxBN0kHrBuZdNZiWgo0QVyTrMadEmAy4ZaXIS1JZW3b0IpZhpj_Nlr9IBkBC28M5sup2OuJdG2FQjYNQ"
+VAPID_PRIVATE_KEY = "6iMJXm8kXK66inSPtRnPf6I1iKh3cw6IJsLK3UXXV84"
+VITE_VAPID_PUBLIC_KEY = "BA8TGOumxBN0kHrBuZdNZiWgo0QVyTrMadEmAy4ZaXIS1JZW3b0IpZhpj_Nlr9IBkBC28M5sup2OuJdG2FQjYNQ"

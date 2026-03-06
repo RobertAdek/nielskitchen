@@ -1,8 +1,9 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle, Loader2, Printer } from "lucide-react";
+import { CheckCircle, Loader2, Printer, Bell, BellOff } from "lucide-react";
+import { subscribeToPush, isPushSubscribed, isPushSupported } from "@/lib/push-notifications";
 import emailjs from "@emailjs/browser";
 import {
   Dialog,
@@ -50,6 +51,10 @@ interface CheckoutModalProps {
 export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
   const { items, subtotal, clearCart } = useCart();
   const [submitted, setSubmitted] = useState(false);
+  const [pushSubscribed, setPushSubscribed] = useState(false);
+  const [pushSupported, setPushSupported] = useState(false);
+  const [pushLoading, setPushLoading] = useState(false);
+  const [lastPhone, setLastPhone] = useState("");
   const [orderData, setOrderData] = useState<{
     customerName: string;
     phone: string;
@@ -58,6 +63,23 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
     deliveryDate: string;
   } | null>(null);
   const invoiceRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    isPushSupported().then(supported => {
+      setPushSupported(supported);
+      if (supported) isPushSubscribed().then(setPushSubscribed);
+    });
+  }, []);
+
+  const handleNotifyMe = async () => {
+    setPushLoading(true);
+    try {
+      const ok = await subscribeToPush("client", lastPhone);
+      setPushSubscribed(ok);
+    } finally {
+      setPushLoading(false);
+    }
+  };
 
   const form = useForm<CheckoutFormData>({
     resolver: zodResolver(checkoutSchema),
@@ -124,6 +146,7 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
         subtotal,
         deliveryDate: variables.preferredDateTime || new Date().toISOString().split("T")[0],
       });
+      setLastPhone(variables.phone);
       setSubmitted(true);
       clearCart();
     },
@@ -208,6 +231,30 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
               subtotal={orderData.subtotal}
               deliveryDate={orderData.deliveryDate}
             />
+
+            {pushSupported && !pushSubscribed && (
+              <div className="rounded-lg border border-[hsl(42_50%_35%/0.3)] bg-[hsl(42_30%_12%/0.4)] px-4 py-3 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <Bell className="h-4 w-4 text-primary shrink-0" />
+                  <p className="text-sm text-[hsl(40_20%_80%)]">Get notified when your order status updates</p>
+                </div>
+                <Button
+                  size="sm"
+                  onClick={handleNotifyMe}
+                  disabled={pushLoading}
+                  className="shrink-0 bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)] text-xs"
+                  data-testid="button-notify-me"
+                >
+                  {pushLoading ? <Loader2 className="h-3 w-3 animate-spin" /> : "Notify Me"}
+                </Button>
+              </div>
+            )}
+            {pushSupported && pushSubscribed && (
+              <div className="rounded-lg border border-green-500/20 bg-green-500/5 px-4 py-3 flex items-center gap-2">
+                <Bell className="h-4 w-4 text-green-500 shrink-0" />
+                <p className="text-sm text-green-400">You'll receive order status updates</p>
+              </div>
+            )}
 
             <div className="flex justify-center pt-2">
               <Button 

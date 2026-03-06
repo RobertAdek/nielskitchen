@@ -4,6 +4,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { z } from "zod";
 import { insertAdminSchema, insertMenuItemSchema, insertCategorySchema, insertCateringPackageSchema, insertMocktailPackageSchema } from "@shared/schema";
+import { notifyClientByPhone } from "./push-notifications";
 
 const SALT_ROUNDS = 10;
 
@@ -345,6 +346,22 @@ export function registerAdminRoutes(app: Express) {
         entityId: req.params.id,
         newValue: { status },
       });
+
+      const statusMessages: Record<string, string> = {
+        confirmed: "Your order has been confirmed! We're getting it ready.",
+        preparing: "Your order is now being prepared.",
+        ready: "Your order is ready!",
+        completed: "Your order is complete. Thank you for choosing Niels Kitchen!",
+        cancelled: "Your order has been cancelled. Please contact us for more info.",
+      };
+      if (order.phone && statusMessages[status]) {
+        notifyClientByPhone(order.phone, {
+          title: "Niels Kitchen - Order Update",
+          body: statusMessages[status],
+          url: "/",
+          tag: `order-${order.id}`,
+        }).catch(() => {});
+      }
       
       res.json(order);
     } catch (error) {

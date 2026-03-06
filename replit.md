@@ -179,15 +179,33 @@ Creates default super_admin: admin@nielskitchen.com / admin123
 
 ## Recent Changes
 - Added homepage category quick-links bar (below hero) for mobile accessibility - links to Food Menu, Catering, Mocktails, Event Planning, Gallery, About Us
-- Added Event Planning page (/event-planning) showcasing Kairos Luxe Eventz partner brand services (mini pancakes, waffle pops, crepes, churros, etc.) with Google Form booking link
-- Updated navigation, footer, and services section to include Event Planning
+- Renamed "Event Planning" to "Kids Party" throughout nav, footer, hero, page title, services section
+- Rebuilt Event Planning page (/event-planning) with full booking form: fullName, phone, email, eventDate, eventLocation, preferredServingTime, services (checkboxes), guestCount, eventType, preferredContact, depositAgreed, electricalAgreed, socialMediaPermission, referralSource, additionalNotes
+- Event booking form submits to POST /api/event-requests (database-backed), sends EmailJS notifications
+- EventInvoice component displayed on success with printable confirmation
+- Admin event requests management page at /admin/event-requests with search, status filter, detail modal, and status update
+- Added event_requests table to PostgreSQL database with full CRUD
+- Converted to full PWA: manifest.json, service worker (sw.js), VAPID keys, push_subscriptions table
+- Admin dashboard push notification toggle ("Enable Notifications" button) for real-time browser notifications
+- Checkout modal "Notify Me" prompt after successful order placement for client push notifications
+- Admin push notifications on all new order/catering/mocktail/event submissions
+- Client push notifications on order status changes
+- Added real-time admin dashboard with live activity feed (15s auto-polling for orders, catering, mocktails, event bookings)
+- Dashboard shows NEW badges on unseen items, live indicator, total revenue, total pending counts
+- Event Bookings stat card added to dashboard alongside orders, catering, and mocktails
 - Added idempotent auto-seeding of 36 menu items across 7 categories on server startup
 - Added super_admin password reset functionality in Admin Users management
 - Added PostgreSQL database with Drizzle ORM
 - Implemented comprehensive admin dashboard with RBAC
 - Added JWT authentication with security best practices
 - Created seed script for initial admin user
-- Fixed security issues: required JWT secret, role-based middleware, token expiration handling
-- Added real-time admin dashboard with live activity feed (15s auto-polling for orders, catering, mocktails, event bookings)
-- Dashboard shows NEW badges on unseen items, live indicator, total revenue, total pending counts
-- Event Bookings stat card added to dashboard alongside orders, catering, and mocktails
+
+## Admin Credentials
+- Email: adedolapoadehinmoye@gmail.com
+- Password: admin123 (change after login)
+
+## PWA / Push Notifications
+- VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VITE_VAPID_PUBLIC_KEY stored as env vars
+- Push subscriptions stored in push_subscriptions table: endpoint, p256dh, auth, role (admin/client), phone
+- Service worker: client/public/sw.js
+- Manifest: client/public/manifest.json

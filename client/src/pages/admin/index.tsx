@@ -6,8 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   ShoppingCart, ChefHat, Wine, UtensilsCrossed, TrendingUp, Clock,
-  Bell, BellRing, PartyPopper, RefreshCw, Circle
+  Bell, BellRing, PartyPopper, RefreshCw, Circle, BellOff, Smartphone
 } from "lucide-react";
+import { subscribeToPush, unsubscribeFromPush, isPushSubscribed, isPushSupported } from "@/lib/push-notifications";
 
 const POLL_INTERVAL = 15000;
 
@@ -37,6 +38,9 @@ type ActivityItem = {
 export default function AdminDashboard() {
   const { headers } = useAdminAuth();
   const [newCount, setNewCount] = useState(0);
+  const [pushSubscribed, setPushSubscribed] = useState(false);
+  const [pushSupported, setPushSupported] = useState(false);
+  const [pushLoading, setPushLoading] = useState(false);
   const [seenIds, setSeenIds] = useState<Set<string>>(() => {
     try {
       const stored = localStorage.getItem("nk_admin_seen_ids");
@@ -47,6 +51,28 @@ export default function AdminDashboard() {
   });
   const prevCountsRef = useRef<{ orders: number; catering: number; mocktails: number; events: number } | null>(null);
   const isFirstLoad = useRef(true);
+
+  useEffect(() => {
+    isPushSupported().then(supported => {
+      setPushSupported(supported);
+      if (supported) isPushSubscribed().then(setPushSubscribed);
+    });
+  }, []);
+
+  const handlePushToggle = async () => {
+    setPushLoading(true);
+    try {
+      if (pushSubscribed) {
+        await unsubscribeFromPush();
+        setPushSubscribed(false);
+      } else {
+        const ok = await subscribeToPush("admin");
+        setPushSubscribed(ok);
+      }
+    } finally {
+      setPushLoading(false);
+    }
+  };
 
   const { data: orders = [], dataUpdatedAt: ordersUpdated } = useQuery({
     queryKey: ["/api/admin/orders"],
@@ -235,6 +261,19 @@ export default function AdminDashboard() {
             >
               <BellRing className="h-4 w-4 mr-1.5" />
               {newCount} New
+            </Button>
+          )}
+          {pushSupported && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handlePushToggle}
+              disabled={pushLoading}
+              className={pushSubscribed ? "border-green-500/30 text-green-500" : "border-muted-foreground/30 text-muted-foreground"}
+              data-testid="button-push-toggle"
+            >
+              {pushSubscribed ? <Bell className="h-4 w-4 mr-1.5" /> : <BellOff className="h-4 w-4 mr-1.5" />}
+              {pushSubscribed ? "Notifications On" : "Enable Notifications"}
             </Button>
           )}
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">

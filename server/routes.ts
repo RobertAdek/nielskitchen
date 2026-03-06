@@ -7,6 +7,7 @@ import { registerObjectStorageRoutes, ObjectStorageService } from "./replit_inte
 import { registerAdminRoutes } from "./admin-routes";
 import { registerCustomerRoutes } from "./customer-routes";
 import { seedSuperAdmin } from "./seed-on-start";
+import { notifyAdmins } from "./push-notifications";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -31,6 +32,12 @@ export async function registerRoutes(
       
       const validatedData = insertOrderSchema.parse(orderData);
       const order = await storage.createOrder(validatedData);
+      notifyAdmins({
+        title: "New Order - Niels Kitchen",
+        body: `${orderData.customerName} placed a new order ($${(orderData.subtotal / 100).toFixed(2)})`,
+        url: "/admin/orders",
+        tag: "new-order",
+      }).catch(() => {});
       res.status(201).json(order);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -117,6 +124,12 @@ export async function registerRoutes(
       
       const validatedData = insertCateringRequestSchema.parse(cateringData);
       const request = await storage.createCateringRequest(validatedData);
+      notifyAdmins({
+        title: "New Catering Request - Niels Kitchen",
+        body: `${cateringData.firstName} ${cateringData.lastName} submitted a catering request for ${cateringData.eventName}`,
+        url: "/admin/catering",
+        tag: "new-catering",
+      }).catch(() => {});
       res.status(201).json(request);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -172,6 +185,12 @@ export async function registerRoutes(
       
       const validatedData = insertMocktailRequestSchema.parse(mocktailData);
       const request = await storage.createMocktailRequest(validatedData);
+      notifyAdmins({
+        title: "New Mocktail Booking - Niels Kitchen",
+        body: `${mocktailData.customerName} booked ${mocktailData.mocktailName}`,
+        url: "/admin/mocktail-requests",
+        tag: "new-mocktail",
+      }).catch(() => {});
       res.status(201).json(request);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -218,6 +237,12 @@ export async function registerRoutes(
       
       const validatedData = insertEventRequestSchema.parse(eventData);
       const request = await storage.createEventRequest(validatedData);
+      notifyAdmins({
+        title: "New Kids Party Booking - Niels Kitchen",
+        body: `${eventData.fullName} booked a ${eventData.eventType} for ${eventData.guestCount} guests`,
+        url: "/admin/event-requests",
+        tag: "new-event",
+      }).catch(() => {});
       res.status(201).json(request);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -252,6 +277,34 @@ export async function registerRoutes(
       console.error("Error fetching gallery items:", error);
       res.status(500).json({ error: "Failed to fetch gallery items" });
     }
+  });
+
+  // Push subscription endpoints
+  app.post("/api/push/subscribe", async (req, res) => {
+    try {
+      const { endpoint, p256dh, auth, role, phone } = req.body;
+      if (!endpoint || !p256dh || !auth) return res.status(400).json({ error: "Missing fields" });
+      await storage.savePushSubscription({ endpoint, p256dh, auth, role: role || "client", phone: phone || null });
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Push subscribe error:", error);
+      res.status(500).json({ error: "Failed to save subscription" });
+    }
+  });
+
+  app.post("/api/push/unsubscribe", async (req, res) => {
+    try {
+      const { endpoint } = req.body;
+      if (!endpoint) return res.status(400).json({ error: "Missing endpoint" });
+      await storage.deletePushSubscription(endpoint);
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to remove subscription" });
+    }
+  });
+
+  app.get("/api/push/vapid-public-key", (_req, res) => {
+    res.json({ publicKey: process.env.VAPID_PUBLIC_KEY || "" });
   });
 
   // Register admin routes
