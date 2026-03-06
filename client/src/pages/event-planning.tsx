@@ -25,6 +25,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import emailjs from "@emailjs/browser";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -87,9 +88,58 @@ export default function EventPlanning() {
     },
   });
 
+  const sendEventEmails = async (data: EventFormData) => {
+    const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const CLIENT_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_CLIENT_TEMPLATE_ID;
+    const ADMIN_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_ADMIN_TEMPLATE_ID;
+    const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!SERVICE_ID || !CLIENT_TEMPLATE_ID || !ADMIN_TEMPLATE_ID || !PUBLIC_KEY) {
+      console.warn("EmailJS credentials not configured, skipping email");
+      return;
+    }
+
+    const formatTime = (t: string) => {
+      if (!t) return "TBD";
+      const [h, m] = t.split(":");
+      const hour = parseInt(h);
+      return `${hour % 12 || 12}:${m} ${hour >= 12 ? "PM" : "AM"}`;
+    };
+
+    const templateParams = {
+      customer_name: data.fullName,
+      customer_email: data.email || "Not provided",
+      customer_phone: data.phone,
+      event_type: data.eventType,
+      event_date: data.eventDate,
+      event_location: data.eventLocation,
+      serving_time: formatTime(data.preferredServingTime),
+      guest_count: data.guestCount,
+      services_requested: data.services.join(", "),
+      preferred_contact: data.preferredContact,
+      deposit_agreed: data.depositAgreed ? "Yes" : "No",
+      electrical_access: data.electricalAgreed ? "Yes" : "No",
+      social_media_permission: data.socialMediaPermission || "Not specified",
+      referral_source: data.referralSource || "Not specified",
+      additional_notes: data.additionalNotes || "None",
+      deposit_amount: "$100",
+      event_minimum: "$500",
+    };
+
+    try {
+      if (data.email) {
+        await emailjs.send(SERVICE_ID, CLIENT_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
+      }
+      await emailjs.send(SERVICE_ID, ADMIN_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
+    } catch (error) {
+      console.error("EmailJS error:", error);
+    }
+  };
+
   const submitEvent = useMutation({
     mutationFn: async (data: EventFormData) => {
       const response = await apiRequest("POST", "/api/event-requests", data);
+      await sendEventEmails(data);
       return response;
     },
     onSuccess: (_, variables) => {
