@@ -9,6 +9,7 @@ import { CustomerProvider } from "@/lib/customer-context";
 import { Navigation } from "@/components/navigation";
 import { CartDrawer } from "@/components/cart-drawer";
 import { Footer } from "@/components/footer";
+import { PWAPromptBanner } from "@/components/pwa-prompt-banner";
 import Home from "@/pages/home";
 import Catering from "@/pages/catering";
 import Mocktails from "@/pages/mocktails";
@@ -93,6 +94,7 @@ function App() {
                   </main>
                   <Footer />
                   <CartDrawer />
+                  <PWAPromptBanner />
                 </div>
               )}
               <Toaster />
