@@ -81,12 +81,21 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
     }
   };
 
+  const savedCustomer = (() => {
+    try {
+      const raw = localStorage.getItem("nk_customer_info");
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  })();
+
   const form = useForm<CheckoutFormData>({
     resolver: zodResolver(checkoutSchema),
     defaultValues: {
-      customerName: "",
-      email: "",
-      phone: "",
+      customerName: savedCustomer.customerName || "",
+      email: savedCustomer.email || "",
+      phone: savedCustomer.phone || "",
       deliveryNote: "",
       preferredDateTime: "",
       orderNotes: "",
@@ -148,6 +157,13 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
       return response;
     },
     onSuccess: (_, variables) => {
+      try {
+        localStorage.setItem("nk_customer_info", JSON.stringify({
+          customerName: variables.customerName,
+          email: variables.email,
+          phone: variables.phone,
+        }));
+      } catch {}
       setOrderData({
         customerName: variables.customerName,
         phone: variables.phone,
@@ -169,7 +185,19 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
     if (submitted) {
       setSubmitted(false);
       setOrderData(null);
-      form.reset();
+      const saved = (() => {
+        try { return JSON.parse(localStorage.getItem("nk_customer_info") || "{}"); }
+        catch { return {}; }
+      })();
+      form.reset({
+        customerName: saved.customerName || "",
+        email: saved.email || "",
+        phone: saved.phone || "",
+        deliveryNote: "",
+        preferredDateTime: "",
+        orderNotes: "",
+        paymentConsent: false,
+      });
     }
     onOpenChange(false);
   };
