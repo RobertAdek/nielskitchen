@@ -60,6 +60,8 @@ export default function AdminEventRequests() {
       if (!res.ok) throw new Error("Failed to fetch event requests");
       return res.json();
     },
+    refetchInterval: 15000,
+    staleTime: 0,
   });
 
   const updateStatusMutation = useMutation({

@@ -47,6 +47,8 @@ export default function AdminOrders() {
       if (!res.ok) throw new Error("Failed to fetch orders");
       return res.json();
     },
+    refetchInterval: 15000,
+    staleTime: 0,
   });
 
   const updateStatusMutation = useMutation({

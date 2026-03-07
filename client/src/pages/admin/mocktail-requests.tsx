@@ -42,6 +42,8 @@ export default function AdminMocktailRequests() {
       if (!res.ok) throw new Error("Failed to fetch mocktail requests");
       return res.json();
     },
+    refetchInterval: 15000,
+    staleTime: 0,
   });
 
   const updateStatusMutation = useMutation({
