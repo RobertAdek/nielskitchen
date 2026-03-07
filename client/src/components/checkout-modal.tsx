@@ -178,16 +178,19 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
     if (invoiceRef.current) {
       const printWindow = window.open("", "_blank");
       if (printWindow) {
+        const styleSheets = Array.from(document.querySelectorAll('link[rel="stylesheet"], style'))
+          .map((el) => el.outerHTML)
+          .join("\n");
         printWindow.document.write(`
           <!DOCTYPE html>
           <html>
             <head>
               <title>Invoice - Niels Kitchen</title>
+              ${styleSheets}
               <style>
-                body { margin: 0; padding: 20px; background: #0a0a0a; font-family: system-ui, -apple-system, sans-serif; }
-                @media print {
-                  body { background: white; }
-                }
+                * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+                body { margin: 0; padding: 20px; background: #0a0a0a !important; }
+                @media print { body { background: #0a0a0a !important; } }
               </style>
             </head>
             <body>
@@ -196,7 +199,7 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
           </html>
         `);
         printWindow.document.close();
-        printWindow.print();
+        setTimeout(() => { printWindow.focus(); printWindow.print(); }, 800);
       }
     }
   };

@@ -183,16 +183,19 @@ export default function EventPlanning() {
     if (el) {
       const printWindow = window.open("", "_blank");
       if (printWindow) {
+        const styleSheets = Array.from(document.querySelectorAll('link[rel="stylesheet"], style'))
+          .map((node) => node.outerHTML)
+          .join("\n");
         printWindow.document.write(`
           <!DOCTYPE html>
           <html>
             <head>
               <title>Event Booking - Niels Kitchen</title>
+              ${styleSheets}
               <style>
-                body { margin: 0; padding: 20px; background: #0a0a0a; font-family: system-ui, -apple-system, sans-serif; }
-                @media print {
-                  body { background: white; }
-                }
+                * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+                body { margin: 0; padding: 20px; background: #0a0a0a !important; }
+                @media print { body { background: #0a0a0a !important; } }
               </style>
             </head>
             <body>
@@ -201,7 +204,7 @@ export default function EventPlanning() {
           </html>
         `);
         printWindow.document.close();
-        printWindow.print();
+        setTimeout(() => { printWindow.focus(); printWindow.print(); }, 800);
       }
     }
   };
