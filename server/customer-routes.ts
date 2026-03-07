@@ -266,7 +266,8 @@ export function registerCustomerRoutes(app: Express) {
 
   app.get("/api/customers/orders", authenticateCustomer, async (req, res) => {
     try {
-      const orders = await storage.getCustomerOrders(req.customer!.id);
+      const customer = await storage.getCustomer(req.customer!.id);
+      const orders = await storage.getCustomerOrders(req.customer!.id, customer?.phone);
       res.json(orders);
     } catch (error) {
       res.status(500).json({ error: "Failed to get orders" });

@@ -24,6 +24,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { useCart } from "@/lib/cart-context";
+import { useCustomer } from "@/lib/customer-context";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Invoice } from "./invoice";
@@ -50,6 +51,7 @@ interface CheckoutModalProps {
 
 export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
   const { items, subtotal, clearCart } = useCart();
+  const { customer } = useCustomer();
   const [submitted, setSubmitted] = useState(false);
   const [pushSubscribed, setPushSubscribed] = useState(false);
   const [pushSupported, setPushSupported] = useState(false);
@@ -152,6 +154,7 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
         ...data,
         items,
         subtotal,
+        customerId: customer?.id ?? null,
       });
       await sendEmails(data);
       return response;

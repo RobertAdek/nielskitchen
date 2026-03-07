@@ -1,6 +1,6 @@
 import { randomUUID } from "crypto";
 import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, or, and, isNull } from "drizzle-orm";
 import { 
   orders, cateringRequests, mocktailRequests, eventRequests, galleryItems, users, admins, menuItems, categories, cateringPackages, mocktailPackages, siteSettings, auditLogs, customers, pushSubscriptions,
   type InsertOrder, type Order, type InsertCateringRequest, type CateringRequest, 
@@ -96,7 +96,7 @@ export interface IStorage {
   getCustomerByEmail(email: string): Promise<Customer | undefined>;
   getCustomer(id: number): Promise<Customer | undefined>;
   updateCustomer(id: number, data: Partial<InsertCustomer>): Promise<Customer | undefined>;
-  getCustomerOrders(customerId: number): Promise<Order[]>;
+  getCustomerOrders(customerId: number, phone?: string | null): Promise<Order[]>;
 
   // Push subscriptions
   savePushSubscription(sub: InsertPushSubscription): Promise<PushSubscription>;
@@ -431,8 +431,13 @@ export class DatabaseStorage implements IStorage {
     return customer || undefined;
   }
 
-  async getCustomerOrders(customerId: number): Promise<Order[]> {
-    return db.select().from(orders).where(eq(orders.customerId, customerId)).orderBy(desc(orders.createdAt));
+  async getCustomerOrders(customerId: number, phone?: string | null): Promise<Order[]> {
+    const byId = eq(orders.customerId, customerId);
+    const byPhone = phone
+      ? and(eq(orders.phone, phone), isNull(orders.customerId))
+      : undefined;
+    const condition = byPhone ? or(byId, byPhone) : byId;
+    return db.select().from(orders).where(condition).orderBy(desc(orders.createdAt));
   }
 
   // Push subscriptions

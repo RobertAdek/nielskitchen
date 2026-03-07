@@ -28,13 +28,14 @@ export async function registerRoutes(
         items: req.body.items,
         subtotal: req.body.subtotal,
         status: "pending",
+        customerId: req.body.customerId || null,
       };
       
       const validatedData = insertOrderSchema.parse(orderData);
       const order = await storage.createOrder(validatedData);
       notifyAdmins({
         title: "New Order - Niels Kitchen",
-        body: `${orderData.customerName} placed a new order ($${(orderData.subtotal / 100).toFixed(2)})`,
+        body: `${orderData.customerName} placed a new order ($${Number(orderData.subtotal).toFixed(2)})`,
         url: "/admin/orders",
         tag: "new-order",
       }).catch(() => {});
