@@ -174,6 +174,23 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
       setLastPhone(variables.phone);
       setSubmitted(true);
       clearCart();
+      // Auto-attempt push subscription after a short delay so client can read the invoice first
+      setTimeout(async () => {
+        if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
+        const alreadySubscribed = await isPushSubscribed().catch(() => false);
+        if (alreadySubscribed) {
+          setPushSubscribed(true);
+          return;
+        }
+        setPushLoading(true);
+        try {
+          const phone = variables.phone;
+          const ok = await subscribeToPush("client", phone).catch(() => false);
+          if (ok) setPushSubscribed(true);
+        } finally {
+          setPushLoading(false);
+        }
+      }, 1500);
     },
   });
 
@@ -273,26 +290,41 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
             />
 
             {pushSupported && !pushSubscribed && (
-              <div className="rounded-lg border border-[hsl(42_50%_35%/0.3)] bg-[hsl(42_30%_12%/0.4)] px-4 py-3 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <Bell className="h-4 w-4 text-primary shrink-0" />
-                  <p className="text-sm text-[hsl(40_20%_80%)]">Get notified when your order status updates</p>
+              <div className="rounded-xl border border-[hsl(42_60%_40%/0.4)] bg-gradient-to-br from-[hsl(42_40%_10%/0.6)] to-[hsl(38_30%_8%/0.6)] p-5 text-center space-y-3">
+                <div className="flex justify-center">
+                  <div className="h-12 w-12 rounded-full bg-[hsl(42_60%_35%/0.2)] border border-[hsl(42_60%_40%/0.3)] flex items-center justify-center">
+                    <Bell className="h-6 w-6 text-primary" />
+                  </div>
+                </div>
+                <div>
+                  <p className="text-[hsl(40_20%_88%)] font-semibold text-sm">Stay updated on your order</p>
+                  <p className="text-xs text-[hsl(35_10%_55%)] mt-1">
+                    Allow notifications so we can alert you when your order is confirmed, being prepared, or ready.
+                  </p>
                 </div>
                 <Button
-                  size="sm"
                   onClick={handleNotifyMe}
                   disabled={pushLoading}
-                  className="shrink-0 bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)] text-xs"
+                  className="w-full bg-gradient-to-r from-[hsl(42_75%_50%)] to-[hsl(38_70%_45%)] text-[hsl(30_15%_10%)] font-semibold"
                   data-testid="button-notify-me"
                 >
-                  {pushLoading ? <Loader2 className="h-3 w-3 animate-spin" /> : "Notify Me"}
+                  {pushLoading ? (
+                    <><Loader2 className="h-4 w-4 animate-spin mr-2" /> Setting up notifications…</>
+                  ) : (
+                    <><Bell className="h-4 w-4 mr-2" /> Enable Order Notifications</>
+                  )}
                 </Button>
               </div>
             )}
             {pushSupported && pushSubscribed && (
-              <div className="rounded-lg border border-green-500/20 bg-green-500/5 px-4 py-3 flex items-center gap-2">
-                <Bell className="h-4 w-4 text-green-500 shrink-0" />
-                <p className="text-sm text-green-400">You'll receive order status updates</p>
+              <div className="rounded-xl border border-[hsl(145_50%_35%/0.3)] bg-[hsl(145_50%_8%/0.4)] p-4 flex items-center gap-3">
+                <div className="h-9 w-9 rounded-full bg-[hsl(145_50%_25%/0.2)] flex items-center justify-center shrink-0">
+                  <Bell className="h-5 w-5 text-[hsl(145_55%_50%)]" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-[hsl(145_55%_60%)]">Notifications enabled</p>
+                  <p className="text-xs text-[hsl(145_30%_45%)]">You'll be notified when your order status changes.</p>
+                </div>
               </div>
             )}
 
