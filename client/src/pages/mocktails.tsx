@@ -100,7 +100,7 @@ export default function Mocktails() {
       return;
     }
 
-    const templateParams = {
+    const sharedParams = {
       customer_name: data.customerName,
       customer_email: data.email,
       customer_phone: data.phone,
@@ -115,8 +115,17 @@ export default function Mocktails() {
     };
 
     try {
-      await emailjs.send(SERVICE_ID, CLIENT_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
-      await emailjs.send(SERVICE_ID, ADMIN_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
+      await emailjs.send(SERVICE_ID, CLIENT_TEMPLATE_ID, {
+        ...sharedParams,
+        to_email: data.email,
+        to_name: data.customerName,
+      }, { publicKey: PUBLIC_KEY });
+      await emailjs.send(SERVICE_ID, ADMIN_TEMPLATE_ID, {
+        ...sharedParams,
+        to_email: "nielskitchenllc@gmail.com",
+        to_name: "Nielskitchen Admin",
+        reply_to: data.email,
+      }, { publicKey: PUBLIC_KEY });
     } catch (error) {
       console.error("EmailJS error:", error);
     }

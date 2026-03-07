@@ -116,7 +116,7 @@ export default function EventPlanning() {
       return `${hour % 12 || 12}:${m} ${hour >= 12 ? "PM" : "AM"}`;
     };
 
-    const templateParams = {
+    const sharedParams = {
       customer_name: data.fullName,
       customer_email: data.email,
       customer_phone: data.phone,
@@ -138,8 +138,17 @@ export default function EventPlanning() {
     };
 
     try {
-      await emailjs.send(SERVICE_ID, CLIENT_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
-      await emailjs.send(SERVICE_ID, ADMIN_TEMPLATE_ID, templateParams, { publicKey: PUBLIC_KEY });
+      await emailjs.send(SERVICE_ID, CLIENT_TEMPLATE_ID, {
+        ...sharedParams,
+        to_email: data.email,
+        to_name: data.fullName,
+      }, { publicKey: PUBLIC_KEY });
+      await emailjs.send(SERVICE_ID, ADMIN_TEMPLATE_ID, {
+        ...sharedParams,
+        to_email: "nielskitchenllc@gmail.com",
+        to_name: "Nielskitchen Admin",
+        reply_to: data.email,
+      }, { publicKey: PUBLIC_KEY });
     } catch (error) {
       console.error("EmailJS error:", error);
     }
