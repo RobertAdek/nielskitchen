@@ -33,6 +33,15 @@ export async function registerRoutes(
       
       const validatedData = insertOrderSchema.parse(orderData);
       const order = await storage.createOrder(validatedData);
+
+      // If customer is logged in and has no phone on their account, save it from the order
+      if (orderData.customerId && orderData.phone) {
+        const customer = await storage.getCustomer(orderData.customerId);
+        if (customer && !customer.phone) {
+          await storage.updateCustomer(orderData.customerId, { phone: orderData.phone }).catch(() => {});
+        }
+      }
+
       notifyAdmins({
         title: "New Order - Niels Kitchen",
         body: `${orderData.customerName} placed a new order ($${Number(orderData.subtotal).toFixed(2)})`,

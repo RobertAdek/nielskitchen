@@ -432,12 +432,33 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getCustomerOrders(customerId: number, phone?: string | null): Promise<Order[]> {
-    const byId = eq(orders.customerId, customerId);
-    const byPhone = phone
-      ? and(eq(orders.phone, phone), isNull(orders.customerId))
-      : undefined;
-    const condition = byPhone ? or(byId, byPhone) : byId;
-    return db.select().from(orders).where(condition).orderBy(desc(orders.createdAt));
+    // Step 1: get directly linked orders (by customerId)
+    const linkedOrders = await db.select().from(orders)
+      .where(eq(orders.customerId, customerId))
+      .orderBy(desc(orders.createdAt));
+
+    // Step 2: collect all phones seen across linked orders AND the account phone
+    const phoneSet = new Set<string>();
+    if (phone) phoneSet.add(phone);
+    for (const o of linkedOrders) {
+      if (o.phone) phoneSet.add(o.phone);
+    }
+
+    if (phoneSet.size === 0) return linkedOrders;
+
+    // Step 3: also find unlinked orders sharing those phones
+    const linkedIds = new Set(linkedOrders.map((o) => o.id));
+    const allByPhone = await db.select().from(orders)
+      .where(isNull(orders.customerId))
+      .orderBy(desc(orders.createdAt));
+
+    const phoneOrders = allByPhone.filter(
+      (o) => o.phone && phoneSet.has(o.phone) && !linkedIds.has(o.id)
+    );
+
+    return [...linkedOrders, ...phoneOrders].sort(
+      (a, b) => new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
+    );
   }
 
   // Push subscriptions
